@@ -1,0 +1,117 @@
+# label	environment	proved	cited statements
+# Holland, Laskey, Leinhardt 1983 has no TeX source and numbers only its definitions, theorems and
+# corollaries, so every row is written by hand from the published pages. A numbered equation is
+# eq:<its number>, a claim in running text has a name of ours; all labels carry the prefix
+# holland1983:. "proved" is 1 when the paper derives the claim, 0 when it asserts it. "cited" lists
+# the earlier results from which the paper derives the claim.
+#
+# Section 2, the stochastic blockmodel.
+holland1983:sb-of-law	claim	0	
+holland1983:sb-exists	claim	0	
+holland1983:sb-equivalent	claim	0	
+holland1983:sb-same-pattern	claim	0	
+holland1983:sb-interchange	claim	0	
+holland1983:structural-stochastic	claim	0	
+holland1983:stochastic-not-structural	claim	0	
+holland1983:requirement2	claim	0	
+holland1983:eq:1	equation	1	
+holland1983:deterministic	claim	0	
+holland1983:homogeneity	claim	1	
+holland1983:eq:2	equation	1	
+holland1983:thm:1	theorem	1	
+holland1983:cor:1	corollary	1	holland1983:thm:1
+holland1983:cor:1-single	claim	1	holland1983:cor:1
+holland1983:cor:2	corollary	1	holland1983:thm:1
+# Section 2, a single relation with a priori blocks.
+holland1983:eq:4	equation	1	holland1983:eq:1
+holland1983:eq:5	equation	1	
+holland1983:eq:6	equation	0	
+holland1983:eq:8	equation	1	holland1983:eq:5
+holland1983:bernoulli	claim	1	
+holland1983:ties-independent	claim	1	holland1983:bernoulli
+holland1983:ties-binomial	claim	1	holland1983:bernoulli
+holland1983:eq:9	equation	1	holland1983:ties-binomial
+holland1983:eq:11	equation	0	
+holland1983:eq:12	equation	1	holland1983:eq:11
+holland1983:mle-functional	claim	0	holland1983:eq:12
+holland1983:mutual-bernoulli	claim	0	
+holland1983:eq:13	equation	1	holland1983:mutual-bernoulli
+holland1983:eq:14	equation	1	holland1983:eq:13
+holland1983:eq:15	equation	1	holland1983:eq:13
+holland1983:mbar	claim	0	holland1983:eq:14,holland1983:eq:15
+holland1983:delta-normal	claim	0	
+# Section 3.
+holland1983:fig:1	figure	0	
+holland1983:fig:1-explained	claim	0	
+holland1983:sb-is-psb	claim	0	
+holland1983:eq:17	equation	1	
+holland1983:eq:18	equation	1	
+holland1983:thm:2	theorem	1	
+holland1983:cor:3	corollary	1	holland1983:thm:2
+holland1983:cor:4	corollary	1	holland1983:thm:2
+holland1983:cor:5	corollary	1	holland1983:thm:2
+# Section 3.1.
+holland1983:eq:23	equation	1	
+holland1983:eq:28	equation	1	
+holland1983:hl-family	claim	0	
+holland1983:eq:31	equation	1	holland1983:eq:28
+holland1983:eq:32	equation	0	
+holland1983:eq:33	equation	1	holland1983:eq:8
+holland1983:rho-positive	claim	0	
+holland1983:theta-density	claim	0	
+holland1983:eq:34	equation	1	
+holland1983:one-more-parameter	claim	0	
+holland1983:identifiable	claim	0	
+holland1983:p1-special-case	claim	0	
+holland1983:cliquing	claim	0	
+holland1983:cliquing-larger	claim	0	holland1983:cliquing
+# Section 3.2.
+holland1983:mle-moment	claim	1	
+holland1983:eq:38	equation	1	
+holland1983:eq:39	equation	1	
+holland1983:eq:40	equation	1	holland1983:mle-moment,holland1983:eq:38,holland1983:eq:39
+holland1983:no-closed-form	claim	0	
+holland1983:eq:42	equation	0	
+holland1983:eq:46	equation	1	
+holland1983:eq:47	equation	1	
+holland1983:eq:48	equation	1	
+holland1983:loglinear-fit	claim	1	holland1983:eq:46,holland1983:eq:47,holland1983:eq:48
+holland1983:ipf	claim	0	holland1983:loglinear-fit
+# Section 3.3.
+holland1983:sb-mle-rho0	claim	0	
+holland1983:eq:51	equation	0	
+holland1983:llr-chisq	claim	0	
+# Section 4.
+holland1983:fig:4	figure	0	
+holland1983:fig:5	figure	0	
+holland1983:fig:5-densities	figure	1	holland1983:fig:5
+holland1983:fig:5-worksheet	figure	1	
+holland1983:fig:5-delta	figure	1	holland1983:fig:5
+holland1983:delta-not-significant	claim	0	
+holland1983:sbr-fit	claim	0	
+holland1983:sbr-llr	claim	0	
+holland1983:llr-not-significant	claim	0	
+holland1983:p1-odds	claim	0	
+holland1983:odds-ratio	claim	0	
+holland1983:one-mutual-off-diagonal	claim	0	
+holland1983:zero-column	claim	0	
+# Section 5.1. The paper leaves the proof that the product is not a blockmodel to the reader and
+# gives its reason, the correlation.
+holland1983:product-def	claim	0	
+holland1983:product-same-distribution	claim	0	
+holland1983:product-correlated	claim	0	
+holland1983:product-not-closed	claim	1	holland1983:product-correlated
+holland1983:product-not-closed-example	claim	1	holland1983:product-not-closed
+# Section 5.2.
+holland1983:multinomial	claim	0	
+holland1983:rows-iid	claim	0	
+holland1983:similar-sizes	claim	0	
+holland1983:sizes-not-forced	claim	0	
+holland1983:beta-prior	claim	0	
+holland1983:beta-prior-concentration	claim	0	
+holland1983:beta-prior-high	claim	0	
+holland1983:uniform-prior	claim	0	
+holland1983:bayes-model	claim	0	
+holland1983:posterior	claim	1	
+holland1983:posterior-generated	claim	1	holland1983:posterior,holland1983:bayes-model
+holland1983:posterior-array	claim	0	
