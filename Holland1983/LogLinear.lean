@@ -148,18 +148,6 @@ theorem equation46 (b : V → K) (x : AdjArray V Bool) :
 noncomputable def expectedTable (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) (r s : K) (k l : Bool) : ℝ :=
   numPairs b r s * pairProb ρ θ r s k l
 
-omit [Fintype K] [LinearOrder K] in
-private theorem pairNormalizer_symm (ρ : ℝ) (θ : K → K → ℝ) (r s : K) :
-    pairNormalizer ρ θ r s = pairNormalizer ρ θ s r := by
-  rw [pairNormalizer, pairNormalizer, add_comm (θ r s) (θ s r)]
-  ring
-
-omit [Fintype K] [LinearOrder K] in
-private theorem pairNormalizer_pos (ρ : ℝ) (θ : K → K → ℝ) (r s : K) :
-    0 < pairNormalizer ρ θ r s := by
-  rw [pairNormalizer]
-  positivity
-
 omit [LinearOrder V] [Fintype K] in
 private theorem expectedTable_symm (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) (r s : K) (k l : Bool) :
     expectedTable b ρ θ r s k l = expectedTable b ρ θ s r l k := by
@@ -168,7 +156,7 @@ private theorem expectedTable_symm (b : V → K) (ρ : ℝ) (θ : K → K → �
     split_ifs with h
     · rw [h]
     · rw [mul_comm]
-  have h2 := pairNormalizer_symm ρ θ r s
+  have h2 := pairNormalizer_comm ρ θ r s
   rw [expectedTable, expectedTable, h1]
   cases k <;> cases l <;>
     simp only [pairProb, mutualProb, nullProb, h2, add_comm (θ r s) (θ s r)]
@@ -188,7 +176,7 @@ theorem expectedTable_logLinear (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) 
       Real.exp (ρ * (k.toNat * l.toNat)) *
         (numPairs b r s / pairNormalizer ρ θ r s * Real.exp (θ r s * k.toNat)) *
         Real.exp (θ s r * l.toNat) := by
-  have h1 : pairNormalizer ρ θ s r = pairNormalizer ρ θ r s := pairNormalizer_symm ρ θ s r
+  have h1 : pairNormalizer ρ θ s r = pairNormalizer ρ θ r s := pairNormalizer_comm ρ θ s r
   cases k <;> cases l <;>
     simp only [expectedTable, pairProb, mutualProb, asymProb, nullProb, h1, Bool.toNat_true,
       Bool.toNat_false, Nat.cast_one, Nat.cast_zero, mul_one, mul_zero, Real.exp_zero,

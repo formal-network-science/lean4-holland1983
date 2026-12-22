@@ -241,13 +241,13 @@ private theorem aemeasurable_mutual (hX : IsStochasticBlockmodel X b P) (i j : V
   (Measurable.of_discrete (f := fun z : Bool × Bool ↦ (z.1 && z.2))).comp_aemeasurable
     ((hX.aemeasurable_apply i j).prodMk (hX.aemeasurable_apply j i))
 
-omit [Fintype K] [LinearOrder K] [IsProbabilityMeasure P] in
+omit [Fintype V] [Fintype K] [LinearOrder K] [IsProbabilityMeasure P] in
 private theorem mutual_iIndepFun (hX : IsStochasticBlockmodel X b P) :
     iIndepFun (fun (e : {e : V × V // e.1 < e.2}) ω ↦
       ((X ω).1 e.1.1 e.1.2 && (X ω).1 e.1.2 e.1.1)) P :=
   (sb_iff_psb.1 hX).1.indep.comp (fun _ z ↦ (z.1 && z.2)) fun _ ↦ .of_discrete
 
-omit [Fintype K] [LinearOrder K] [IsProbabilityMeasure P] in
+omit [Fintype V] [Fintype K] [LinearOrder K] [IsProbabilityMeasure P] in
 /-- **p. 116** (`holland1983:mutual-bernoulli`). In a stochastic blockmodel the products
 `X_ij X_ji`, one for each dyad `i < j`, are independent Bernoulli random variables of parameter
 `π_rs π_sr`. -/
@@ -267,7 +267,7 @@ theorem mutual_bernoulli (hX : IsStochasticBlockmodel X b P) (hd : HasBlockDensi
     h2.measure_inter_preimage_eq_mul _ _ (.singleton _) (.singleton _), ENNReal.toReal_mul]
   exact congrArg₂ _ (hd i j h) (hd j i h.symm)
 
-omit [Fintype K] [LinearOrder K] [IsProbabilityMeasure P] in
+omit [Fintype V] [Fintype K] [LinearOrder K] [IsProbabilityMeasure P] in
 private theorem mutual_real (hX : IsStochasticBlockmodel X b P) (hd : HasBlockDensities X b P π)
     {r s : K} {e : {e : V × V // e.1 < e.2}} (he : s(b e.1.1, b e.1.2) = s(r, s)) :
     P.real {ω | ((X ω).1 e.1.1 e.1.2 && (X ω).1 e.1.2 e.1.1) = true} = π r s * π s r := by
