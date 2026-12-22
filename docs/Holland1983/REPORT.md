@@ -129,11 +129,11 @@ the 5 % level the paper's one-sided test rejects the blockmodel, narrowly. The t
 not (0.076), nor does the paper's likelihood ratio 3.13 (0.077), which is close to the square 3.148
 of the corrected statistic, as the limit theorem says it should be. The square of `δ_M` is 1.09.
 
-The search of Section 10 found no publication that points this out. Wang and Wong (1987), who extend
-the paper's models, could not be read. Brune, Flossdorf and Jentsch
-(2024) describe the same effect of estimated moments for triangle counts. Holland and Leinhardt
-(1981, p. 41) divide by the standard deviation of `M` given the out-degrees, which is the right one
-for their statistic.
+The search of Section 10 found no publication that points this out. Wang and Wong (1987), who fit
+other blockmodels to Sampson's data and compare their `ρ̂` with the paper's (p. 17), do not mention
+`δ_M`. Brune, Flossdorf and Jentsch (2024) describe the same effect of estimated moments for
+triangle counts. Holland and Leinhardt (1981, p. 41) divide by the standard deviation of `M` given
+the out-degrees, which is the right one for their statistic.
 
 ### E3. Eqs. (42)–(45): an index, and the diagonal in Eq. (42)
 
@@ -168,7 +168,8 @@ and not the 3.10 of another page of that paper, is correct. The likelihood maxim
 parameters is largest at `ρ̂ = 3.153`, to within 0.002 ([`sampson_p1_fit`](../../Holland1983/Sampson/P1.lean#L500)): the source's value is
 slightly off, which changes nothing that follows. The odds, "about 23 times higher", and the
 likelihood ratio 30.41 ([`sampson_p1_llr`](../../Holland1983/Sampson/P1.lean#L525)) are right. As the column of node 1 is zero, this fit too
-has no maximum at finite parameters; the source gives the estimate `-∞` for that node (p. 47).
+has no maximum at finite parameters; the source gives the estimate `-∞` for that node (p. 47). Wang
+and Wong (1987, p. 17) also print 3.14.
 
 The paper calls 30.41 "much larger than the conventional significance levels of the chi-square
 distribution on 1 degree of freedom". Its probability under that distribution is below `10⁻⁶`
@@ -426,11 +427,14 @@ equivalence, the closure under aggregation, and the blockmodel with reciprocity.
 
 ### Since the paper
 
-- **Models with block and node parameters.** Wang and Wong (1987),
-  [doi](https://doi.org/10.1080/01621459.1987.10478385) †, add block parameters to `p₁`. Anderson,
-  Wasserman and Faust (1992), [doi](https://doi.org/10.1016/0378-8733(92)90017-2), define stochastic
-  blockmodels as the paper's pair-dependent ones, with independent dyads, and discuss the fit by the
-  likelihood ratio; they do not mention `δ_M`.
+- **Models with block and node parameters.** Wang and Wong (1987), [doi](https://doi.org/10.1080/01621459.1987.10478385), add block parameters to
+  `p₁`, for blocks whose nodes need not be alike. For Sampson's data one block parameter reduces
+  `ρ̂` from 3.14 to 1.52, which they compare with the paper's 1.01 (p. 17). They place the paper's
+  model within the class of Fienberg and Wasserman (1981; p. 10), and use the chi-square
+  distribution for likelihood ratios only as a rough guideline, since the number of parameters grows
+  (p. 13). Anderson, Wasserman and Faust (1992), [doi](https://doi.org/10.1016/0378-8733(92)90017-2), define stochastic blockmodels as the paper's
+  pair-dependent ones, with independent dyads, and discuss the fit by the likelihood ratio; they do
+  not mention `δ_M`.
 - **Unknown blocks**, the paper's question of p. 134. Snijders and Nowicki (1997),
   [doi](https://doi.org/10.1007/s003579900004) †, treat two latent blocks, and Nowicki and Snijders (2001),
   [doi](https://doi.org/10.1198/016214501753208735) †, any number for directed relations. They note that
