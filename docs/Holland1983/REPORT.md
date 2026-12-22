@@ -467,7 +467,9 @@ equivalence, the closure under aggregation, and the blockmodel with reciprocity.
   and De Bacco (2021), [arXiv:2012.08215](https://arxiv.org/abs/2012.08215), combine communities and reciprocity in a model of directed
   networks, and cite the paper for the remark that blocks can explain reciprocity. Feng, Jin, Tian
   and Yan (2026), [arXiv:2601.01325](https://arxiv.org/abs/2601.01325), test `ρ` in the `p₁` distribution by counts of cycles, and call
-  the chi-square limit of its likelihood ratio conjectured.
+  the chi-square limit of its likelihood ratio conjectured. McDonald, Smith and Forster (2007), [doi](https://doi.org/10.1016/j.socnet.2006.04.003)
+  †, test reciprocity by comparing
+  the number of mutual ties with its exact conditional distribution, by Markov chain Monte Carlo.
 
 No erratum, comment or later work that corrects the paper was found, and no proof of the claim of
 p. 133 that the paper leaves to the reader.
