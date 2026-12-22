@@ -407,4 +407,18 @@ theorem sampson_zero_column (j : Fin 18) : (∀ i, sampson.1 i j = false) ↔ j 
   revert j
   decide +kernel
 
+/-- The results on Sampson's data for any adjacency matrix and blocks given by the choices and the
+block sizes of Figure 4. -/
+theorem sampson_summary (x : AdjArray (Fin 18) Bool) (b : Fin 18 → Fin 3)
+    (hx : ∀ i j, x.1 i j = decide (j ∈ sampsonChoices i))
+    (hb : ∀ i, b i = if i.1 < 7 then 0 else if i.1 < 14 then 1 else 2) :
+    numMutuals b x = 15 ∧ |deltaM b x - 1.046| ≤ 0.0005 ∧
+      (∃ ρ : ℝ, |ρ - 1.01| ≤ 0.005 ∧ ∀ ρ', ρ' ≠ ρ →
+        ⨆ θ, Real.log (sbrProb b ρ' θ x) < ⨆ θ, Real.log (sbrProb b ρ θ x)) ∧
+      |logLikelihoodRatio b x - 3.13| ≤ 0.005 := by
+  obtain rfl : x = sampson := Subtype.ext (funext₂ hx)
+  obtain rfl : b = sampsonBlocks := funext hb
+  obtain ⟨ρ, h1, -, h2⟩ := sampson_fit
+  exact ⟨figure5_counts.2.2, sampson_deltaM, ⟨ρ, h1, h2⟩, sampson_llr⟩
+
 end Holland1983
