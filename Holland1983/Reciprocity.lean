@@ -273,6 +273,22 @@ theorem isPairDependentBlockmodel_of_sbrProb (hX : AEMeasurable X P) {ρ : ℝ} 
       map_measureReal_apply_of_aemeasurable hX (Set.toFinite _).measurableSet]
     rfl
 
+/-- A random adjacency matrix with the probability function of Eq. (35) is a pair-dependent
+stochastic blockmodel, in which the probability of `(X_ij, X_ji) = (k, l)`, `i ∈ B_r`, `j ∈ B_s`,
+`i ≠ j`, is `pairProb ρ θ r s k l`. -/
+theorem isPairDependentBlockmodel_and_pairProb (hX : AEMeasurable X P) {ρ : ℝ} {θ : K → K → ℝ}
+    (h : ∀ x, P.real {ω | X ω = x} = sbrProb b ρ θ x) :
+    IsPairDependentBlockmodel X b P ∧ ∀ i j, i ≠ j → ∀ k l,
+      P.real {ω | (X ω).1 i j = k ∧ (X ω).1 j i = l} = pairProb ρ θ (b i) (b j) k l := by
+  obtain ⟨h1, h2⟩ := isPairDependentBlockmodel_of_sbrProb hX h
+  refine ⟨h1, fun i j hij k l ↦ ?_⟩
+  cases k <;> cases l
+  · exact h2.null_eq i j hij
+  · simp_rw [and_comm (a := (X _).1 i j = false)]
+    exact h2.asymmetric_eq j i hij.symm
+  · exact h2.asymmetric_eq i j hij
+  · exact h2.mutual_eq i j hij
+
 /-- For all parameters `ρ`, `θ` there is a stochastic blockmodel with reciprocity that has them. -/
 theorem exists_isReciprocalBlockmodel (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) :
     ∃ μ : Measure (AdjArray V Bool), IsProbabilityMeasure μ ∧ IsReciprocalBlockmodel id b μ ∧

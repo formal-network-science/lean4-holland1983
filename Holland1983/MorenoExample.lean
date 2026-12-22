@@ -1,6 +1,7 @@
 module
 
 public import Holland1983.DensityEstimation
+public import Holland1983.DyadSums
 public import Holland1983.External.HollandLeinhardt1981.Moreno
 
 /-! # Section 3, Figure 1: reciprocity explained by a blockmodel -/
@@ -10,6 +11,17 @@ public import Holland1983.External.HollandLeinhardt1981.Moreno
 namespace Holland1983
 
 open Finset External.HollandLeinhardt1981
+
+/-- **p. 118** (`holland1983:unordered-pairs`). The number `M` of mutual dyads, the sum of the
+`M(r, s)` (Eq. (36)), is the number of unordered pairs `{i, j}` such that `X_ij = X_ji = 1`, whatever
+the blocks. -/
+theorem numMutuals_eq_mutualPairs {V K : Type*} [Fintype V] [LinearOrder V] [Fintype K]
+    [LinearOrder K] (b : V → K) (x : AdjArray V Bool) : numMutuals b x = mutualPairs x.1 := by
+  rw [numMutuals_eq_sum, mutualPairs, card_filter, Fintype.sum_prod_type]
+  refine sum_congr rfl fun i _ ↦ ?_
+  rw [sum_filter]
+  refine sum_congr rfl fun j _ ↦ ?_
+  cases x.1 i j <;> cases x.1 j i <;> simp
 
 /-- The two subgroups of Figure 1: the first three nodes, and the other six. -/
 def figure1Blocks (i : Fin 9) : Fin 2 := if i.1 < 3 then 0 else 1

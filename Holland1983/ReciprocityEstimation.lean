@@ -41,6 +41,24 @@ private theorem sbrProb_eq_prob_natural (b : V → K) (ρ : ℝ) (θ : K → K �
     sbrProb b ρ θ = ExponentialFamily.prob (sbrStatistic b) (natural ρ θ) :=
   funext fun x ↦ sbrProb_eq_exponentialFamily b (natural ρ θ) x
 
+/-- **p. 123** (`holland1983:sufficient-statistics`). The number `M` of mutual pairs and the numbers
+of ties `X_{++}(r, s)` are sufficient statistics of the stochastic blockmodel with reciprocity: given
+their values, the adjacency matrix is uniformly distributed, whatever the parameters `ρ`, `θ`. -/
+theorem sufficient_statistics (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) (x : AdjArray V Bool) :
+    sbrProb b ρ θ x /
+        ∑ y with numMutuals b y = numMutuals b x ∧ ∀ r s, ties b y r s = ties b x r s,
+          sbrProb b ρ θ y =
+      1 / #{y : AdjArray V Bool | numMutuals b y = numMutuals b x ∧
+        ∀ r s, ties b y r s = ties b x r s} := by
+  have h : ∀ y ∈ ({y | numMutuals b y = numMutuals b x ∧ ∀ r s, ties b y r s = ties b x r s} :
+      Finset (AdjArray V Bool)), sbrProb b ρ θ y = sbrProb b ρ θ x := by
+    intro y hy
+    obtain ⟨h1, h2⟩ := (mem_filter_univ y).1 hy
+    simp only [sbrProb, sbrWeight, h1, h2]
+  have hx := (sbrProb_pos_sum b ρ θ).1 x
+  rw [sum_congr rfl h, sum_const, nsmul_eq_mul]
+  field_simp
+
 /-- **p. 123** (`holland1983:mle-moment`). The maximum likelihood estimates of the parameters `ρ` and
 `θ` of a stochastic blockmodel with reciprocity are the values for which the sufficient statistics
 `M` and `X_{++}(r, s)` equal their expected values. -/
@@ -221,6 +239,44 @@ theorem equation39 (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) (r s : K) :
   rintro i j hij rfl rfl
   rw [sum_sbrProb_mul_dyad b ρ θ hij fun k _ ↦ (k.toNat : ℝ)]
   simp [Fintype.sum_prod_type, pairProb]
+
+/-- **p. 124** (`holland1983:tie-probability`). `m_rs + a_rs` is the probability that `X_ij = 1` for
+`(i, j) ∈ B_r × B_s`. -/
+theorem prob_tie {b : V → K} (ρ : ℝ) (θ : K → K → ℝ) {i j : V} (hij : i ≠ j) :
+    ∑ y with y.1 i j = true, sbrProb b ρ θ y =
+      mutualProb ρ θ (b i) (b j) + asymProb ρ θ (b i) (b j) := by
+  have h := sum_sbrProb_mul_dyad b ρ θ hij fun k _ ↦ if k = true then 1 else 0
+  simp only [mul_ite, mul_one, mul_zero, ← sum_filter] at h
+  rw [h, sum_filter]
+  simp [Fintype.sum_prod_type, pairProb]
+
+/-- **p. 124** (`holland1983:mutual-probability`). `m_rs` is the probability of a mutual tie,
+`D_ij = (1, 1)`, for any pair in the pair-block `B_r × B_s`. -/
+theorem prob_mutual {b : V → K} (ρ : ℝ) (θ : K → K → ℝ) {i j : V} (hij : i ≠ j) :
+    ∑ y with y.1 i j = true ∧ y.1 j i = true, sbrProb b ρ θ y = mutualProb ρ θ (b i) (b j) := by
+  have h := sum_sbrProb_mul_dyad b ρ θ hij fun k l ↦ if k = true ∧ l = true then 1 else 0
+  simp only [mul_ite, mul_one, mul_zero, ← sum_filter] at h
+  rw [h, sum_filter]
+  simp [Fintype.sum_prod_type, pairProb]
+
+/-- The middle terms of Eqs. (38) and (39) (`holland1983:eq:38`): the expected values of `M` and of
+`X_{++}(r, s)` as sums over the pairs of the probabilities of `D_ij = (1, 1)` and of `X_ij = 1`. -/
+theorem equation38_39_sums (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) :
+    ∑ y, sbrProb b ρ θ y * numMutuals b y =
+        1 / 2 * ∑ r, ∑ s, ∑ i ∈ block b r, ∑ j ∈ block b s with j ≠ i,
+          ∑ y with y.1 i j = true ∧ y.1 j i = true, sbrProb b ρ θ y ∧
+      ∀ r s, ∑ y, sbrProb b ρ θ y * ties b y r s =
+        ∑ i ∈ block b r, ∑ j ∈ block b s with j ≠ i, ∑ y with y.1 i j = true, sbrProb b ρ θ y := by
+  constructor
+  · rw [equation38]
+    refine congrArg _ (sum_congr rfl fun r _ ↦ sum_congr rfl fun s _ ↦ (sum_pairs b r s ?_).symm)
+    rintro i j hij rfl rfl
+    exact prob_mutual ρ θ hij
+  · intro r s
+    rw [equation39]
+    refine (sum_pairs b r s ?_).symm
+    rintro i j hij rfl rfl
+    exact prob_tie ρ θ hij
 
 /-- **Equations (40) and (41)** (`holland1983:eq:40`). The likelihood equations: `ρ` and `θ` are
 maximum likelihood estimates if and only if `M = ½ ∑_rs b_rs m_rs` and
