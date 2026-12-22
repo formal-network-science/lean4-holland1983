@@ -20,7 +20,9 @@ The paper's main results, with `sorry` proofs, in Mathlib's vocabulary, in the n
 
 The nodes are a finite linearly ordered type `V` and the blocks are the fibres of a map `b : V → K`.
 An adjacency array has zero diagonal. Logarithms are natural, with `Real.log 0 = 0`, and division by
-zero is zero, so `π̂_rs = 0` for a pair-block without pairs.
+zero is zero, so `π̂_rs = 0` for a pair-block without pairs. Theorems 1 and 2 allow the entries of
+the arrays any measurable space of values, and take a measurable `f`; on the patterns of `m`
+relations every `f` is measurable.
 
 ## Where the statements differ from the paper's
 
@@ -275,7 +277,7 @@ section Bayesian
 
 /-- The prior law of a block density (Section 5.2, `holland1983:beta-prior`): the beta law with
 density `β (1 - π)^(β - 1)` on `[0, 1]` for a pair-block of type L, and the uniform law for one of
-type U. -/
+type U. The parameter `β` is the paper's `b`. -/
 noncomputable def densityPrior (β : ℝ) (typeL : Bool) : Measure ℝ :=
   bif typeL then betaMeasure 1 β else volume.restrict (Set.Icc 0 1)
 

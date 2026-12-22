@@ -290,10 +290,16 @@ theorem product_more_likely (hX : IsPairDependentBlockmodel X b P)
   linarith
 
 /-- **p. 133** (`holland1983:product-correlated`). Two entries `(X(1) * X(2))_ij` and
-`(X(1) * X(2))_ij'`, `j ≠ j'`, of a row are positively correlated, because both are more likely to
-be 1 when `X_ik(1) = 1`. The relations are those of a pair-dependent stochastic blockmodel on at
-least four nodes, whose ties have positive probability in both relations and are not certain in the
-first one, and whose second relation has no tendency away from reciprocation. -/
+`(X(1) * X(2))_ij'`, `j ≠ j'`, of a row are positively correlated, so they are not independent. The
+relations are those of a pair-dependent stochastic blockmodel on at least four nodes, whose ties
+have positive probability in both relations and are not certain in the first one, and whose second
+relation has no tendency away from reciprocation.
+
+Departure from the paper: its reason, that both entries are more likely to be 1 when
+`X_ik(1) = 1` (`product_more_likely`), does not imply dependence, since two events can both be more
+likely given a third one and yet be independent. The proof factorizes the event that neither entry
+has an intermediary over the intermediaries, with `j'` for the first entry paired with `j` for the
+second, and compares each factor with the product of its two marginal probabilities. -/
 theorem product_correlated (hX : IsPairDependentBlockmodel X b P)
     (h1 : ∀ i j, i ≠ j → P.real {ω | (X ω).1 i j 0 = true} ∈ Set.Ioo 0 1)
     (h2 : ∀ i j, i ≠ j → 0 < P.real {ω | (X ω).1 i j 1 = true})

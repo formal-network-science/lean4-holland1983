@@ -355,7 +355,8 @@ theorem HasPairProbabilities.prob_dyad (hp : HasPairProbabilities X b P m a n) {
   · simp [hp.mutual_eq i j hij]
 
 /-- **Equation (28)** (`holland1983:eq:28`). The distribution of the adjacency matrix of a
-pair-dependent stochastic blockmodel with one relation. -/
+pair-dependent stochastic blockmodel with one relation. The paper assumes before it that `m_rs`,
+`a_rs`, `n_rs` are positive, which only Eqs. (29)–(31) need. -/
 theorem equation28 [IsProbabilityMeasure P] (hX : IsPairDependentBlockmodel X b P)
     (hp : HasPairProbabilities X b P m a n) (x : AdjArray V Bool) :
     P.real {ω | X ω = x} = ∏ r, ∏ s, ∏ i ∈ block b r, ∏ j ∈ block b s with i < j,

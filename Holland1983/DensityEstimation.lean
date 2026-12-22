@@ -1,5 +1,6 @@
 module
 
+public import Holland1983.DyadSums
 public import Holland1983.SingleRelation
 
 /-! # Section 2: maximum likelihood estimation of the block densities
@@ -313,47 +314,84 @@ theorem mutuals_iIndepFun (hX : IsStochasticBlockmodel X b P) :
     subst h3
     rfl
 
-omit [Fintype K] in
-private theorem meanMutuals_eq (b : V → K) (π : K → K → ℝ) (r s : K) :
-    meanMutuals b π r s = #{e : {e : V × V // e.1 < e.2} | s(b e.1.1, b e.1.2) = s(r, s)} *
-      (π r s * π s r) := by
-  rw [meanMutuals]
-  split_ifs with h
-  · subst h
-    rw [← dyadBlock_two_mul_card, Nat.cast_mul]
-    push_cast
-    ring
-  · rw [dyadBlock_card_of_ne b h, mul_assoc]
+omit [Fintype K] [IsProbabilityMeasure P] in
+/-- Only the block densities of the pair-blocks that have pairs matter: with the others set to 0,
+all are probabilities. -/
+private theorem exists_densities (hX : IsStochasticBlockmodel X b P)
+    (hd : HasBlockDensities X b P π) :
+    ∃ π' : K → K → ℝ, HasBlockDensities X b P π' ∧ (∀ r s, π' r s ∈ Set.Icc 0 1) ∧
+      ∀ r s, numPairs b r s ≠ 0 → π' r s = π r s := by
+  have := hX.indep.isProbabilityMeasure
+  refine ⟨fun r s ↦ if numPairs b r s = 0 then 0 else π r s, fun i j hij ↦ ?_, fun r s ↦ ?_,
+    fun r s h ↦ ite_eq_right h⟩
+  · have h : numPairs b (b i) (b j) ≠ 0 := by
+      rw [numPairs_eq_sum_card]
+      refine (sum_pos' (fun _ _ ↦ Nat.zero_le _) ⟨i, by simp [block], card_pos.2 ⟨j, ?_⟩⟩).ne'
+      simp [block, hij.symm]
+    dsimp only
+    rw [ite_eq_right h, hd i j hij]
+  · dsimp only
+    split_ifs with h
+    · simp
+    · obtain ⟨i, hi, h1⟩ := exists_ne_zero_of_sum_ne_zero (numPairs_eq_sum_card b r s ▸ h)
+      obtain ⟨j, hj⟩ := card_ne_zero.1 h1
+      simp only [block, mem_filter, mem_univ, true_and] at hi hj
+      rw [← hi, ← hj.1, ← hd i j hj.2.symm]
+      exact ⟨measureReal_nonneg, measureReal_le_one⟩
 
 omit [LinearOrder V] [Fintype K] in
-private theorem varMutuals_eq (b : V → K) (π : K → K → ℝ) (r s : K) :
-    varMutuals b π r s = meanMutuals b π r s * (1 - π r s * π s r) := by
-  rw [varMutuals, meanMutuals]
-  split_ifs with h
-  · rw [h, sq]
-  · rfl
+private theorem meanMutuals_congr {b : V → K} {π π' : K → K → ℝ}
+    (h : ∀ r s, numPairs b r s ≠ 0 → π' r s = π r s) (r s : K) :
+    meanMutuals b π' r s = meanMutuals b π r s ∧ varMutuals b π' r s = varMutuals b π r s := by
+  by_cases h0 : numPairs b r s = 0
+  · have h1 : numPairs b r r = 0 ∨ r ≠ s := by
+      by_cases hrs : r = s
+      · exact .inl (hrs ▸ h0)
+      · exact .inr hrs
+    unfold varMutuals meanMutuals
+    split_ifs with hrs
+    · subst hrs
+      simp [h0]
+    · simp [h0]
+  · unfold varMutuals meanMutuals
+    rw [h r s h0, h s r (numPairs_comm b r s ▸ h0)]
+    split_ifs with hrs
+    · subst hrs
+      rw [h r r h0]
+      exact ⟨rfl, rfl⟩
+    · exact ⟨rfl, rfl⟩
 
-omit [Fintype K] in
+omit [Fintype K] [IsProbabilityMeasure P] in
 /-- **Equation (14)** (`holland1983:eq:14`). The mean of `M(r, s)` in a stochastic blockmodel with
-block densities `π`; at `π = π̂` it is the maximum likelihood estimate `M̄(r, s)`
-(`mle_functional`). -/
+block densities `π`, the mean of the binomial law of Eq. (13); at `π = π̂` it is the maximum
+likelihood estimate `M̄(r, s)` (`mle_functional`). -/
 theorem equation14 (hX : IsStochasticBlockmodel X b P) (hd : HasBlockDensities X b P π) (r s : K) :
     P[fun ω ↦ (mutuals b (X ω) r s : ℝ)] = meanMutuals b π r s := by
-  simp only [dyadBlock_mutuals]
-  rw [BernoulliSum.integral_sum_toNat (fun e ↦ aemeasurable_mutual hX _ _), meanMutuals_eq,
-    sum_congr rfl fun e he ↦ mutual_real hX hd (mem_filter.1 he).2, sum_const, nsmul_eq_mul]
+  obtain ⟨π', hd', hπ', h⟩ := exists_densities hX hd
+  rw [← (meanMutuals_congr h r s).1, (equation13 hX hd' hπ' r s).integral_binomial, meanMutuals]
+  split_ifs with hrs
+  · subst hrs
+    rw [← dyadBlock_two_mul_card, Nat.mul_div_cancel_left _ two_pos]
+    push_cast
+    ring
+  · push_cast
+    ring
 
 omit [Fintype K] [IsProbabilityMeasure P] in
 /-- **Equation (15)** (`holland1983:eq:15`). The variance of `M(r, s)` in a stochastic blockmodel
-with block densities `π`; at `π = π̂` it is the maximum likelihood estimate `V̄_M(r, s)`
-(`mle_functional`). -/
+with block densities `π`, the variance of the binomial law of Eq. (13); at `π = π̂` it is the
+maximum likelihood estimate `V̄_M(r, s)` (`mle_functional`). -/
 theorem equation15 (hX : IsStochasticBlockmodel X b P) (hd : HasBlockDensities X b P π) (r s : K) :
     Var[fun ω ↦ (mutuals b (X ω) r s : ℝ); P] = varMutuals b π r s := by
-  simp only [dyadBlock_mutuals]
-  rw [BernoulliSum.variance_sum_toNat (mutual_iIndepFun hX) (fun e ↦ aemeasurable_mutual hX _ _),
-    varMutuals_eq, meanMutuals_eq,
-    sum_congr rfl fun e he ↦ by rw [mutual_real hX hd (mem_filter.1 he).2], sum_const,
-    nsmul_eq_mul, ← mul_assoc]
+  obtain ⟨π', hd', hπ', h⟩ := exists_densities hX hd
+  rw [← (meanMutuals_congr h r s).2, (equation13 hX hd' hπ' r s).variance_binomial, varMutuals]
+  split_ifs with hrs
+  · subst hrs
+    rw [← dyadBlock_two_mul_card, Nat.mul_div_cancel_left _ two_pos]
+    push_cast
+    ring
+  · push_cast
+    ring
 
 private theorem sum_le_eq_sum_subtype {M : Type*} [AddCommMonoid M] (f : K → K → M) :
     ∑ r, ∑ s with r ≤ s, f r s = ∑ e : {e : K × K // e.1 ≤ e.2}, f e.1.1 e.1.2 := by

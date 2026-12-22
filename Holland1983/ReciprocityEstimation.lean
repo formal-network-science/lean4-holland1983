@@ -201,11 +201,32 @@ private theorem sum_mul_sum_pairs (p : AdjArray V Bool → ℝ) (b : V → K) (r
   rw [sum_comm]
   exact sum_congr rfl fun i _ ↦ sum_comm
 
-/-- **Equation (38)** (`holland1983:eq:38`). The expected value of `M`. The factor `1 / 2` enters
-because each dyad is counted twice. -/
-theorem equation38 (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) :
-    ∑ y, sbrProb b ρ θ y * numMutuals b y
-      = 1 / 2 * ∑ r, ∑ s, numPairs b r s * mutualProb ρ θ r s := by
+/-- **p. 124** (`holland1983:tie-probability`). `m_rs + a_rs` is the probability that `X_ij = 1` for
+`(i, j) ∈ B_r × B_s`. -/
+theorem prob_tie {b : V → K} (ρ : ℝ) (θ : K → K → ℝ) {i j : V} (hij : i ≠ j) :
+    ∑ y with y.1 i j = true, sbrProb b ρ θ y =
+      mutualProb ρ θ (b i) (b j) + asymProb ρ θ (b i) (b j) := by
+  have h := sum_sbrProb_mul_dyad b ρ θ hij fun k _ ↦ if k = true then 1 else 0
+  simp only [mul_ite, mul_one, mul_zero, ← sum_filter] at h
+  rw [h, sum_filter]
+  simp [Fintype.sum_prod_type, pairProb]
+
+/-- **p. 124** (`holland1983:mutual-probability`). `m_rs` is the probability of a mutual tie,
+`D_ij = (1, 1)`, for any pair in the pair-block `B_r × B_s`. -/
+theorem prob_mutual {b : V → K} (ρ : ℝ) (θ : K → K → ℝ) {i j : V} (hij : i ≠ j) :
+    ∑ y with y.1 i j = true ∧ y.1 j i = true, sbrProb b ρ θ y = mutualProb ρ θ (b i) (b j) := by
+  have h := sum_sbrProb_mul_dyad b ρ θ hij fun k l ↦ if k = true ∧ l = true then 1 else 0
+  simp only [mul_ite, mul_one, mul_zero, ← sum_filter] at h
+  rw [h, sum_filter]
+  simp [Fintype.sum_prod_type, pairProb]
+
+/-- The first equality of **Equation (38)** (`holland1983:eq:38`): the expected value of `M` is half
+the sum over the pairs of the probabilities of `D_ij = (1, 1)`. The factor `1 / 2` enters because
+each dyad is counted twice. -/
+theorem equation38_sum (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) :
+    ∑ y, sbrProb b ρ θ y * numMutuals b y =
+      1 / 2 * ∑ r, ∑ s, ∑ i ∈ block b r, ∑ j ∈ block b s with j ≠ i,
+        ∑ y with y.1 i j = true ∧ y.1 j i = true, sbrProb b ρ θ y := by
   have h1 : ∀ y : AdjArray V Bool, (numMutuals b y : ℝ) = 1 / 2 * ∑ r, ∑ s,
       ∑ i ∈ block b r, ∑ j ∈ block b s with j ≠ i, ((y.1 i j).toNat : ℝ) * (y.1 j i).toNat := by
     intro y
@@ -226,59 +247,42 @@ theorem equation38 (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) :
   rw [sum_comm]
   refine sum_congr rfl fun s _ ↦ ?_
   rw [sum_mul_sum_pairs]
-  refine sum_pairs b r s ?_
-  rintro i j hij rfl rfl
-  rw [sum_sbrProb_mul_dyad b ρ θ hij fun k l ↦ (k.toNat : ℝ) * l.toNat]
-  simp [Fintype.sum_prod_type, pairProb]
+  refine sum_congr rfl fun i _ ↦ sum_congr rfl fun j _ ↦ ?_
+  rw [sum_filter]
+  refine sum_congr rfl fun y _ ↦ ?_
+  cases y.1 i j <;> cases y.1 j i <;> simp
 
-/-- **Equation (39)** (`holland1983:eq:39`). The expected value of `X_{++}(r, s)`. -/
+/-- **Equation (38)** (`holland1983:eq:38`). The expected value of `M`, as every pair in the
+pair-block `B_r × B_s` has probability `m_rs` of a mutual tie. -/
+theorem equation38 (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) :
+    ∑ y, sbrProb b ρ θ y * numMutuals b y
+      = 1 / 2 * ∑ r, ∑ s, numPairs b r s * mutualProb ρ θ r s := by
+  rw [equation38_sum]
+  refine congrArg _ (sum_congr rfl fun r _ ↦ sum_congr rfl fun s _ ↦ sum_pairs b r s ?_)
+  rintro i j hij rfl rfl
+  exact prob_mutual ρ θ hij
+
+/-- The first equality of **Equation (39)** (`holland1983:eq:39`): the expected value of
+`X_{++}(r, s)` is the sum over the pairs of the probabilities of `X_ij = 1`. -/
+theorem equation39_sum (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) (r s : K) :
+    ∑ y, sbrProb b ρ θ y * ties b y r s =
+      ∑ i ∈ block b r, ∑ j ∈ block b s with j ≠ i, ∑ y with y.1 i j = true, sbrProb b ρ θ y := by
+  simp only [ties, Nat.cast_sum]
+  rw [sum_mul_sum_pairs]
+  refine sum_congr rfl fun i _ ↦ sum_congr rfl fun j _ ↦ ?_
+  rw [sum_filter]
+  refine sum_congr rfl fun y _ ↦ ?_
+  cases y.1 i j <;> simp
+
+/-- **Equation (39)** (`holland1983:eq:39`). The expected value of `X_{++}(r, s)`, as every pair in
+the pair-block `B_r × B_s` has probability `m_rs + a_rs` of a tie. -/
 theorem equation39 (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) (r s : K) :
     ∑ y, sbrProb b ρ θ y * ties b y r s =
       numPairs b r s * (mutualProb ρ θ r s + asymProb ρ θ r s) := by
-  simp only [ties, Nat.cast_sum]
-  rw [sum_mul_sum_pairs]
+  rw [equation39_sum]
   refine sum_pairs b r s ?_
   rintro i j hij rfl rfl
-  rw [sum_sbrProb_mul_dyad b ρ θ hij fun k _ ↦ (k.toNat : ℝ)]
-  simp [Fintype.sum_prod_type, pairProb]
-
-/-- **p. 124** (`holland1983:tie-probability`). `m_rs + a_rs` is the probability that `X_ij = 1` for
-`(i, j) ∈ B_r × B_s`. -/
-theorem prob_tie {b : V → K} (ρ : ℝ) (θ : K → K → ℝ) {i j : V} (hij : i ≠ j) :
-    ∑ y with y.1 i j = true, sbrProb b ρ θ y =
-      mutualProb ρ θ (b i) (b j) + asymProb ρ θ (b i) (b j) := by
-  have h := sum_sbrProb_mul_dyad b ρ θ hij fun k _ ↦ if k = true then 1 else 0
-  simp only [mul_ite, mul_one, mul_zero, ← sum_filter] at h
-  rw [h, sum_filter]
-  simp [Fintype.sum_prod_type, pairProb]
-
-/-- **p. 124** (`holland1983:mutual-probability`). `m_rs` is the probability of a mutual tie,
-`D_ij = (1, 1)`, for any pair in the pair-block `B_r × B_s`. -/
-theorem prob_mutual {b : V → K} (ρ : ℝ) (θ : K → K → ℝ) {i j : V} (hij : i ≠ j) :
-    ∑ y with y.1 i j = true ∧ y.1 j i = true, sbrProb b ρ θ y = mutualProb ρ θ (b i) (b j) := by
-  have h := sum_sbrProb_mul_dyad b ρ θ hij fun k l ↦ if k = true ∧ l = true then 1 else 0
-  simp only [mul_ite, mul_one, mul_zero, ← sum_filter] at h
-  rw [h, sum_filter]
-  simp [Fintype.sum_prod_type, pairProb]
-
-/-- The middle terms of Eqs. (38) and (39) (`holland1983:eq:38`): the expected values of `M` and of
-`X_{++}(r, s)` as sums over the pairs of the probabilities of `D_ij = (1, 1)` and of `X_ij = 1`. -/
-theorem equation38_39_sums (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) :
-    ∑ y, sbrProb b ρ θ y * numMutuals b y =
-        1 / 2 * ∑ r, ∑ s, ∑ i ∈ block b r, ∑ j ∈ block b s with j ≠ i,
-          ∑ y with y.1 i j = true ∧ y.1 j i = true, sbrProb b ρ θ y ∧
-      ∀ r s, ∑ y, sbrProb b ρ θ y * ties b y r s =
-        ∑ i ∈ block b r, ∑ j ∈ block b s with j ≠ i, ∑ y with y.1 i j = true, sbrProb b ρ θ y := by
-  constructor
-  · rw [equation38]
-    refine congrArg _ (sum_congr rfl fun r _ ↦ sum_congr rfl fun s _ ↦ (sum_pairs b r s ?_).symm)
-    rintro i j hij rfl rfl
-    exact prob_mutual ρ θ hij
-  · intro r s
-    rw [equation39]
-    refine (sum_pairs b r s ?_).symm
-    rintro i j hij rfl rfl
-    exact prob_tie ρ θ hij
+  exact prob_tie ρ θ hij
 
 /-- **Equations (40) and (41)** (`holland1983:eq:40`). The likelihood equations: `ρ` and `θ` are
 maximum likelihood estimates if and only if `M = ½ ∑_rs b_rs m_rs` and

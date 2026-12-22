@@ -87,7 +87,8 @@ theorem eq_pairProb {m a n : K → K → ℝ} {ρ : ℝ}
   · rw [nullProb, e4, one_div_one_div]
 
 /-- **p. 131** (`holland1983:odds-ratio`). The parameter `ρ` is a log-odds ratio: the odds of
-`X_ij = 1` are `exp ρ` times higher when `X_ji = 1` than when `X_ji = 0`. -/
+`X_ij = 1` are `exp ρ` times higher when `X_ji = 1` than when `X_ji = 0`. This covers the `ρ` of
+the `p₁` distribution, by `p1_special_case` with every node a block of its own. -/
 theorem odds_ratio (ρ : ℝ) (θ : K → K → ℝ) (r s : K) :
     mutualProb ρ θ r s / asymProb ρ θ s r =
       Real.exp ρ * (asymProb ρ θ r s / nullProb ρ θ r s) := by
@@ -328,9 +329,10 @@ theorem sbrProb_zero (b : V → K) (θ : K → K → ℝ) (x : AdjArray V Bool) 
   rw [← equation8 hsb hd x, (equation33 hsb hd hπ x).1, equation34]
   simp only [hθ]
 
-/-- **p. 121** (`holland1983:identifiable`). The parameters of the stochastic blockmodel with
-reciprocity are determined by its probability function: `ρ` if there are two nodes, and `θ_rs` for
-each pair-block that has pairs. -/
+/-- The parameters of the stochastic blockmodel with reciprocity are determined by its probability
+function: `ρ` if there are two nodes, and `θ_rs` for each pair-block that has pairs. So the "one
+parameter more" of p. 121 (`sbrProb_zero`) is a parameter of the distribution. The paper does not
+state this. -/
 theorem sbrProb_injective (b : V → K) {ρ ρ' : ℝ} {θ θ' : K → K → ℝ}
     (h : sbrProb b ρ θ = sbrProb b ρ' θ') :
     (2 ≤ Fintype.card V → ρ = ρ') ∧ ∀ r s, numPairs b r s ≠ 0 → θ r s = θ' r s := by

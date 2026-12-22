@@ -19,7 +19,8 @@ variable {V K α β Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [Bot α] [
   [Bot β] [MeasurableSpace β] {b : V → K} {m : ℕ}
 
 /-- **Theorem 1** (`holland1983:thm:1`). If `X` is a stochastic blockmodel and `Y_ij = f(X_ij)` for
-`i ≠ j`, then `Y` is a stochastic blockmodel with the same node partition. -/
+`i ≠ j`, then `Y` is a stochastic blockmodel with the same node partition. For the patterns of `m`
+relations every `f` is measurable. -/
 theorem theorem1 {X : Ω → AdjArray V α} {Y : Ω → AdjArray V β} (hX : IsStochasticBlockmodel X b P)
     (f : α → β) (hf : Measurable f) (hY : ∀ ω i j, i ≠ j → (Y ω).1 i j = f ((X ω).1 i j)) :
     IsStochasticBlockmodel Y b P := by
@@ -40,7 +41,11 @@ relation is a stochastic blockmodel. -/
 theorem corollary1_single {X : Ω → AdjArray V (Fin m → Bool)} {Y : Ω → AdjArray V Bool}
     (hX : IsStochasticBlockmodel X b P) (k : Fin m) (hY : ∀ ω i j, (Y ω).1 i j = (X ω).1 i j k) :
     IsStochasticBlockmodel Y b P := by
-  exact theorem1 hX (fun z ↦ z k) .of_discrete fun ω i j _ ↦ hY ω i j
+  -- Corollary 1 with the one relation `R(k)`; the entry of a pattern of one relation is `z 0`
+  have h := corollary1 hX (fun _ : Fin 1 ↦ k)
+    (Y := fun ω ↦ ⟨fun i j _ ↦ (X ω).1 i j k, fun i ↦ funext fun _ ↦ congrFun ((X ω).2 i) k⟩)
+    fun _ _ _ _ ↦ rfl
+  exact theorem1 h (fun z ↦ z 0) .of_discrete fun ω i j _ ↦ hY ω i j
 
 /-- **Corollary 2** (`holland1983:cor:2`). The aggregate of the relations of a stochastic
 blockmodel, `Y_ij = 1` if `X_ij(k) = 1` for some `k` (Eq. (3)), is a stochastic blockmodel with the
@@ -176,7 +181,7 @@ theorem sb_iff_psb {X : Ω → AdjArray V α} :
 
 /-- **Theorem 2** (`holland1983:thm:2`). If `X` is a pair-dependent stochastic blockmodel and
 `(Y_ij, Y_ji) = f(X_ij, X_ji)` for all `i ≠ j`, then `Y` is a pair-dependent stochastic blockmodel
-with the same node partition. -/
+with the same node partition. For the patterns of `m` relations every `f` is measurable. -/
 theorem theorem2 {X : Ω → AdjArray V α} {Y : Ω → AdjArray V β}
     (hX : IsPairDependentBlockmodel X b P) (f : α × α → β × β) (hf : Measurable f)
     (hY : ∀ ω i j, i ≠ j → ((Y ω).1 i j, (Y ω).1 j i) = f ((X ω).1 i j, (X ω).1 j i)) :

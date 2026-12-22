@@ -1,30 +1,20 @@
 # label	±other	reason
-holland1983:cor:1-single	-holland1983:cor:1	the matrix of one relation has entries in {0, 1}, not vectors of length 1, so the proof applies Theorem 1 to the coordinate k, as Corollary 1 does to several
 holland1983:eq:8	+holland1983:eq:6	b_rs is in the statement
 holland1983:ties-independent	-holland1983:bernoulli	the independence of the X_ij is part of Definition 3; the statement does not need the densities
 holland1983:ties-binomial	+holland1983:eq:6	b_rs is in the statement
 holland1983:eq:13	+holland1983:eq:6	b_rs is in the statement
 holland1983:eq:13	+holland1983:sb-is-psb	the summands X_ij X_ji are functions of the dyad vectors, which are independent in a stochastic blockmodel
-holland1983:eq:14	-holland1983:eq:13	the mean is that of the sum of the Bernoulli variables that Eq. (13) names (mutual-bernoulli), without the binomial law
 holland1983:eq:14	+holland1983:eq:6	b_rs is in the statement
-holland1983:eq:15	-holland1983:eq:13	the variance is that of the sum of the independent Bernoulli variables that Eq. (13) names (mutual-bernoulli), without the binomial law
 holland1983:eq:15	+holland1983:eq:6	b_rs is in the statement
-holland1983:eq:15	+holland1983:sb-is-psb	the independence of the summands, as in Eq. (13)
 holland1983:eq:23	+holland1983:eq:17	m, a, n are the values of the pair-distribution of Eq. (17)
 holland1983:eq:33	+holland1983:eq:6	b_rs is in the statement
 holland1983:eq:38	+holland1983:eq:6	b_rs is in the statement
-holland1983:eq:38	+holland1983:eq:34	the probability function of Eq. (35) is a product over the dyads because it is Eq. (31) under the constraint (34)
-holland1983:eq:38	+holland1983:hl-family	the product over the dyads is that of the exponential family of Holland and Leinhardt, of which the paper says that the model is a special case
-holland1983:eq:38	+holland1983:eq:39	`equation38_39_sums` states the middle terms of both equations
-holland1983:eq:38	+holland1983:tie-probability	the paper reads m_rs + a_rs as the probability of a tie under Eq. (39), the middle term of which this is
-holland1983:eq:38	+holland1983:mutual-probability	the paper reads m_rs as the probability of a mutual dyad under Eq. (38), the middle term of which this is
 holland1983:eq:39	+holland1983:eq:6	b_rs is in the statement
-holland1983:eq:39	+holland1983:eq:34	as for Eq. (38)
-holland1983:eq:39	+holland1983:hl-family	as for Eq. (38)
 holland1983:eq:46	+holland1983:eq:42	the margin is one of the table Y of Eqs. (42)-(45)
-holland1983:eq:48	+holland1983:eq:47	the margin of the table Y, symmetric under the exchange of r, k with s, l, is that of Eq. (47)
 holland1983:loglinear-fit	+holland1983:eq:40	the margins are compared through the likelihood equations (40) and (41)
 holland1983:fig:5-worksheet	+holland1983:fig:5	the worksheet starts from the counts b_rs
+holland1983:product-correlated	-holland1983:product-more-likely	the paper infers the dependence of two entries from each being more likely given X_ik(1) = 1, which does not follow; the proof compares the probability that neither entry has an intermediary with the product of the marginals
+holland1983:product-correlated	+holland1983:product-def	the product is in the statement
 holland1983:product-not-closed	+holland1983:sb-is-psb	a stochastic blockmodel is pair-dependent, so one argument excludes both
 holland1983:product-not-closed-example	+holland1983:sb-is-psb	the first example is a stochastic blockmodel, to which the claim is applied as to a pair-dependent one
 holland1983:product-not-closed-example	+holland1983:sb-exists	the first example is constructed as a stochastic blockmodel with given pair-distributions

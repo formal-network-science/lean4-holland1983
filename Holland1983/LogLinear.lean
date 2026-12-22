@@ -80,8 +80,12 @@ theorem equation47 (b : V → K) (x : AdjArray V Bool) (r s : K) :
 `Y(r, s, +, 1)`. -/
 theorem equation48 (b : V → K) (x : AdjArray V Bool) (r s : K) :
     ties b x s r = ∑ k, pairTable b x r s k true := by
-  rw [equation47]
-  exact sum_congr rfl fun k _ ↦ pairTable_symm b x s r true k
+  simp only [ties, Fintype.sum_bool, pairTable_eq_sum, ← sum_add_distrib, sum_filter]
+  rw [sum_comm]
+  refine sum_congr rfl fun i _ ↦ sum_congr rfl fun j _ ↦ ?_
+  by_cases h : j = i
+  · simp [h]
+  · cases x.1 i j <;> cases x.1 j i <;> simp [h, Ne.symm h]
 
 end Table
 

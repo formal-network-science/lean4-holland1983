@@ -62,7 +62,6 @@ holland1983:rho-positive	claim	0
 holland1983:theta-density	claim	0	
 holland1983:eq:34	equation	1	
 holland1983:one-more-parameter	claim	0	
-holland1983:identifiable	claim	0	
 holland1983:p1-special-case	claim	0	
 holland1983:cliquing	claim	0	
 holland1983:cliquing-larger	claim	0	holland1983:cliquing
@@ -71,8 +70,8 @@ holland1983:sufficient-statistics	claim	0
 holland1983:mle-moment	claim	1	
 holland1983:tie-probability	claim	0	
 holland1983:mutual-probability	claim	0	
-holland1983:eq:38	equation	1	
-holland1983:eq:39	equation	1	
+holland1983:eq:38	equation	1	holland1983:mutual-probability
+holland1983:eq:39	equation	1	holland1983:tie-probability
 holland1983:eq:40	equation	1	holland1983:mle-moment,holland1983:eq:38,holland1983:eq:39
 holland1983:no-closed-form	claim	0	
 holland1983:eq:42	equation	0	
@@ -107,7 +106,7 @@ holland1983:zero-column	claim	0
 holland1983:product-def	claim	0	
 holland1983:product-same-distribution	claim	0	
 holland1983:product-more-likely	claim	0	
-holland1983:product-correlated	claim	0	
+holland1983:product-correlated	claim	1	holland1983:product-more-likely
 holland1983:product-not-closed	claim	1	holland1983:product-correlated
 holland1983:product-not-closed-example	claim	1	holland1983:product-not-closed
 # Section 5.2.

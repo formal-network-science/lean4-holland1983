@@ -12,7 +12,7 @@ second repository of the collection needs moves up the tree, to the lowest hub a
 | --- | --- |
 | `Analysis/ProportionalFitting` | iterative proportional fitting on finite tables: its convergence, and its limit for data with a fitted table |
 | `FieldTheory/Septic` | a polynomial of degree 7 over `ℚ` whose roots are not solvable by radicals |
-| `Probability/BernoulliSum` | sums of independent Bernoulli variables over the fibres of a map: independence, the binomial law, mean and variance |
+| `Probability/BernoulliSum` | sums of independent Bernoulli variables over the fibres of a map: independence, the binomial law; the mean and the variance of a binomial variable |
 | `Probability/BoundedCentralLimit` | the central limit theorem for triangular arrays of uniformly bounded independent variables, and limits in distribution of sums and products with sequences that converge in probability |
 | `Probability/ChiSquared` | the square of a standard normal variable has the gamma law of shape `1/2` and rate `1/2` |
 | `Probability/DyadSum` | sums and products over the pairs of distinct elements, and over the arrays with given diagonal |

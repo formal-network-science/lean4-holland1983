@@ -1028,7 +1028,9 @@ variable {K : Type*} [Fintype K] [LinearOrder K] {Ω : ℕ → Type*} [∀ n, Me
 /-- **p. 126** (`holland1983:llr-chisq`). For a stochastic blockmodel with block densities in
 `(0, 1)`, that is, under `H₀`, the likelihood ratio statistic is asymptotically distributed as
 chi-square with one degree of freedom (the gamma law of shape `1/2` and rate `1/2`) when the number
-of blocks is fixed and the number of nodes tends to infinity. -/
+of blocks is fixed and the number of nodes tends to infinity. The paper gives no proof. The
+statistic is close to the square of `adjustedDeltaM` (`abs_logLikelihoodRatio_sub_le`), which is
+asymptotically the square of a standard normal variable (`adjustedDeltaM_tendsto`). -/
 theorem logLikelihoodRatio_tendsto (V : ℕ → Type*) [∀ n, Fintype (V n)] [∀ n, LinearOrder (V n)]
     {b : ∀ n, V n → K} {X : ∀ n, Ω n → AdjArray (V n) Bool} {π : K → K → ℝ}
     (hV : Tendsto (fun n ↦ Fintype.card (V n)) atTop atTop)
