@@ -186,7 +186,10 @@ they can: with `g` nodes, `m̂ = 2M / (g (g - 1))` and `â = (X_{++} - 2M) / (g 
 `θ̂` follow from Eqs. (29) and (30) ([`closed_form_of_one_block`](../../Holland1983/ReciprocityEstimation.lean#L313)). With two blocks the claim holds in
 a strong sense ([`no_closed_form`](../../Holland1983/ClosedForm.lean#L155)): for a digraph on two blocks of three nodes, `exp ρ̂` is a root of
 an irreducible polynomial of degree 7 over `ℚ` whose Galois group is the full symmetric group, so it
-cannot be expressed by field operations and roots.
+cannot be expressed by field operations and roots. The degree is the one known for log-linear
+models: `m` two-by-two tables with a common odds ratio have maximum likelihood degree `2^m - 1`
+(Brysiewicz and Maraj 2023, [arXiv:2310.13064](https://arxiv.org/abs/2310.13064), Corollary 38), and
+two blocks give three pair-blocks.
 
 ### E8. P. 123: which parameter is larger
 
@@ -410,7 +413,8 @@ marked † are known here only from their abstract or catalogue record.
   with given blocks for one relation, its exponential form, and the expected number of mutual pairs
   for Sampson's data, 11.90 against 15 observed, without a variance or a test. In the
   discussion Haberman (1981, pp. 60–61) doubts that the likelihood ratio for `ρ = 0` in `p₁` has a
-  chi-square limit, and allows that the approximation may hold tolerably well.
+  chi-square limit, and allows that the approximation may hold tolerably well; the authors expect it
+  to be correct under some conditions on the other parameters (p. 64).
 - Fienberg and Wasserman (1981), [doi](https://doi.org/10.2307/270741) †, treat `p₁` and its version for
   groups of nodes as log-linear models of contingency tables, fitted by iterative proportional
   fitting. The technical report of 1979 that preceded the chapter was read. Csiszár (1975),
