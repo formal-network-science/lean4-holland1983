@@ -75,7 +75,7 @@ The paper uses only the statements of these results.
 | Holland and Leinhardt, the exponential family, `p₁`, `ρ > 0` | pp. 121–123 | correct |
 | Holland and Leinhardt, the expected number of mutual pairs | p. 118 | correct: 8.859, printed 8.86 |
 | Holland and Leinhardt, the fit to Sampson's data | p. 131 | correct. The source's estimate 3.14 is 3.15 to two decimals; the source compares 30.41 with the same chi-square distribution, as an approximation supported by simulations (E6) |
-| Fienberg and Wasserman, proportional fitting "for models of this type" | p. 124 | the convergence holds. The 1979 report that preceded the chapter does not treat this model; the chapter itself was not available to this audit |
+| Fienberg and Wasserman, proportional fitting "for models of this type" | p. 124 | the convergence holds from a table of ones, which gives the paper's numbers. The 1979 report that preceded the chapter does not treat this model, and its starting table for grouped nodes would not give them (Section 10); the chapter itself was not available to this audit |
 
 The other citations give context: the history and uses of blockmodels, the data, and related
 statistical models.
@@ -417,8 +417,19 @@ marked † are known here only from their abstract or catalogue record.
   to be correct under some conditions on the other parameters (p. 64).
 - Fienberg and Wasserman (1981), [doi](https://doi.org/10.2307/270741) †, treat `p₁` and its version for
   groups of nodes as log-linear models of contingency tables, fitted by iterative proportional
-  fitting. The technical report of 1979 that preceded the chapter was read. Csiszár (1975),
-  [doi](https://doi.org/10.1214/aop/1176996454) †, proves the convergence of cyclic I-projections.
+  fitting. The [technical report of 1979](https://conservancy.umn.edu/server/api/core/bitstreams/2dd80721-c7f2-4963-829a-1575d25e50be/content)
+  that preceded the chapter was read. It calls the asymptotic distributions of the likelihood ratios
+  for `p₁` "difficult to derive", and sees "strong evidence", which it takes from Holland and
+  Leinhardt, that the one for `ρ = 0` is chi-square with one degree of freedom (p. 19). For grouped
+  nodes with one `ρ` it starts the algorithm from a table with 2 in the cells of null and mutual
+  pairs within a group and 1 elsewhere (p. 42, Eq. (31)). The table to be fitted counts every pair
+  within a group once in each order, asymmetric pairs too, so no such correction is needed: it makes
+  the fitted odds ratio within groups four times the one between groups, where the model has them
+  equal (p. 38), and the fitted values (Table 14, p. 51) are not the maximum likelihood estimates.
+  For Sampson's data that start would give the likelihood ratio 1.05 in place of 3.13
+  ([`loglinear_fit.py`](numerics/loglinear_fit.py)).
+- Csiszár (1975), [doi](https://doi.org/10.1214/aop/1176996454) †, proves the convergence of cyclic
+  I-projections.
 
 The paper adds the definition of the stochastic blockmodel for several relations, stochastic
 equivalence, the closure under aggregation, and the blockmodel with reciprocity.
