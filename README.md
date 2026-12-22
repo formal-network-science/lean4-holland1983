@@ -14,10 +14,10 @@ two nodes. It estimates the model for given blocks, extends it to dependence bet
 data on the monks of a monastery.
 
 Every mathematical claim of the paper is formalized and proved, the results of other works that it
-uses included, except one that is false: the statistic `δ_M` by which the paper tests for
-reciprocity is not asymptotically standard normal. The formalization proves this, and the limit
-theorem for the statistic with the right variance. The interpretation of the data and the
-suggestions without precise content are not formalized
+uses included, except one that is false: for fixed block densities, the statistic `δ_M` by which the
+paper tests for reciprocity is not asymptotically standard normal. The formalization proves this,
+and the limit theorem for the statistic with the right variance. The interpretation of the data and
+the suggestions without precise content are not formalized
 ([`REPORT.md`](docs/Holland1983/REPORT.md), Section 9).
 
 ## Status

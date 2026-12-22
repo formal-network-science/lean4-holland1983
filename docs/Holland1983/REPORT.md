@@ -430,7 +430,7 @@ equivalence, the closure under aggregation, and the blockmodel with reciprocity.
 - **Models with block and node parameters.** Wang and Wong (1987), [doi](https://doi.org/10.1080/01621459.1987.10478385), add block parameters to
   `p₁`, for blocks whose nodes need not be alike. For Sampson's data one block parameter reduces
   `ρ̂` from 3.14 to 1.52, which they compare with the paper's 1.01 (p. 17). They place the paper's
-  model within the class of Fienberg and Wasserman (1981; p. 10), and use the chi-square
+  model within the class of Fienberg and Wasserman (1981) on p. 10, and use the chi-square
   distribution for likelihood ratios only as a rough guideline, since the number of parameters grows
   (p. 13). Anderson, Wasserman and Faust (1992), [doi](https://doi.org/10.1016/0378-8733(92)90017-2), define stochastic blockmodels as the paper's
   pair-dependent ones, with independent dyads, and discuss the fit by the likelihood ratio; they do
