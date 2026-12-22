@@ -50,6 +50,5 @@ from the session transcript:
 
 Later the same day the main session read Wang and Wong (1987), which the maintainer provided, and
 added it and other works to the report's literature section.
-On 2026-12-22 it reread the 1979 report that preceded Fienberg and Wasserman (1981), which the
-maintainer provided, and added its starting table to the literature section and to
-[`loglinear_fit.py`](numerics/loglinear_fit.py).
+On 2026-12-22 it read Fienberg and Wasserman (1981), which the maintainer provided, and completed the
+report's account of it.

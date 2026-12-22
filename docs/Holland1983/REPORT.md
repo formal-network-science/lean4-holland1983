@@ -37,7 +37,7 @@ Status of the formalization:
 | Notation and wording | E1: the independence in Definition 5. E3: an index in Eqs. (42)–(45), and the diagonal in Eq. (42). E8: `θ_rs` for `θ_rr`. E9: `ρ ≠ 0` for `ρ = 0`. E14: typos |
 | Missing hypotheses | the dependence of the entries of a product (Section 4) |
 | Redundant hypotheses | the positivity assumed before Eq. (28) (Section 5) |
-| Use of cited results | correct (Section 2) |
+| Use of cited results | correct; the source for iterative proportional fitting applies the method to other models of the same class (Section 2) |
 
 ## 2. Results from prior work and how the paper uses them
 
@@ -75,7 +75,7 @@ The paper uses only the statements of these results.
 | Holland and Leinhardt, the exponential family, `p₁`, `ρ > 0` | pp. 121–123 | correct |
 | Holland and Leinhardt, the expected number of mutual pairs | p. 118 | correct: 8.859, printed 8.86 |
 | Holland and Leinhardt, the fit to Sampson's data | p. 131 | correct. The source's estimate 3.14 is 3.15 to two decimals; the source compares 30.41 with the same chi-square distribution, as an approximation supported by simulations (E6) |
-| Fienberg and Wasserman, proportional fitting "for models of this type" | p. 124 | the convergence holds from a table of ones, which gives the paper's numbers. The 1979 report that preceded the chapter does not treat this model, and its starting table for grouped nodes would not give them (Section 10); the chapter itself was not available to this audit |
+| Fienberg and Wasserman, proportional fitting "for models of this type" | p. 124 | correct for the method: the table, and the fit of the margins that are the sufficient statistics. The chapter carries it out for `p₁`, its special cases and its extension with differential reciprocity (pp. 164–167), and for the version of `p₁` for groups, with the six two-way margins (p. 183). Of the other special cases of its class for groups it says only that "some" can be fitted so (p. 183), and the paper's model is one of those whose fit it does not discuss: the margins `[34]`, `[123]` and `[124]` are the paper's, and the convergence for them is proved here. The authors' article of 1980, which the paper also cites, was not read |
 
 The other citations give context: the history and uses of blockmodels, the data, and related
 statistical models.
@@ -141,7 +141,9 @@ The summands contain `X_rs` where `X_ij` is meant. The sums are over all `i ∈ 
 Eq. (42) with `r = s` this includes `i = j`, where `X_ii = 0` by convention, so `Y(r, r, 0, 0)`
 would count the `b_r` nodes as null pairs; in Eqs. (43)–(45) these terms vanish. The paper's numbers
 are those of the pairs of distinct nodes: with the diagonal the fit would give `ρ̂ = 1.46` and the
-likelihood ratio 7.32 ([`loglinear_fit.py`](numerics/loglinear_fit.py)). [`pairTable`](../../palomar/Holland1983/Challenge.lean#L141) counts pairs of distinct nodes, as Eqs. (6)
+likelihood ratio 7.32 ([`loglinear_fit.py`](numerics/loglinear_fit.py)). In the source of the table
+the entries of a pair-block sum to `b_r (b_s - δ_rs)` (Fienberg and Wasserman 1981, p. 180).
+[`pairTable`](../../palomar/Holland1983/Challenge.lean#L141) counts pairs of distinct nodes, as Eqs. (6)
 and (7) do.
 
 ### E4. Figure 5 computes with rounded densities
@@ -173,9 +175,11 @@ and Wong (1987, p. 17) also print 3.14.
 
 The paper calls 30.41 "much larger than the conventional significance levels of the chi-square
 distribution on 1 degree of freedom". Its probability under that distribution is below `10⁻⁶`
-([`chiSquared_tail_p1_llr`](../../Holland1983/Sampson/P1.lean#L543)). No limit theorem supports this reference: the number of parameters of
-`p₁` grows with the number of nodes, and Holland and Leinhardt (1981, p. 41) say that the standard
-theory does not apply. Their simulations (pp. 41–42) find the approximation "adequate for crude
+([`chiSquared_tail_p1_llr`](../../Holland1983/Sampson/P1.lean#L543)). The paper gives no limit theorem for this reference: the number of
+parameters of `p₁` grows with the number of nodes, and Holland and Leinhardt (1981, p. 41) say that
+the standard theory does not apply. Fienberg and Wasserman (1981, p. 168) suggest that a theorem of
+Haberman (1977, on log-linear models) does, while Haberman (1981, pp. 60–61) doubts the chi-square
+limit. Holland and Leinhardt's simulations (pp. 41–42) find the approximation "adequate for crude
 evaluations", and 30.41 is far beyond any usual level. The formalization states the comparison of
 numbers and no limit theorem for `p₁`.
 
@@ -415,24 +419,31 @@ marked † are known here only from their abstract or catalogue record.
   discussion Haberman (1981, pp. 60–61) doubts that the likelihood ratio for `ρ = 0` in `p₁` has a
   chi-square limit, and allows that the approximation may hold tolerably well; the authors expect it
   to be correct under some conditions on the other parameters (p. 64).
-- Fienberg and Wasserman (1981), [doi](https://doi.org/10.2307/270741) †, treat `p₁` and its version for
-  groups of nodes as log-linear models of contingency tables, fitted by iterative proportional
-  fitting. The [technical report of 1979](https://conservancy.umn.edu/server/api/core/bitstreams/2dd80721-c7f2-4963-829a-1575d25e50be/content)
-  that preceded the chapter was read. It calls the asymptotic distributions of the likelihood ratios
-  for `p₁` "difficult to derive", and sees "strong evidence", which it takes from Holland and
-  Leinhardt, that the one for `ρ = 0` is chi-square with one degree of freedom (p. 19). For grouped
-  nodes with one `ρ` it starts the algorithm from a table with 2 in the cells of null and mutual
-  pairs within a group and 1 elsewhere (p. 42, Eq. (31)). The table to be fitted counts every pair
-  within a group once in each order, asymmetric pairs too, so no such correction is needed: it makes
-  the fitted odds ratio within groups four times the one between groups, where the model has them
-  equal (p. 38), and the fitted values (Table 14, p. 51) are not the maximum likelihood estimates.
-  For Sampson's data that start would give the likelihood ratio 1.05 in place of 3.13
-  ([`loglinear_fit.py`](numerics/loglinear_fit.py)).
+- Fienberg and Wasserman (1981), [doi](https://doi.org/10.2307/270741), represent the graph as a
+  four-way contingency table. For given groups of nodes they state the log-linear model with a choice
+  parameter and a reciprocity parameter for each pair of groups (p. 179, Eqs. (18) and (19)), which is
+  the paper's Eq. (28) in its natural parameters, and name a constant reciprocity parameter as a
+  special case (p. 182, Eq. (32)). They fit that case with additive choice parameters, as `p₁` for
+  groups, by iterative proportional fitting; the paper leaves the choice parameters free. For their
+  tests within `p₁`, that of `ρ = 0` among them, they see "incomplete evidence" of chi-square
+  distributions: a theorem of Haberman (1977, on log-linear models),
+  [doi](https://doi.org/10.1214/aos/1176344001) †, whose conditions the test of `ρ = 0` "appears to
+  satisfy", and the simulations of Holland and Leinhardt (p. 168). Their article of 1980, on several
+  relations, was not read. The
+  [report of 1979](https://conservancy.umn.edu/server/api/core/bitstreams/2dd80721-c7f2-4963-829a-1575d25e50be/content)
+  that preceded the chapter starts the algorithm from a table with 2 for the null and mutual pairs
+  within a group (p. 42, Eq. (31)). This does not lead to the maximum likelihood estimates: within a
+  group the table to be fitted counts the asymmetric pairs in both orders too, and the start makes the
+  fitted odds ratios within groups four times those between groups. The chapter does not mention
+  starting values; its fitted values (p. 187) agree, apart from two misprints for the relation of
+  money, with the fit from a table of ones, from which the formalization starts too.
 - Csiszár (1975), [doi](https://doi.org/10.1214/aop/1176996454) †, proves the convergence of cyclic
   I-projections.
 
 The paper adds the definition of the stochastic blockmodel for several relations, stochastic
-equivalence, the closure under aggregation, and the blockmodel with reciprocity.
+equivalence, the closure under aggregation, the statistic `δ_M`, the estimation and the test of the
+blockmodel with one `ρ` and a free `θ_rs` for each pair-block, and the Bayesian model of unknown
+blocks.
 
 ### Concurrent work
 
