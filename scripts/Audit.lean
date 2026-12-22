@@ -54,6 +54,7 @@ import all Holland1983.Sampson.Data
 import all Holland1983.Sampson.DyadLikelihood
 import all Holland1983.Sampson.LogLikelihood
 import all Holland1983.Sampson.P1
+import all Holland1983.Sampson.P1Certificate
 import all Holland1983.SingleRelation
 import all Holland1983.Solution
 
