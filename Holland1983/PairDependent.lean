@@ -420,13 +420,23 @@ theorem equation31 [IsProbabilityMeasure P] (hX : IsPairDependentBlockmodel X b 
         (fun r s ↦ Real.log (a r s / n r s)) x := by
   refine prob_eq_mul_inv_sum hX.aemeasurable (C := ∏ i, ∏ j with i < j, n (b i) (b j))
     (fun x ↦ ?_) x
-  rw [hX.prob_eq_prod, psbWeight_eq_dyadWeight b fun r s ↦ by
+  -- Eq. (28), as a product over the dyads
+  have h28 : P.real {ω | X ω = x} = ∏ i, ∏ j with i < j,
+      m (b i) (b j) ^ ((x.1 i j).toNat * (x.1 j i).toNat) *
+        a (b i) (b j) ^ ((x.1 i j).toNat * (1 - (x.1 j i).toNat)) *
+        a (b j) (b i) ^ ((1 - (x.1 i j).toNat) * (x.1 j i).toNat) *
+        n (b i) (b j) ^ ((1 - (x.1 i j).toNat) * (1 - (x.1 j i).toNat)) := by
+    rw [equation28 hX hp, prod_pairs_regroup b fun i j ↦ i < j]
+    refine prod_congr rfl fun r _ ↦ prod_congr rfl fun s _ ↦ prod_congr rfl fun i hi ↦
+      prod_congr rfl fun j hj ↦ ?_
+    rw [(mem_filter.1 hi).2, (mem_filter.1 (mem_filter.1 hj).1).2]
+  rw [h28, psbWeight_eq_dyadWeight b fun r s ↦ by
     rw [hm r s, hn r s, mul_comm (a r s)], External.HollandLeinhardt1981.dyadWeight_eq_prod,
     ← prod_mul_distrib]
   refine prod_congr rfl fun i _ ↦ ?_
   rw [← prod_mul_distrib]
-  refine prod_congr rfl fun j hj ↦ ?_
-  rw [hp.prob_dyad (mem_filter.1 hj).2.ne, External.HollandLeinhardt1981.dyadFactor]
+  refine prod_congr rfl fun j _ ↦ ?_
+  rw [External.HollandLeinhardt1981.dyadFactor]
   obtain ⟨h1, h2, h3⟩ := h0 (b i) (b j)
   obtain ⟨-, h2', -⟩ := h0 (b j) (b i)
   have hs : n (b j) (b i) = n (b i) (b j) := hn _ _

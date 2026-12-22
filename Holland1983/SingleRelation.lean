@@ -146,17 +146,16 @@ theorem ties_iIndepFun (hX : IsStochasticBlockmodel X b P) :
   exact BernoulliSum.iIndepFun_sum_toNat hX.indep (fun e ↦ hX.aemeasurable_apply _ _)
     fun e ↦ (b e.1.1, b e.1.2)
 
-omit [IsProbabilityMeasure P] in
 /-- **p. 115** (`holland1983:ties-binomial`). `X_{++}(r, s)` is binomial `(b_rs, π_rs)`. -/
 theorem ties_hasLaw (hX : IsStochasticBlockmodel X b P) (hd : HasBlockDensities X b P π)
     (hπ : ∀ r s, π r s ∈ Set.Icc 0 1) (r s : K) :
     HasLaw (fun ω ↦ ties b (X ω) r s) (binomial (numPairs b r s) ⟨π r s, hπ r s⟩) P := by
   simp only [ties, pairBlock_sum, ← pairBlock_card]
-  refine BernoulliSum.hasLaw_sum_toNat hX.indep (fun e ↦ hX.aemeasurable_apply _ _) _ fun e he ↦ ?_
+  refine BernoulliSum.hasLaw_sum_toNat (bernoulli hX hd hπ).1 (fun e ↦ hX.aemeasurable_apply _ _) _
+    fun e he ↦ ?_
   obtain ⟨rfl, rfl⟩ := Prod.mk.inj (mem_filter.1 he).2
   exact hd _ _ e.2
 
-omit [IsProbabilityMeasure P] in
 /-- **Equation (9)** (`holland1983:eq:9`). The marginal distribution of `X_{++}(r, s)`. -/
 theorem equation9 (hX : IsStochasticBlockmodel X b P) (hd : HasBlockDensities X b P π)
     (hπ : ∀ r s, π r s ∈ Set.Icc 0 1) (r s : K) (k : ℕ) :
