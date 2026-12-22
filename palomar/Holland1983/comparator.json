@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Holland1983.Challenge",
+  "solution_module": "Holland1983.Solution",
+  "theorem_names": [
+    "Holland1983Challenge.sb_equivalent",
+    "Holland1983Challenge.theorem1",
+    "Holland1983Challenge.theorem2",
+    "Holland1983Challenge.equation8",
+    "Holland1983Challenge.equation12",
+    "Holland1983Challenge.isPairDependentBlockmodel_of_sbrProb",
+    "Holland1983Challenge.equation40_41",
+    "Holland1983Challenge.ipfTable_tendsto",
+    "Holland1983Challenge.equation51",
+    "Holland1983Challenge.no_closed_form",
+    "Holland1983Challenge.adjustedDeltaM_tendsto",
+    "Holland1983Challenge.deltaM_not_tendsto_gaussian",
+    "Holland1983Challenge.logLikelihoodRatio_tendsto",
+    "Holland1983Challenge.sampson_fit",
+    "Holland1983Challenge.not_closed_under_product",
+    "Holland1983Challenge.posterior_eq_cond"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -43,6 +43,7 @@ holland1983:delta-normal	claim	0
 # Section 3.
 holland1983:fig:1	figure	0	
 holland1983:fig:1-explained	claim	0	
+holland1983:unordered-pairs	claim	0	
 holland1983:sb-is-psb	claim	0	
 holland1983:eq:17	equation	1	
 holland1983:eq:18	equation	1	
@@ -66,7 +67,10 @@ holland1983:p1-special-case	claim	0
 holland1983:cliquing	claim	0	
 holland1983:cliquing-larger	claim	0	holland1983:cliquing
 # Section 3.2.
+holland1983:sufficient-statistics	claim	0	
 holland1983:mle-moment	claim	1	
+holland1983:tie-probability	claim	0	
+holland1983:mutual-probability	claim	0	
 holland1983:eq:38	equation	1	
 holland1983:eq:39	equation	1	
 holland1983:eq:40	equation	1	holland1983:mle-moment,holland1983:eq:38,holland1983:eq:39
@@ -91,6 +95,9 @@ holland1983:delta-not-significant	claim	0
 holland1983:sbr-fit	claim	0	
 holland1983:sbr-llr	claim	0	
 holland1983:llr-not-significant	claim	0	
+holland1983:p1-fit	claim	0	
+holland1983:p1-llr	claim	0	
+holland1983:p1-llr-significant	claim	0	
 holland1983:p1-odds	claim	0	
 holland1983:odds-ratio	claim	0	
 holland1983:one-mutual-off-diagonal	claim	0	
@@ -99,6 +106,7 @@ holland1983:zero-column	claim	0
 # gives its reason, the correlation.
 holland1983:product-def	claim	0	
 holland1983:product-same-distribution	claim	0	
+holland1983:product-more-likely	claim	0	
 holland1983:product-correlated	claim	0	
 holland1983:product-not-closed	claim	1	holland1983:product-correlated
 holland1983:product-not-closed-example	claim	1	holland1983:product-not-closed
@@ -108,6 +116,7 @@ holland1983:rows-iid	claim	0
 holland1983:similar-sizes	claim	0	
 holland1983:sizes-not-forced	claim	0	
 holland1983:beta-prior	claim	0	
+holland1983:beta-prior-low	claim	0	
 holland1983:beta-prior-concentration	claim	0	
 holland1983:beta-prior-high	claim	0	
 holland1983:uniform-prior	claim	0	

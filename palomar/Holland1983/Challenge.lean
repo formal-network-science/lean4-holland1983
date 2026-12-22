@@ -31,7 +31,19 @@ zero is zero, so `π̂_rs = 0` for a pair-block without pairs.
   variance of `M - M̄` instead of that of `M` (`adjustedDeltaM_tendsto`).
 - In Eqs. (42)–(45) the sums are over `i ≠ j`, and `X_rs` is `X_ij`.
 - Sampson's data have no ties from the second block to the first, so the likelihood has no maximum at
-  finite parameters; `ρ̂` maximizes the likelihood maximized over `θ` (`sampson_fit`). -/
+  finite parameters: `ρ̂` maximizes the likelihood maximized over `θ` (`sampson_fit`). `δ_M` is
+  1.046 for the exact densities, and the printed 1.048 comes from rounded ones.
+
+## How the paper's words are read
+
+- "The number of blocks is small and the number of nodes is large": the blocks `K` and their
+  densities, in `(0, 1)`, are fixed, the number of nodes tends to infinity, and the partition is any
+  sequence of partitions, with blocks that may stay small or empty.
+- The statistic for `H₀` against `H_A` is twice a difference of suprema (`logLikelihoodRatio`), which
+  exists for all data. Its expression by the maximum likelihood estimates (`equation51`) and the limit
+  of iterative proportional fitting (`ipfTable_tendsto`) are stated when estimates exist.
+- "Cannot be solved in closed form" (p. 124) is read as: not by field operations and roots.
+- The binary product has zero diagonal, by the convention of Definition 1. -/
 
 @[expose] public section
 
