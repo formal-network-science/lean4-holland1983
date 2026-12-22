@@ -6,7 +6,7 @@ How this formalization was made, from the run log and the session transcripts.
 
 - Author and maintainer: The-Anh Vu-Le, who chose the paper and asked for its formalization.
 - Formalization: Claude Code 2.1.354, in the VS Code extension, with the model Claude Opus 5.6
-  (`claude-opus-5-6`) for the main session and for every sub-agent, in one session.
+  (`claude-opus-5-6`) for the main session and its sub-agents, in one session.
 - Procedure: the [formalize-math-paper](https://github.com/vltanh/formalize-math-paper) skill,
   version 4.8.2.
 - Review: no person has reviewed the proofs. Sub-agents independent of the writers (Claude Opus
@@ -36,8 +36,9 @@ How it was made:
 - Independent sub-agents compared the proofs with the paper's derivations, and checked the report's
   findings and its literature; the main session wrote the documents and applied the corrections.
 
-Figures, from the start, 2026-12-21 21:18 (UTC−08:00), to the commit that completes
-[`REPORT.md`](REPORT.md), 2026-12-21 22:31 (UTC−08:00), from the session transcript:
+Figures, from the start, 2026-12-21 21:18 (UTC−08:00), to the
+commit that completes the first version of [`REPORT.md`](REPORT.md), 2026-12-21 22:31 (UTC−08:00),
+from the session transcript:
 
 | | |
 | --- | --- |
@@ -46,3 +47,6 @@ Figures, from the start, 2026-12-21 21:18 (UTC−08:00), to the commit that comp
 | Sub-agents' work | 2.5 h; 738 tool calls; tokens: 0.95M output, 3.85M input, 64M cache reads |
 | Main session | 328 tool calls; tokens: 0.40M output, 1.55M input, 42M cache reads |
 | Cost | not tracked |
+
+Later the same day the main session read Wang and Wong (1987), which the maintainer provided, and
+added it and other works to the report's literature section.
