@@ -150,8 +150,9 @@ theorem cliquing (ρ : ℝ) (θ : K → K → ℝ) {r s : K} {d : ℝ}
   simp only [h] at hlt
   linarith
 
-/-- **p. 123** (`holland1983:cliquing-larger`). When cliques are present, `θ_rr` is larger than would
-be predicted by the additive model that agrees with `θ` on the other pair-blocks of `r` and `s`. -/
+/-- **p. 123** (`holland1983:cliquing-larger`). When cliques are present, `θ_rr` is larger than
+would be predicted by the additive model that agrees with `θ` on the other pair-blocks of `r` and
+`s`. -/
 theorem cliquing_larger (ρ : ℝ) (θ : K → K → ℝ) {r s : K} {d t : ℝ} {α β : K → ℝ}
     (hrr : d < mutualProb ρ θ r r + asymProb ρ θ r r)
     (hss : d < mutualProb ρ θ s s + asymProb ρ θ s s)
@@ -169,8 +170,8 @@ section Model
 variable {V K Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   [Fintype V] [LinearOrder V] [Fintype K] [LinearOrder K] {X : Ω → AdjArray V Bool} {b : V → K}
 
-/-- **Equation (34)** (`holland1983:eq:34`). The probability function of Eq. (35) is that of Eq. (31)
-with the parameters `ρ_rs` restricted to `ρ_rs = ρ`. -/
+/-- **Equation (34)** (`holland1983:eq:34`). The probability function of Eq. (35) is that of Eq.
+(31) with the parameters `ρ_rs` restricted to `ρ_rs = ρ`. -/
 theorem equation34 (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) (x : AdjArray V Bool) :
     sbrProb b ρ θ x = psbProb b (fun _ _ ↦ ρ) θ x := by
   have h : ∀ y : AdjArray V Bool, sbrWeight b ρ θ y = psbWeight b (fun _ _ ↦ ρ) θ y := by
@@ -307,9 +308,9 @@ theorem isReciprocalBlockmodel_of_pairProbabilities (hX : IsPairDependentBlockmo
   rw [equation34, equation31 hX hp hm hn h0 x]
   simp only [hρ]
 
-/-- **p. 121** (`holland1983:one-more-parameter`). The stochastic blockmodel with reciprocity has one
-parameter more than the stochastic blockmodel: its probability functions with `ρ = 0` are those of
-the stochastic blockmodels with block densities in `(0, 1)`. -/
+/-- **p. 121** (`holland1983:one-more-parameter`). The stochastic blockmodel with reciprocity has
+one parameter more than the stochastic blockmodel: its probability functions with `ρ = 0` are those
+of the stochastic blockmodels with block densities in `(0, 1)`. -/
 theorem sbrProb_zero (b : V → K) (θ : K → K → ℝ) (x : AdjArray V Bool) :
     sbrProb b 0 θ x =
       likelihood b x fun r s ↦ Real.exp (θ r s) / (1 + Real.exp (θ r s)) := by
@@ -358,8 +359,8 @@ theorem sbrProb_injective (b : V → K) {ρ ρ' : ℝ} {θ θ' : K → K → ℝ
 
 /-- **p. 123** (`holland1983:p1-special-case`). With the restriction `θ_rs = θ + α_r + β_s` of
 Eq. (37) (`holland1983:eq:37`), the stochastic blockmodel with reciprocity is a special case of the
-`p₁` distribution of Holland and Leinhardt, with the productivity `α` and the attractiveness `β` of a
-node depending on its block alone. -/
+`p₁` distribution of Holland and Leinhardt, with the productivity `α` and the attractiveness `β` of
+a node depending on its block alone. -/
 theorem p1_special_case (b : V → K) (ρ t : ℝ) (α β : K → ℝ) (x : AdjArray V Bool) :
     sbrProb b ρ (fun r s ↦ t + α r + β s) x =
       External.HollandLeinhardt1981.p1Prob ρ t (fun i ↦ α (b i)) (fun j ↦ β (b j)) x.1 := by

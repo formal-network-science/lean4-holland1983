@@ -18,8 +18,8 @@ variable {V K Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMe
   [Fintype V] [LinearOrder V] {X : Ω → AdjArray V (Fin 2 → Bool)} {b : V → K}
 
 /-- **p. 133** (`holland1983:product-def`). The entries of `X(1) * X(2)`: for `i ≠ j` there is a tie
-from `i` to `j` if and only if `i` is related to some `k` in the first relation and `k` is related to
-`j` in the second. -/
+from `i` to `j` if and only if `i` is related to some `k` in the first relation and `k` is related
+to `j` in the second. -/
 theorem binaryProduct_apply (x : AdjArray V (Fin 2 → Bool)) {i j : V} (hij : i ≠ j) :
     (binaryProduct x).1 i j = true ↔ ∃ k, x.1 i k 0 = true ∧ x.1 k j 1 = true := by
   simp [binaryProduct, hij]
@@ -54,7 +54,8 @@ omit [IsProbabilityMeasure P] in
 pair-block have the same distribution. -/
 theorem product_identDistrib (hX : IsPairDependentBlockmodel X b P) {i j i' j' : V} (hij : i ≠ j)
     (hij' : i' ≠ j') (hi : b i = b i') (hj : b j = b j') :
-    IdentDistrib (fun ω ↦ (binaryProduct (X ω)).1 i j) (fun ω ↦ (binaryProduct (X ω)).1 i' j') P P := by
+    IdentDistrib (fun ω ↦ (binaryProduct (X ω)).1 i j)
+      (fun ω ↦ (binaryProduct (X ω)).1 i' j') P P := by
   have hm := hX.aemeasurable
   obtain ⟨σ, hσ, rfl, rfl⟩ := exists_perm_pair hij hij' hi hj
   have hf (u v : V) : Measurable fun x : AdjArray V (Fin 2 → Bool) ↦ (binaryProduct x).1 u v :=
@@ -289,10 +290,10 @@ theorem product_more_likely (hX : IsPairDependentBlockmodel X b P)
   linarith
 
 /-- **p. 133** (`holland1983:product-correlated`). Two entries `(X(1) * X(2))_ij` and
-`(X(1) * X(2))_ij'`, `j ≠ j'`, of a row are positively correlated, because both are more likely to be 1
-when `X_ik(1) = 1`. The relations are those of a pair-dependent stochastic blockmodel on at least
-four nodes, whose ties have positive probability in both relations and are not certain in the first
-one, and whose second relation has no tendency away from reciprocation. -/
+`(X(1) * X(2))_ij'`, `j ≠ j'`, of a row are positively correlated, because both are more likely to
+be 1 when `X_ik(1) = 1`. The relations are those of a pair-dependent stochastic blockmodel on at
+least four nodes, whose ties have positive probability in both relations and are not certain in the
+first one, and whose second relation has no tendency away from reciprocation. -/
 theorem product_correlated (hX : IsPairDependentBlockmodel X b P)
     (h1 : ∀ i j, i ≠ j → P.real {ω | (X ω).1 i j 0 = true} ∈ Set.Ioo 0 1)
     (h2 : ∀ i j, i ≠ j → 0 < P.real {ω | (X ω).1 i j 1 = true})
@@ -520,16 +521,18 @@ private theorem isPairDependentBlockmodel_map (hX : IsPairDependentBlockmodel X 
 
 /-- **p. 133** (`holland1983:product-not-closed-example`). Stochastic blockmodels, with or without
 reciprocation, are not closed under the binary product: for any partition of at least four nodes
-there are a stochastic blockmodel and a pair-dependent stochastic blockmodel that is not a stochastic
-blockmodel, whose binary products are neither, with respect to any partition. -/
+there are a stochastic blockmodel and a pair-dependent stochastic blockmodel that is not a
+stochastic blockmodel, whose binary products are neither, with respect to any partition. -/
 theorem not_closed_under_product (hV : 4 ≤ Fintype.card V) (b : V → K) :
     (∃ μ : Measure (AdjArray V (Fin 2 → Bool)), IsProbabilityMeasure μ ∧
       IsStochasticBlockmodel id b μ ∧ ∀ {K' : Type} (c : V → K'),
-        ¬ IsStochasticBlockmodel binaryProduct c μ ∧ ¬ IsPairDependentBlockmodel binaryProduct c μ) ∧
+        ¬ IsStochasticBlockmodel binaryProduct c μ ∧
+          ¬ IsPairDependentBlockmodel binaryProduct c μ) ∧
     ∃ μ : Measure (AdjArray V (Fin 2 → Bool)), IsProbabilityMeasure μ ∧
       IsPairDependentBlockmodel id b μ ∧ ¬ IsStochasticBlockmodel id b μ ∧
       ∀ {K' : Type} (c : V → K'),
-        ¬ IsStochasticBlockmodel binaryProduct c μ ∧ ¬ IsPairDependentBlockmodel binaryProduct c μ := by
+        ¬ IsStochasticBlockmodel binaryProduct c μ ∧
+          ¬ IsPairDependentBlockmodel binaryProduct c μ := by
   constructor
   · let p : Measure (Fin 2 → Bool) := uniformOn Set.univ
     have hp (m : Fin 2) : p.real {y | y m = true} = 1 / 2 := by

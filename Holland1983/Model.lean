@@ -207,7 +207,8 @@ theorem sb_equivalent [Finite V] [DecidableEq V] (hX : IsStochasticBlockmodel X 
 given pattern of ties with node `j` is the same for all the nodes `i ≠ j` of a block. -/
 theorem sb_same_pattern (hX : IsStochasticBlockmodel X b P) {i i' j : V} (hi : i ≠ j) (hi' : i' ≠ j)
     (h : b i = b i') :
-    IdentDistrib (fun ω ↦ ((X ω).1 i j, (X ω).1 j i)) (fun ω ↦ ((X ω).1 i' j, (X ω).1 j i')) P P := by
+    IdentDistrib (fun ω ↦ ((X ω).1 i j, (X ω).1 j i))
+      (fun ω ↦ ((X ω).1 i' j, (X ω).1 j i')) P P := by
   have := hX.indep.isProbabilityMeasure
   have hind : ∀ a, a ≠ j → IndepFun (fun ω ↦ (X ω).1 a j) (fun ω ↦ (X ω).1 j a) P := fun a ha ↦
     hX.indep.indepFun (i := ⟨(a, j), ha⟩) (j := ⟨(j, a), ha.symm⟩)
@@ -420,9 +421,9 @@ theorem deterministic [Finite V] [Finite α] [MeasurableSingletonClass α] [IsPr
 
 end General
 
-/-- **p. 112** (`holland1983:stochastic-not-structural`). Stochastically equivalent nodes need not be
-structurally equivalent: in some random adjacency matrix two stochastically equivalent nodes almost
-surely differ in their ties to a third node. -/
+/-- **p. 112** (`holland1983:stochastic-not-structural`). Stochastically equivalent nodes need not
+be structurally equivalent: in some random adjacency matrix two stochastically equivalent nodes
+almost surely differ in their ties to a third node. -/
 theorem stochastic_not_structural :
     ∃ (μ : Measure (AdjArray (Fin 3) Bool)), IsProbabilityMeasure μ ∧
       StochasticallyEquivalent id μ 0 1 ∧ ∀ᵐ x ∂μ, x.1 0 2 ≠ x.1 1 2 := by

@@ -378,7 +378,7 @@ theorem log_sbrProb_le {b : V → K} {x : AdjArray V Bool} {c : ℝ} (hc : |c| �
     congr 1
     simp only [mul_sum (a := ρ), ← sum_add_distrib]
     refine sum_congr rfl fun r _ ↦ sum_congr rfl fun s _ ↦ ?_
-    rw [← numPairs_mul_densityHat, ← numPairs_mul_densityHat, numPairs_symm b s r]
+    rw [← numPairs_mul_densityHat, ← numPairs_mul_densityHat, numPairs_comm b s r]
     ring
   have h2 : Real.log (likelihood b x (densityHat b x)) = 1 / 2 * ∑ r, ∑ s, numPairs b r s *
       ∑ k, ∑ l, tilted c (densityHat b x r s) (densityHat b x s r) k l *
@@ -389,7 +389,7 @@ theorem log_sbrProb_le {b : V → K} {x : AdjArray V Bool} {c : ℝ} (hc : |c| �
     refine sum_congr rfl fun r _ ↦ sum_congr rfl fun s _ ↦ ?_
     rw [sum_tilted_add c _ _ (fun k ↦ Real.log (tieProb (densityHat b x r s) k)) fun l ↦
       Real.log (tieProb (densityHat b x s r) l), ← numPairs_mul_densityHat,
-      ← numPairs_mul_densityHat, numPairs_symm b s r]
+      ← numPairs_mul_densityHat, numPairs_comm b s r]
     simp only [tieProb, Bool.cond_true, Bool.cond_false]
     ring
   rw [h1, h2, adjustedVariance_eq, mul_left_comm, ← mul_add]
@@ -481,7 +481,7 @@ theorem log_sbrProb_tiltedParam (b : V → K) (x : AdjArray V Bool) (c : ℝ) {�
   · simp only [mul_sum (a := c), ← sum_neg_distrib, ← sum_add_distrib]
     refine sum_congr rfl fun r _ ↦ sum_congr rfl fun s _ ↦ ?_
     rw [hN, tiltedParam, tiltedParam, ← numPairs_mul_densityHat, ← numPairs_mul_densityHat,
-      numPairs_symm b s r]
+      numPairs_comm b s r]
     ring
 
 /-- The lower bound for the largest log-likelihood with a given `ρ = c`: that of the parameters
@@ -665,7 +665,7 @@ theorem equation51 {b : V → K} {x : AdjArray V Bool} {ρ : ℝ} {θ : K → K 
     have h3 := equation48 b x r s
     have h4 := sum_pairTable b x r s
     simp only [Fintype.sum_bool] at h2 h3 h4
-    rw [numPairs_symm b s r, ← h4, h2, h3]
+    rw [numPairs_comm b s r, ← h4, h2, h3]
     simp only [Fintype.sum_bool, tieProb, Bool.cond_true, Bool.cond_false]
     push_cast
     ring
@@ -796,7 +796,7 @@ theorem exists_isMLE {b : V → K} {x : AdjArray V Bool}
     intro r s f
     by_cases h0 : numPairs b r s = 0
     · simp [h0]
-    · have h0' : numPairs b s r ≠ 0 := by rwa [numPairs_symm]
+    · have h0' : numPairs b s r ≠ 0 := by rwa [numPairs_comm]
       simp only [p, ite_eq_right h0, ite_eq_right h0']
   -- the stochastic blockmodel whose dyads have the tilted laws
   have hpos : ∀ r s k l, 0 < tilted c (p r s) (p s r) k l := by

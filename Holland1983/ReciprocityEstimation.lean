@@ -42,8 +42,9 @@ private theorem sbrProb_eq_prob_natural (b : V → K) (ρ : ℝ) (θ : K → K �
   funext fun x ↦ sbrProb_eq_exponentialFamily b (natural ρ θ) x
 
 /-- **p. 123** (`holland1983:sufficient-statistics`). The number `M` of mutual pairs and the numbers
-of ties `X_{++}(r, s)` are sufficient statistics of the stochastic blockmodel with reciprocity: given
-their values, the adjacency matrix is uniformly distributed, whatever the parameters `ρ`, `θ`. -/
+of ties `X_{++}(r, s)` are sufficient statistics of the stochastic blockmodel with reciprocity:
+given their values, the adjacency matrix is uniformly distributed, whatever the parameters `ρ`,
+`θ`. -/
 theorem sufficient_statistics (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) (x : AdjArray V Bool) :
     sbrProb b ρ θ x /
         ∑ y with numMutuals b y = numMutuals b x ∧ ∀ r s, ties b y r s = ties b x r s,
@@ -59,9 +60,9 @@ theorem sufficient_statistics (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) (x
   rw [sum_congr rfl h, sum_const, nsmul_eq_mul]
   field_simp
 
-/-- **p. 123** (`holland1983:mle-moment`). The maximum likelihood estimates of the parameters `ρ` and
-`θ` of a stochastic blockmodel with reciprocity are the values for which the sufficient statistics
-`M` and `X_{++}(r, s)` equal their expected values. -/
+/-- **p. 123** (`holland1983:mle-moment`). The maximum likelihood estimates of the parameters `ρ`
+and `θ` of a stochastic blockmodel with reciprocity are the values for which the sufficient
+statistics `M` and `X_{++}(r, s)` equal their expected values. -/
 theorem isMLE_iff_moments (b : V → K) (x : AdjArray V Bool) (ρ : ℝ) (θ : K → K → ℝ) :
     IsMLE b x ρ θ ↔ (numMutuals b x : ℝ) = ∑ y, sbrProb b ρ θ y * numMutuals b y ∧
       ∀ r s, (ties b x r s : ℝ) = ∑ y, sbrProb b ρ θ y * ties b y r s := by
@@ -203,7 +204,8 @@ private theorem sum_mul_sum_pairs (p : AdjArray V Bool → ℝ) (b : V → K) (r
 /-- **Equation (38)** (`holland1983:eq:38`). The expected value of `M`. The factor `1 / 2` enters
 because each dyad is counted twice. -/
 theorem equation38 (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) :
-    ∑ y, sbrProb b ρ θ y * numMutuals b y = 1 / 2 * ∑ r, ∑ s, numPairs b r s * mutualProb ρ θ r s := by
+    ∑ y, sbrProb b ρ θ y * numMutuals b y
+      = 1 / 2 * ∑ r, ∑ s, numPairs b r s * mutualProb ρ θ r s := by
   have h1 : ∀ y : AdjArray V Bool, (numMutuals b y : ℝ) = 1 / 2 * ∑ r, ∑ s,
       ∑ i ∈ block b r, ∑ j ∈ block b s with j ≠ i, ((y.1 i j).toNat : ℝ) * (y.1 j i).toNat := by
     intro y

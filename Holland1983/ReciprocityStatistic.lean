@@ -1,6 +1,7 @@
 module
 
 public import Holland1983.DensityEstimation
+public import Holland1983.DyadSums
 public import Holland1983.Basic.Probability.BoundedCentralLimit
 
 import Mathlib.Probability.Independence.Integration
@@ -74,14 +75,9 @@ variable {V K : Type*} [Fintype V] [LinearOrder V] [Fintype K] [LinearOrder K]
 theorem sum_pairs (b : V → K) (F : K → K → V → V → ℝ) :
     ∑ i, ∑ j with j ≠ i, F (b i) (b j) i j =
       ∑ r, ∑ s, ∑ i ∈ block b r, ∑ j ∈ block b s with j ≠ i, F r s i j := by
-  rw [← sum_fiberwise univ b]
-  refine sum_congr rfl fun r _ ↦ ?_
-  rw [sum_comm]
-  refine sum_congr rfl fun i hi ↦ ?_
-  rw [← sum_fiberwise (univ.filter fun j ↦ j ≠ i) b]
-  refine sum_congr rfl fun s _ ↦ ?_
-  rw [block, filter_comm]
-  refine sum_congr rfl fun j hj ↦ ?_
+  rw [sum_pairs_regroup b fun i j ↦ j ≠ i]
+  refine sum_congr rfl fun r _ ↦ sum_congr rfl fun s _ ↦ sum_congr rfl fun i hi ↦
+    sum_congr rfl fun j hj ↦ ?_
   rw [(mem_filter.1 hi).2, (mem_filter.1 (mem_filter.1 hj).1).2]
 
 /-- A sum over the dyads, by pair-blocks: every dyad is in the two sums of the pair-blocks `(r, s)`
@@ -95,32 +91,9 @@ omit [Fintype K] in
 /-- `b_rs` as a sum over the pairs of the pair-block. -/
 theorem numPairs_eq_sum (b : V → K) (r s : K) :
     (numPairs b r s : ℝ) = ∑ i ∈ block b r, ∑ j ∈ block b s with j ≠ i, 1 := by
-  simp only [sum_const, nsmul_eq_mul, mul_one]
-  rw [numPairs]
-  split_ifs with h
-  · subst h
-    have : ∀ i ∈ block b r, (#{j ∈ block b r | j ≠ i} : ℝ) = ((#(block b r) - 1 : ℕ) : ℝ) := by
-      intro i hi
-      rw [filter_ne', card_erase_of_mem hi]
-    rw [sum_congr rfl this, sum_const, nsmul_eq_mul]
-    push_cast
-    rfl
-  · have : ∀ i ∈ block b r, (#{j ∈ block b s | j ≠ i} : ℝ) = #(block b s) := by
-      intro i hi
-      rw [filter_true_of_mem]
-      rintro j hj rfl
-      simp only [block, mem_filter, mem_univ, true_and] at hi hj
-      exact h (hi.symm.trans hj)
-    rw [sum_congr rfl this, sum_const, nsmul_eq_mul]
-    push_cast
-    rfl
-
-omit [LinearOrder V] [Fintype K] in
-/-- `b_rs = b_sr`. -/
-theorem numPairs_symm (b : V → K) (r s : K) : numPairs b r s = numPairs b s r := by
-  by_cases h : r = s
-  · rw [h]
-  · rw [numPairs, numPairs, ite_eq_right h, ite_eq_right (Ne.symm h), mul_comm]
+  rw [numPairs_eq_sum_card]
+  push_cast [card_eq_sum_ones]
+  rfl
 
 omit [Fintype K] in
 /-- `X_{++}(r, s) = b_rs π̂_rs`, also for a pair-block without pairs. -/
@@ -174,7 +147,7 @@ omit [LinearOrder V] in
 theorem sum_meanMutuals (b : V → K) (π : K → K → ℝ) :
     ∑ r, ∑ s with r ≤ s, meanMutuals b π r s =
       1 / 2 * ∑ r, ∑ s, numPairs b r s * (π r s * π s r) := by
-  rw [← sum_le_eq_half fun r s ↦ by rw [numPairs_symm, mul_comm (π r s)]]
+  rw [← sum_le_eq_half fun r s ↦ by rw [numPairs_comm, mul_comm (π r s)]]
   refine sum_congr rfl fun r _ ↦ sum_congr rfl fun s _ ↦ ?_
   rw [meanMutuals]
   split_ifs with h
@@ -186,7 +159,7 @@ omit [LinearOrder V] in
 theorem sum_varMutuals (b : V → K) (π : K → K → ℝ) :
     ∑ r, ∑ s with r ≤ s, varMutuals b π r s =
       1 / 2 * ∑ r, ∑ s, numPairs b r s * (π r s * π s r * (1 - π r s * π s r)) := by
-  rw [← sum_le_eq_half fun r s ↦ by rw [numPairs_symm, mul_comm (π r s)]]
+  rw [← sum_le_eq_half fun r s ↦ by rw [numPairs_comm, mul_comm (π r s)]]
   refine sum_congr rfl fun r _ ↦ sum_congr rfl fun s _ ↦ ?_
   rw [varMutuals]
   split_ifs with h
@@ -198,7 +171,7 @@ omit [LinearOrder V] in
 theorem adjustedVariance_eq (b : V → K) (π : K → K → ℝ) :
     adjustedVariance b π =
       1 / 2 * ∑ r, ∑ s, numPairs b r s * (π r s * (1 - π r s) * (π s r * (1 - π s r))) := by
-  rw [← sum_le_eq_half fun r s ↦ by rw [numPairs_symm, mul_comm (π r s * _)], adjustedVariance]
+  rw [← sum_le_eq_half fun r s ↦ by rw [numPairs_comm, mul_comm (π r s * _)], adjustedVariance]
   refine sum_congr rfl fun r _ ↦ sum_congr rfl fun s _ ↦ ?_
   rw [numDyads]
   split_ifs with h
@@ -221,7 +194,7 @@ theorem sum_centred (b : V → K) (x : AdjArray V Bool) (π : K → K → ℝ) :
   have h1 : (numPairs b r s : ℝ) * (densityHat b x r s * π s r + π r s * densityHat b x s r -
       π r s * π s r) = ties b x r s * π s r + π r s * ties b x s r -
         numPairs b r s * (π r s * π s r) := by
-    rw [← numPairs_mul_densityHat, ← numPairs_mul_densityHat, numPairs_symm b s r]
+    rw [← numPairs_mul_densityHat, ← numPairs_mul_densityHat, numPairs_comm b s r]
     ring
   rw [h1, ties_eq_sum_swap b x r s, numPairs_eq_sum, ties]
   push_cast
@@ -262,7 +235,7 @@ theorem abs_sub_sum_centred_le (b : V → K) (x : AdjArray V Bool) (π : K → K
       deviation b x π := by
     rw [sum_comm, deviation]
     refine sum_congr rfl fun r _ ↦ sum_congr rfl fun s _ ↦ ?_
-    rw [numPairs_symm]
+    rw [numPairs_comm]
   rw [h, abs_neg, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
   refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
   calc |∑ r, ∑ s, (numPairs b r s : ℝ) *
@@ -310,7 +283,7 @@ theorem sq_half_sum_sub_le (b : V → K) (x : AdjArray V Bool) {π : K → K →
         ∑ r, ∑ s, numPairs b r s * |densityHat b x r s - π r s| := by
       rw [sum_comm]
       refine sum_congr rfl fun r _ ↦ sum_congr rfl fun s _ ↦ ?_
-      rw [numPairs_symm]
+      rw [numPairs_comm]
     rw [← mul_sub, ← sum_sub_distrib, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
     have h2 : |∑ r, (∑ s, numPairs b r s * v (densityHat b x r s) (densityHat b x s r) -
         ∑ s, numPairs b r s * v (π r s) (π s r))| ≤

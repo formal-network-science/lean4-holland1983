@@ -135,7 +135,8 @@ omit [Fintype V] [LinearOrder V] in
 theorem membership_rows_iid (hc : iIndepFun (fun i ω ↦ c ω i) P)
     (hl : ∀ i j, P.real {ω | c ω i = j} = lam j) (hl1 : ∑ j, lam j = 1) :
     iIndepFun (fun i ω (j : K) ↦ decide (c ω i = j)) P ∧
-      (∀ i i', IdentDistrib (fun ω (j : K) ↦ decide (c ω i = j)) (fun ω j ↦ decide (c ω i' = j)) P P) ∧
+      (∀ i i', IdentDistrib (fun ω (j : K) ↦ decide (c ω i = j))
+        (fun ω j ↦ decide (c ω i' = j)) P P) ∧
       ∀ i j, P.real {ω | decide (c ω i = j) = true} = lam j := by
   have hm := aemeasurable_assignment hl hl1
   have hg : Measurable fun (l j : K) ↦ decide (l = j) := measurable_of_countable _
@@ -190,8 +191,8 @@ theorem blockSize_mean_var (hc : iIndepFun (fun i ω ↦ c ω i) P)
 
 omit [LinearOrder V] in
 /-- **p. 134** (`holland1983:similar-sizes`). Equal probabilities `λ_j = 1 / t` keep the block sizes
-similar: the probability that the fraction of the nodes in a block differs from `1 / t` by `ε` or more
-is at most `1 / (g ε²)`. -/
+similar: the probability that the fraction of the nodes in a block differs from `1 / t` by `ε` or
+more is at most `1 / (g ε²)`. -/
 theorem blockSizes_similar (hc : iIndepFun (fun i ω ↦ c ω i) P)
     (hl : ∀ i j, P.real {ω | c ω i = j} = 1 / Fintype.card K) [Nonempty V] (j : K) {ε : ℝ}
     (hε : 0 < ε) :
@@ -250,8 +251,8 @@ end BlockSizes
 
 section Priors
 
-/-- **p. 135** (`holland1983:beta-prior`). The prior of the density of a pair-block of type L has the
-density `K (1 - π)^(β - 1)` on `[0, 1]`, with the normalizing constant `K = β`. -/
+/-- **p. 135** (`holland1983:beta-prior`). The prior of the density of a pair-block of type L has
+the density `K (1 - π)^(β - 1)` on `[0, 1]`, with the normalizing constant `K = β`. -/
 theorem densityPrior_low {β : ℝ} (hβ : 0 < β) :
     densityPrior β true = volume.withDensity (fun p ↦ ENNReal.ofReal
       (if 0 < p ∧ p < 1 then β * (1 - p) ^ (β - 1) else 0)) ∧
@@ -308,9 +309,9 @@ theorem densityPrior_low_concentrated {β ε : ℝ} (hβ : 1 < β) (hε : ε ∈
   have h := Real.rpow_lt_self_of_lt_one (sub_pos.2 hε.2) (sub_lt_self 1 hε.1) hβ
   linarith
 
-/-- **p. 135** (`holland1983:beta-prior-high`). If `β` is high, the block densities of the pair-blocks
-of type L are assumed a priori to be very small: they are above any `ε > 0` with a probability that
-tends to 0 as `β` tends to infinity. -/
+/-- **p. 135** (`holland1983:beta-prior-high`). If `β` is high, the block densities of the
+pair-blocks of type L are assumed a priori to be very small: they are above any `ε > 0` with a
+probability that tends to 0 as `β` tends to infinity. -/
 theorem densityPrior_low_tendsto {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun β ↦ (densityPrior β true).real (Set.Ioi ε)) atTop (𝓝 0) := by
   have h0 : 0 < min ε 1 := lt_min hε one_pos
@@ -564,12 +565,13 @@ theorem bayesJoint_sum (hl : ∀ j, 0 < lam j) (hl1 : ∑ j, lam j = 1) (hβ : 0
     simp only [h1]
     rw [← Fintype.piFinset_univ, ← prod_univ_sum, hl1, prod_const_one]
 
-/-- **p. 136** (`holland1983:posterior`). Bayes' theorem: if `c` and `X` have the joint distribution of
-the Bayesian stochastic blockmodel, the conditional probability of `C_ij = 1`, that is, of `i ∈ B_j`,
-given `X = x`, is `posterior lam L β x i j`. -/
+/-- **p. 136** (`holland1983:posterior`). Bayes' theorem: if `c` and `X` have the joint distribution
+of the Bayesian stochastic blockmodel, the conditional probability of `C_ij = 1`, that is, of
+`i ∈ B_j`, given `X = x`, is `posterior lam L β x i j`. -/
 theorem posterior_eq_cond {c : Ω → V → K} {X : Ω → AdjArray V Bool}
     (hc : ∀ d x, P.real {ω | c ω = d ∧ X ω = x} = bayesJoint lam L β d x)
-    (hm : ∀ d x, NullMeasurableSet {ω | c ω = d ∧ X ω = x} P) (x : AdjArray V Bool) (i : V) (j : K) :
+    (hm : ∀ d x, NullMeasurableSet {ω | c ω = d ∧ X ω = x} P)
+    (x : AdjArray V Bool) (i : V) (j : K) :
     P[|{ω | X ω = x}].real {ω | c ω i = j} = posterior lam L β x i j := by
   classical
   have h1 (p : (V → K) → Prop) [DecidablePred p] : P.real {ω | X ω = x ∧ p (c ω)} =
@@ -658,8 +660,8 @@ theorem posterior_sum (hl : ∀ j, 0 < lam j) (hl1 : ∑ j, lam j = 1) (hβ : 0 
   rw [← sum_div, sum_fiberwise univ (fun c : V → K ↦ c i) fun c ↦ bayesJoint lam L β c x]
   exact div_self (sum_pos (fun c _ ↦ h0 c) univ_nonempty).ne'
 
-/-- If `λ` and the pattern of the types L and U do not change under a permutation `σ` of the blocks, the
-posterior probabilities of the blocks `j` and `σ j` are equal, for every node and all data. -/
+/-- If `λ` and the pattern of the types L and U do not change under a permutation `σ` of the blocks,
+the posterior probabilities of the blocks `j` and `σ j` are equal, for every node and all data. -/
 theorem posterior_symmetric {σ : Equiv.Perm K} (hlσ : ∀ j, lam (σ j) = lam j)
     (hL : ∀ r s, L (σ r) (σ s) = L r s) (x : AdjArray V Bool) (i : V) (j : K) :
     posterior lam L β x i (σ j) = posterior lam L β x i j := by
@@ -700,11 +702,12 @@ theorem posterior_symmetric {σ : Equiv.Perm K} (hlσ : ∀ j, lam (σ j) = lam 
   rw [hsum fun c ↦ c i = σ j]
   simp only [σ.injective.eq_iff]
 
-/-- For two blocks with equal `λ_j` and diagonal pair-blocks of one type and off-diagonal ones of one
-type, the posterior probabilities are `1 / 2` for every node and all data, their a priori values, also
-when the blockmodel fits the data. -/
+/-- For two blocks with equal `λ_j` and diagonal pair-blocks of one type and off-diagonal ones of
+one type, the posterior probabilities are `1 / 2` for every node and all data, their a priori
+values, also when the blockmodel fits the data. -/
 theorem posterior_eq_half {lam : Fin 2 → ℝ} {L : Fin 2 → Fin 2 → Bool} (hl : lam 0 = lam 1)
-    (hl0 : 0 < lam 0) (hl1 : lam 0 + lam 1 = 1) (hβ : 0 < β) (hd : L 0 0 = L 1 1) (ho : L 0 1 = L 1 0)
+    (hl0 : 0 < lam 0) (hl1 : lam 0 + lam 1 = 1) (hβ : 0 < β)
+    (hd : L 0 0 = L 1 1) (ho : L 0 1 = L 1 0)
     (x : AdjArray V Bool) (i : V) (j : Fin 2) : posterior lam L β x i j = 1 / 2 := by
   have hs : posterior lam L β x i 1 = posterior lam L β x i 0 := by
     have h := posterior_symmetric (β := β) (σ := Equiv.swap 0 1) (lam := lam) (L := L)

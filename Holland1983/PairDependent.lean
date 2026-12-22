@@ -195,7 +195,8 @@ asymmetric and the null pairs of the pair-block `B_r × B_s`, Eqs. (23)–(26)
 structure HasPairProbabilities (X : Ω → AdjArray V Bool) (b : V → K) (P : Measure Ω)
     (m a n : K → K → ℝ) : Prop where
   mutual_eq : ∀ i j, i ≠ j → P.real {ω | (X ω).1 i j = true ∧ (X ω).1 j i = true} = m (b i) (b j)
-  asymmetric_eq : ∀ i j, i ≠ j → P.real {ω | (X ω).1 i j = true ∧ (X ω).1 j i = false} = a (b i) (b j)
+  asymmetric_eq : ∀ i j, i ≠ j →
+    P.real {ω | (X ω).1 i j = true ∧ (X ω).1 j i = false} = a (b i) (b j)
   null_eq : ∀ i j, i ≠ j → P.real {ω | (X ω).1 i j = false ∧ (X ω).1 j i = false} = n (b i) (b j)
 
 variable {X : Ω → AdjArray V Bool} {b : V → K} {m a n : K → K → ℝ}
@@ -273,11 +274,12 @@ theorem equation23_27 [LinearOrder V] [IsProbabilityMeasure P]
       exact sum_dyad_eq_one (hX.aemeasurable_apply i j) (hX.aemeasurable_apply j i)
     · simp [ite_eq_right h, ite_eq_right ((hsymm' r s).not.1 h)]
 
-/-- For all probabilities of mutual, asymmetric and null pairs that satisfy Eqs. (23)–(27) there is a
-pair-dependent stochastic blockmodel that has them. -/
+/-- For all probabilities of mutual, asymmetric and null pairs that satisfy Eqs. (23)–(27) there is
+a pair-dependent stochastic blockmodel that has them. -/
 theorem exists_hasPairProbabilities [Fintype V] [LinearOrder V] (b : V → K)
     (hm : ∀ r s, m r s = m s r) (hn : ∀ r s, n r s = n s r)
-    (h0 : ∀ r s, 0 ≤ m r s ∧ 0 ≤ a r s ∧ 0 ≤ n r s) (h1 : ∀ r s, m r s + a r s + a s r + n r s = 1) :
+    (h0 : ∀ r s, 0 ≤ m r s ∧ 0 ≤ a r s ∧ 0 ≤ n r s)
+    (h1 : ∀ r s, m r s + a r s + a s r + n r s = 1) :
     ∃ μ : Measure (AdjArray V Bool), IsProbabilityMeasure μ ∧ IsPairDependentBlockmodel id b μ ∧
       HasPairProbabilities id b μ m a n := by
   let q : K → K → Measure (Bool × Bool) := fun r s ↦
@@ -457,8 +459,8 @@ theorem sum_psbWeight (b : V → K) {ρ θ : K → K → ℝ} (hρ : ∀ r s, ρ
   refine prod_congr rfl fun i _ ↦ prod_congr rfl fun j _ ↦ ?_
   rw [pairNormalizer, add_assoc (ρ (b i) (b j)), add_comm (ρ (b i) (b j))]
 
-/-- **p. 121** (`holland1983:hl-family`). The single-relation pair-dependent stochastic blockmodel is
-a special case of the exponential family of Holland and Leinhardt for directed graphs with
+/-- **p. 121** (`holland1983:hl-family`). The single-relation pair-dependent stochastic blockmodel
+is a special case of the exponential family of Holland and Leinhardt for directed graphs with
 pair-level correlations, the one in which the parameters of a dyad depend on the blocks of its
 nodes alone. -/
 theorem psbProb_eq_dyadProb (b : V → K) {ρ θ : K → K → ℝ} (hρ : ∀ r s, ρ r s = ρ s r)
@@ -513,8 +515,8 @@ theorem equation32 {p q : ℝ} (hp : p ∈ Set.Ioo 0 1) (hq : q ∈ Set.Ioo 0 1)
       div_self (by positivity), Real.log_one]
   · rw [mul_div_mul_right _ _ h4.ne']
 
-/-- **p. 122** (`holland1983:rho-positive`). When `ρ_rs` is positive, and only then, a tie `X_ij = 1`,
-`(i, j) ∈ B_r × B_s`, increases the likelihood of observing `X_ji = 1`. -/
+/-- **p. 122** (`holland1983:rho-positive`). When `ρ_rs` is positive, and only then, a tie
+`X_ij = 1`, `(i, j) ∈ B_r × B_s`, increases the likelihood of observing `X_ji = 1`. -/
 theorem rho_pos_iff [IsProbabilityMeasure P] (hp : HasPairProbabilities X b P m a n)
     (hX : ∀ i j, AEMeasurable (fun ω ↦ (X ω).1 i j) P)
     (h0 : ∀ r s, 0 < m r s ∧ 0 < a r s ∧ 0 < n r s) {i j : V} (hij : i ≠ j) :

@@ -208,8 +208,8 @@ theorem corollary4 {X : Ω → AdjArray V (Fin m → Bool)} {Y : Ω → AdjArray
 
 /-- **Corollary 5** (`holland1983:cor:5`). The mutual, asymmetric and null multigraphs of a
 pair-dependent stochastic blockmodel with one relation, `Y^(m)_ij = X_ij X_ji`,
-`Y^(a)_ij = X_ij (1 - X_ji)` and `Y^(n)_ij = (1 - X_ij)(1 - X_ji)` for `i ≠ j` (Eqs. (20)–(22)), form
-a pair-dependent stochastic blockmodel with the same node partition. -/
+`Y^(a)_ij = X_ij (1 - X_ji)` and `Y^(n)_ij = (1 - X_ij)(1 - X_ji)` for `i ≠ j` (Eqs. (20)–(22)),
+form a pair-dependent stochastic blockmodel with the same node partition. -/
 theorem corollary5 {X : Ω → AdjArray V Bool} {Y : Ω → AdjArray V (Fin 3 → Bool)}
     (hX : IsPairDependentBlockmodel X b P)
     (hm : ∀ ω i j, i ≠ j → (Y ω).1 i j 0 = ((X ω).1 i j && (X ω).1 j i))

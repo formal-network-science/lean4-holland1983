@@ -7,8 +7,8 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 The family of distributions of directed graphs with pair-level dependence, whose dyads are
 independent and have mutual, asymmetric and null probabilities `m_ij`, `a_ij`, `a_ji`, `n_ij`, in
-its natural parameters `ρ_ij = log (m_ij n_ij / (a_ij a_ji))` and `θ_ij = log (a_ij / n_ij)`, and the
-`p₁` distribution, in which `ρ_ij = ρ` and `θ_ij = θ + α_i + β_j`. -/
+its natural parameters `ρ_ij = log (m_ij n_ij / (a_ij a_ji))` and `θ_ij = log (a_ij / n_ij)`, and
+the `p₁` distribution, in which `ρ_ij = ρ` and `θ_ij = θ + α_i + β_j`. -/
 
 @[expose] public section
 
@@ -101,8 +101,9 @@ theorem dyadProb_eq_prod (ρ θ : V → V → ℝ) (x : V → V → Bool) :
   simp only [prod_div_distrib]
 
 /-- For a dyad with probabilities `m`, `a`, `a'`, `n` of `(1, 1)`, `(1, 0)`, `(0, 1)`, `(0, 0)`, the
-parameter `ρ = log (m n / (a a'))` is positive if and only if the conditional probability `m / (m + a)`
-of a tie from `j` to `i`, given one from `i` to `j`, is larger than its probability `m + a'`. -/
+parameter `ρ = log (m n / (a a'))` is positive if and only if the conditional probability
+`m / (m + a)` of a tie from `j` to `i`, given one from `i` to `j`, is larger than its
+probability `m + a'`. -/
 theorem rho_pos_iff {m a a' n : ℝ} (hm : 0 < m) (ha : 0 < a) (ha' : 0 < a') (hn : 0 < n)
     (h : m + a + a' + n = 1) : 0 < Real.log (m * n / (a * a')) ↔ m + a' < m / (m + a) := by
   have hn' : n = 1 - m - a - a' := by linarith

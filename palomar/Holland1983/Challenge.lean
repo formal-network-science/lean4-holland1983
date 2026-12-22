@@ -30,8 +30,8 @@ zero is zero, so `π̂_rs = 0` for a pair-block without pairs.
   (`deltaM_not_tendsto_gaussian`): it is true of the statistic whose denominator estimates the
   variance of `M - M̄` instead of that of `M` (`adjustedDeltaM_tendsto`).
 - In Eqs. (42)–(45) the sums are over `i ≠ j`, and `X_rs` is `X_ij`.
-- Sampson's data have no ties from the second block to the first, so the likelihood has no maximum at
-  finite parameters: `ρ̂` maximizes the likelihood maximized over `θ` (`sampson_fit`). `δ_M` is
+- Sampson's data have no ties from the second block to the first, so the likelihood has no maximum
+  at finite parameters: `ρ̂` maximizes the likelihood maximized over `θ` (`sampson_fit`). `δ_M` is
   1.046 for the exact densities, and the printed 1.048 comes from rounded ones.
 
 ## How the paper's words are read
@@ -39,9 +39,9 @@ zero is zero, so `π̂_rs = 0` for a pair-block without pairs.
 - "The number of blocks is small and the number of nodes is large": the blocks `K` and their
   densities, in `(0, 1)`, are fixed, the number of nodes tends to infinity, and the partition is any
   sequence of partitions, with blocks that may stay small or empty.
-- The statistic for `H₀` against `H_A` is twice a difference of suprema (`logLikelihoodRatio`), which
-  exists for all data. Its expression by the maximum likelihood estimates (`equation51`) and the limit
-  of iterative proportional fitting (`ipfTable_tendsto`) are stated when estimates exist.
+- The statistic for `H₀` against `H_A` is twice a difference of suprema (`logLikelihoodRatio`),
+  which exists for all data. Its expression by the maximum likelihood estimates (`equation51`) and
+  the limit of iterative proportional fitting (`ipfTable_tendsto`) are stated when estimates exist.
 - "Cannot be solved in closed form" (p. 124) is read as: not by field operations and roots.
 - The binary product has zero diagonal, by the convention of Definition 1. -/
 
@@ -348,8 +348,8 @@ theorem equation8 {X : Ω → AdjArray V Bool} {b : V → K} {π : K → K → �
     P.real {ω | X ω = x} = likelihood b x π := by
   sorry
 
-/-- **Equation (12)**. The observed block densities are the maximum likelihood estimates of the block
-densities. -/
+/-- **Equation (12)**. The observed block densities are the maximum likelihood estimates of the
+block densities. -/
 theorem equation12 (b : V → K) (x : AdjArray V Bool) {π : K → K → ℝ}
     (hπ : ∀ r s, π r s ∈ Set.Icc 0 1) : likelihood b x π ≤ likelihood b x (densityHat b x) := by
   sorry
@@ -376,7 +376,8 @@ theorem equation40_41 (b : V → K) (x : AdjArray V Bool) (ρ : ℝ) (θ : K →
 /-- **p. 124**. The maximum likelihood estimates are found by iterative proportional fitting. -/
 theorem ipfTable_tendsto {b : V → K} {x : AdjArray V Bool} {ρ : ℝ} {θ : K → K → ℝ}
     (h : IsMLE b x ρ θ) (r s : K) (k l : Bool) :
-    Tendsto (fun n ↦ ipfTable (fun c ↦ (pairTable b x c.1 c.2.1 c.2.2.1 c.2.2.2 : ℝ)) n (r, s, k, l))
+    Tendsto
+      (fun n ↦ ipfTable (fun c ↦ (pairTable b x c.1 c.2.1 c.2.2.1 c.2.2.2 : ℝ)) n (r, s, k, l))
       atTop (𝓝 (numPairs b r s * pairProb ρ θ r s k l)) := by
   sorry
 
@@ -433,9 +434,9 @@ theorem deltaM_not_tendsto_gaussian (V : ℕ → Type*) [∀ n, Fintype (V n)] [
     ¬ TendstoInDistribution (fun n ω ↦ deltaM (b n) (X n ω)) atTop Z P P' := by
   sorry
 
-/-- **p. 126**. Under `H₀`, the likelihood ratio statistic is asymptotically distributed as chi-square
-with one degree of freedom, the gamma law of shape `1/2` and rate `1/2`, when the number of blocks is
-fixed and the number of nodes tends to infinity. -/
+/-- **p. 126**. Under `H₀`, the likelihood ratio statistic is asymptotically distributed as
+chi-square with one degree of freedom, the gamma law of shape `1/2` and rate `1/2`, when the number
+of blocks is fixed and the number of nodes tends to infinity. -/
 theorem logLikelihoodRatio_tendsto (V : ℕ → Type*) [∀ n, Fintype (V n)] [∀ n, LinearOrder (V n)]
     {b : ∀ n, V n → K} {X : ∀ n, Ω n → AdjArray (V n) Bool} {π : K → K → ℝ}
     (hV : Tendsto (fun n ↦ Fintype.card (V n)) atTop atTop)
@@ -451,12 +452,13 @@ end Limits
 
 /-- **Figure 5 and p. 131**. For the adjacency matrix of Figure 4, given by the nodes that each node
 chooses, with blocks of 7, 7 and 4 nodes: `M = 15`; `δ_M` is 1.046 (printed as 1.048, from rounded
-densities); the likelihood maximized over `θ` has its only maximum in `ρ` at a `ρ̂` that is 1.01 to two
-decimals; and the likelihood ratio statistic is 3.13. -/
+densities); the likelihood maximized over `θ` has its only maximum in `ρ` at a `ρ̂` that is 1.01 to
+two decimals; and the likelihood ratio statistic is 3.13. -/
 theorem sampson_fit (x : AdjArray (Fin 18) Bool) (b : Fin 18 → Fin 3)
     (hx : ∀ i j, x.1 i j = decide (j ∈ (![[1, 2, 4, 14], [2, 4, 5], [1, 6, 7], [1, 2, 4], [1, 3, 5],
-      [1, 6, 10], [2, 3, 4], [8, 9, 12], [7, 10, 15], [7, 8, 12], [7, 8, 11], [7, 9, 12], [7, 9, 13],
-      [9, 11, 12], [1, 12, 17], [8, 14, 16, 17], [9, 15, 17], [9, 15, 16]] i : List (Fin 18))))
+      [1, 6, 10], [2, 3, 4], [8, 9, 12], [7, 10, 15], [7, 8, 12], [7, 8, 11], [7, 9, 12],
+      [7, 9, 13], [9, 11, 12], [1, 12, 17], [8, 14, 16, 17], [9, 15, 17], [9, 15, 16]] i :
+        List (Fin 18))))
     (hb : ∀ i, b i = if i.1 < 7 then 0 else if i.1 < 14 then 1 else 2) :
     numMutuals b x = 15 ∧ |deltaM b x - 1.046| ≤ 0.0005 ∧
       (∃ ρ : ℝ, |ρ - 1.01| ≤ 0.005 ∧ ∀ ρ', ρ' ≠ ρ →
@@ -471,24 +473,26 @@ section Discussion
 variable {V K Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   [Fintype V] [LinearOrder V]
 
-/-- **p. 133**. Stochastic blockmodels, with or without reciprocation, are not closed under the binary
-product of two relations. -/
+/-- **p. 133**. Stochastic blockmodels, with or without reciprocation, are not closed under the
+binary product of two relations. -/
 theorem not_closed_under_product (hV : 4 ≤ Fintype.card V) (b : V → K) :
     (∃ μ : Measure (AdjArray V (Fin 2 → Bool)), IsProbabilityMeasure μ ∧
       IsStochasticBlockmodel id b μ ∧ ∀ {K' : Type} (c : V → K'),
-        ¬ IsStochasticBlockmodel binaryProduct c μ ∧ ¬ IsPairDependentBlockmodel binaryProduct c μ) ∧
+        ¬ IsStochasticBlockmodel binaryProduct c μ ∧
+          ¬ IsPairDependentBlockmodel binaryProduct c μ) ∧
     ∃ μ : Measure (AdjArray V (Fin 2 → Bool)), IsProbabilityMeasure μ ∧
       IsPairDependentBlockmodel id b μ ∧ ¬ IsStochasticBlockmodel id b μ ∧
       ∀ {K' : Type} (c : V → K'),
-        ¬ IsStochasticBlockmodel binaryProduct c μ ∧ ¬ IsPairDependentBlockmodel binaryProduct c μ := by
+        ¬ IsStochasticBlockmodel binaryProduct c μ ∧
+          ¬ IsPairDependentBlockmodel binaryProduct c μ := by
   sorry
 
 variable [Fintype K] [LinearOrder K]
 
 /-- **p. 136**. The posterior probabilities of the block memberships in the Bayesian stochastic
 blockmodel. The assignment `c` of the nodes to the blocks, the block densities `p` and the uniform
-variables `U_ij` are independent, node `i` is in block `j` with probability `λ_j`, `p` has the priors of
-type L or U, and `X_ij = 1` if `U_ij ≤ p_kl` for `i ∈ B_k`, `j ∈ B_l`, `i ≠ j`. -/
+variables `U_ij` are independent, node `i` is in block `j` with probability `λ_j`, `p` has the
+priors of type L or U, and `X_ij = 1` if `U_ij ≤ p_kl` for `i ∈ B_k`, `j ∈ B_l`, `i ≠ j`. -/
 theorem posterior_eq_cond [MeasurableSpace K] [MeasurableSingletonClass K] {lam : K → ℝ}
     {L : K → K → Bool} {β : ℝ} {ν : Measure K} [IsProbabilityMeasure ν]
     (hν : ∀ j, ν.real {j} = lam j) (hβ : 0 < β) {c : Ω → V → K} {p : Ω → K × K → ℝ}

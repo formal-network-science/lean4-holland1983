@@ -1,10 +1,11 @@
 name: Palomar preflight (Holland1983)
 
-# Runs Palomar's complete mechanical verification of the submission of Holland, Laskey, Leinhardt 1983 on
-# this commit, as the registry does after a submission, and publishes its report as an artifact. The
-# verifier fetches the repository anonymously, so the repository must be public. A run can take hours,
-# so it only runs on demand. `options` names the paper's Comparator configuration and metadata, in
-# palomar/Holland1983/. `uses` and `pipeline_commit` pin the same PalomarSubmission commit.
+# Runs Palomar's complete mechanical verification of the submission of Holland, Laskey, Leinhardt
+# 1983 on this commit, as the registry does after a submission, and publishes its report as an
+# artifact. The verifier fetches the repository anonymously, so the repository must be public. A run
+# can take hours, so it only runs on demand. `options` names the paper's Comparator configuration
+# and metadata, in palomar/Holland1983/. `uses` and `pipeline_commit` pin the same PalomarSubmission
+# commit.
 on:
   workflow_dispatch:
 

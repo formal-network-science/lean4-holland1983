@@ -13,8 +13,8 @@ namespace Holland1983
 open Finset External.HollandLeinhardt1981
 
 /-- **p. 118** (`holland1983:unordered-pairs`). The number `M` of mutual dyads, the sum of the
-`M(r, s)` (Eq. (36)), is the number of unordered pairs `{i, j}` such that `X_ij = X_ji = 1`, whatever
-the blocks. -/
+`M(r, s)` (Eq. (36)), is the number of unordered pairs `{i, j}` such that `X_ij = X_ji = 1`,
+whatever the blocks. -/
 theorem numMutuals_eq_mutualPairs {V K : Type*} [Fintype V] [LinearOrder V] [Fintype K]
     [LinearOrder K] (b : V → K) (x : AdjArray V Bool) : numMutuals b x = mutualPairs x.1 := by
   rw [numMutuals_eq_sum, mutualPairs, card_filter, Fintype.sum_prod_type]
@@ -31,8 +31,8 @@ members of the other subgroup, and only them. -/
 def figure1 : AdjArray (Fin 9) Bool :=
   ⟨fun i j ↦ decide (figure1Blocks i ≠ figure1Blocks j), fun i ↦ by simp⟩
 
-/-- **Figure 1** (`holland1983:fig:1`): the out-degrees `X_{i+}` are 6 in the first subgroup and 3 in
-the second. -/
+/-- **Figure 1** (`holland1983:fig:1`): the out-degrees `X_{i+}` are 6 in the first subgroup and 3
+in the second. -/
 theorem figure1_outDegree (i : Fin 9) :
     ∑ j, (figure1.1 i j).toNat = if figure1Blocks i = 0 then 6 else 3 := by
   revert i
