@@ -336,7 +336,7 @@ theorem IsPairDependentBlockmodel.prob_eq_prod (hX : IsPairDependentBlockmodel X
     rw [← AdjArray.ofDyads_dyads (X ω), ← AdjArray.ofDyads_dyads x]
     exact congrArg _ (funext h)
   rw [h1, Measure.real, hX.indep.measure_inter_preimage_eq_mul univ
-    fun e _ ↦ measurableSet_singleton _, ENNReal.toReal_prod, DyadSum.prod_lt_eq_prod_subtype]
+    fun e _ ↦ measurableSet_singleton _, ENNReal.toReal_prod, Fintype.prod_lt_eq_prod_subtype]
   refine prod_congr rfl fun e _ ↦ congrArg (fun s ↦ (P s).toReal) ?_
   ext ω
   simp

@@ -1,6 +1,6 @@
 module
 
-public import Holland1983.Basic.Probability.DyadSum
+public import NetworkScience.ForMathlib.Algebra.BigOperators.DyadSum
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-! # The exponential family with independent dyads (Holland and Leinhardt 1981)
@@ -32,7 +32,7 @@ noncomputable def dyadFactor (ρ θ : V → V → ℝ) (i j : V) (k l : Bool) : 
 /-- The weight of a directed graph is a product over the dyads. -/
 theorem dyadWeight_eq_prod (ρ θ : V → V → ℝ) (x : V → V → Bool) :
     dyadWeight ρ θ x = ∏ i, ∏ j with i < j, dyadFactor ρ θ i j (x i j) (x j i) := by
-  simp only [dyadWeight, dyadFactor, DyadSum.sum_ne_eq_sum_lt, ← sum_add_distrib, Real.exp_sum,
+  simp only [dyadWeight, dyadFactor, Fintype.sum_ne_eq_sum_lt, ← sum_add_distrib, Real.exp_sum,
     add_assoc]
 
 omit [Fintype V] [LinearOrder V] in
@@ -90,7 +90,7 @@ theorem sum_dyadWeight (ρ θ : V → V → ℝ) :
       ∏ i, ∏ j with i < j,
         (1 + Real.exp (θ i j) + Real.exp (θ j i) + Real.exp (ρ i j + θ i j + θ j i)) := by
   rw [sum_subtype (p := fun y : V → V → Bool ↦ ∀ i, y i i = false) (F := inferInstance) _ (by simp)]
-  simp only [dyadWeight_eq_prod, DyadSum.sum_prod_dyads, sum_dyadFactor]
+  simp only [dyadWeight_eq_prod, Fintype.sum_prod_dyads, sum_dyadFactor]
 
 /-- In the exponential family with independent dyads the probability of a directed graph is the
 product over the dyads of their probabilities. -/

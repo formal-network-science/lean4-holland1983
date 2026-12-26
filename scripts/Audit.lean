@@ -10,26 +10,71 @@ public meta import Lean.DocString
 --   { find Holland1983 -name '*.lean'; cd palomar && find . -name Solution.lean; } |
 --     sed 's#^\./##; s/\.lean$//; s#/#.#g; s/^/import all /' | sort
 import all NetworkScience
+import all NetworkScience.ForMathlib.Algebra.BigOperators.DyadSum
 import all NetworkScience.ForMathlib.Algebra.BigOperators.FinPairs
 import all NetworkScience.ForMathlib.Algebra.BigOperators.Sym2
+import all NetworkScience.ForMathlib.Analysis.GeneralizedIterativeScaling
 import all NetworkScience.ForMathlib.Combinatorics.ClassCount
 import all NetworkScience.ForMathlib.Combinatorics.Pairing
+import all NetworkScience.ForMathlib.Combinatorics.SimpleGraph.SupEdge
+import all NetworkScience.ForMathlib.Combinatorics.SimpleGraph.Switching
+import all NetworkScience.ForMathlib.Data.Multiset.MapEq
+import all NetworkScience.ForMathlib.Data.Nat.DigitsUnique
+import all NetworkScience.ForMathlib.LinearAlgebra.Matrix.Irreducible
+import all NetworkScience.ForMathlib.LinearAlgebra.Matrix.Spectrum
 import all NetworkScience.ForMathlib.MeasureTheory.Integral.Dirichlet
+import all NetworkScience.ForMathlib.Order.EventuallyConst
+import all NetworkScience.ForMathlib.Probability.Binomial
+import all NetworkScience.ForMathlib.Probability.ChiSquared
+import all NetworkScience.ForMathlib.Probability.FiniteExponentialFamily
 import all NetworkScience.ForMathlib.Probability.Poisson
 import all NetworkScience.ForMathlib.Probability.PoissonSplitting
+import all NetworkScience.ForMathlib.Probability.SetBernoulli
 import all NetworkScience.Multigraph.Basic
 import all NetworkScience.Multigraph.Blocks
 import all NetworkScience.Multigraph.Configuration
 import all NetworkScience.Multigraph.Directed
 import all NetworkScience.Partition.Basic
 import all NetSciCommunityDetection
+import all NetSciStatistics
+import all Holland1981.Basic.Analysis.Sigmoid
+import all Holland1981.Basic.LinearAlgebra.RowSpace
+import all Holland1981.Basic.Probability.ChiSquared
+import all Holland1981.Basic.Probability.ChiSquaredOne
+import all Holland1981.Basic.Probability.Independence
+import all Holland1981.Bivariate
+import all Holland1981.Bivariate.Artifact
+import all Holland1981.ClosedForms
+import all Holland1981.ConditionalTests
+import all Holland1981.Defs
+import all Holland1981.DyadModel
+import all Holland1981.Dyads
+import all Holland1981.External.DarrochRatcliff1972.Convergence
+import all Holland1981.External.Lehmann1959.UnbiasedTests
+import all Holland1981.Hypotheses
+import all Holland1981.Introduction
+import all Holland1981.IterativeScaling
+import all Holland1981.IterativeScaling.Cells
+import all Holland1981.IterativeScaling.Halves
+import all Holland1981.IterativeScaling.Likelihood
+import all Holland1981.IterativeScaling.Limits
+import all Holland1981.IterativeScaling.Steps
+import all Holland1981.IterativeScaling.Ties
+import all Holland1981.LikelihoodEquations
+import all Holland1981.NullModel
+import all Holland1981.P1
+import all Holland1981.Sampson
+import all Holland1981.Sampson.Boundary
+import all Holland1981.Sampson.Certificate
+import all Holland1981.Sampson.Fit
+import all Holland1981.Sampson.Logarithms
+import all Holland1981.Simulation
+import all Holland1981.SpecialCases
+import all Holland1981.TriadCensus
 import all Holland1983.Basic.Analysis.ProportionalFitting
 import all Holland1983.Basic.FieldTheory.Septic
 import all Holland1983.Basic.Probability.BernoulliSum
 import all Holland1983.Basic.Probability.BoundedCentralLimit
-import all Holland1983.Basic.Probability.ChiSquared
-import all Holland1983.Basic.Probability.DyadSum
-import all Holland1983.Basic.Probability.ExponentialFamily
 import all Holland1983.Bayesian
 import all Holland1983.BinaryProduct
 import all Holland1983.ClosedForm
@@ -54,7 +99,6 @@ import all Holland1983.Sampson.Data
 import all Holland1983.Sampson.DyadLikelihood
 import all Holland1983.Sampson.LogLikelihood
 import all Holland1983.Sampson.P1
-import all Holland1983.Sampson.P1Certificate
 import all Holland1983.SingleRelation
 import all Holland1983.Solution
 
@@ -106,10 +150,13 @@ meta def externalResults : List (String × Name) :=
      ``External.FienbergWasserman1981.tendsto_iterate_cycle),
    ("Iterative proportional fitting, Csiszar 1975, Theorem 3.2",
      ``ProportionalFitting.tendsto_of_logLinear),
-   ("Maximum likelihood in exponential families", ``ExponentialFamily.isMaxOn_iff),
+   ("Maximum likelihood in exponential families",
+     ``FiniteExpFamily.forall_prob_linearCombination_le_iff),
    ("The central limit theorem for bounded triangular arrays",
      ``ProbabilityTheory.tendstoInDistribution_sum_div_sqrt_of_bounded),
    ("The square of a standard normal variable", ``ProbabilityTheory.gaussianReal_map_sq),
+   ("The likelihood of p1 for Sampson's data near its maximum, lean4-holland1981",
+     ``Holland1981.Certificate.IsNearMax.exists_log_lik_sub_le),
    ("The Galois group of the septic polynomial", ``Septic.not_mem_solvableByRad)]
 
 /-- The numbered results of the paper, in the order of the paper. -/
@@ -256,7 +303,8 @@ the paper's library and the Solution) but not the Challenge, or a module of a li
 repository requires. -/
 meta def isLibraryModule (m : Name) : Bool :=
   ((`Holland1983).isPrefixOf m && m != `Holland1983.Challenge) || (`NetworkScience).isPrefixOf m ||
-    (`NetSciCommunityDetection).isPrefixOf m
+    (`NetSciCommunityDetection).isPrefixOf m || (`NetSciStatistics).isPrefixOf m ||
+    (`Holland1981).isPrefixOf m
 
 meta def libraryConstants (env : Environment) : NameSet := Id.run do
   let mut s : NameSet := {}

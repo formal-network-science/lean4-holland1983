@@ -4,12 +4,10 @@ public import Mathlib.Probability.Distributions.Binomial
 public import Mathlib.Probability.Independence.InfinitePi
 public import Mathlib.Probability.Moments.Variance
 
-import Mathlib.RingTheory.Polynomial.Bernstein
-
 /-! # Sums of independent Bernoulli variables
 
-The number of successes among independent trials with the same probability of success is binomial,
-with mean `n p` and variance `n p (1 - p)`. Families of disjoint groups of independent variables are
+The number of successes among independent trials with the same probability of success is binomial.
+Families of disjoint groups of independent variables are
 independent. -/
 
 @[expose] public section
@@ -135,34 +133,3 @@ theorem memLp_sum_toNat [IsFiniteMeasure P] (hY : ∀ i, AEMeasurable (Y i) P) (
   exact memLp_finsetSum s fun i _ ↦ memLp_toNat (hY i)
 
 end BernoulliSum
-
-namespace ProbabilityTheory
-
-open MeasureTheory Finset
-
-/-- The mean of a binomial random variable with parameters `n` and `p` is `n p`. -/
-theorem HasLaw.integral_binomial {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℕ}
-    {n : ℕ} {p : unitInterval} (hX : HasLaw X (binomial n p) P) :
-    P[fun ω ↦ (X ω : ℝ)] = (n : ℝ) * p := by
-  have h : HasLaw (fun ω ↦ (X ω : ℝ)) ((binomial n p).map (Nat.cast : ℕ → ℝ)) P :=
-    HasLaw.comp (Y := (Nat.cast : ℕ → ℝ)) ⟨by fun_prop, rfl⟩ hX
-  rw [integral_of_hasLaw_binomial h, mul_comm]
-
-/-- The variance of a binomial random variable with parameters `n` and `p` is `n p (1 - p)`. -/
-theorem HasLaw.variance_binomial {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℕ}
-    {n : ℕ} {p : unitInterval} (hX : HasLaw X (binomial n p) P) :
-    Var[fun ω ↦ (X ω : ℝ); P] = (n : ℝ) * p * (1 - p) := by
-  have h1 : Var[fun ω ↦ (X ω : ℝ); P] = ∫ k, ((k : ℝ) - (n : ℝ) * p) ^ 2 ∂(binomial n p) := by
-    rw [variance_eq_integral (by have := hX.aemeasurable; fun_prop), hX.integral_binomial]
-    exact hX.integral_comp (f := fun k : ℕ ↦ ((k : ℝ) - (n : ℝ) * p) ^ 2)
-      (Measurable.of_discrete.aestronglyMeasurable)
-  have h2 := congrArg (Polynomial.eval (p : ℝ)) (bernsteinPolynomial.variance ℝ n)
-  simp only [nsmul_eq_mul, Polynomial.eval_finsetSum, bernsteinPolynomial, Polynomial.eval_mul,
-    Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast,
-    Polynomial.eval_one] at h2
-  rw [h1, ProbabilityTheory.integral_binomial, ← h2, Nat.range_succ_eq_Iic]
-  refine sum_congr rfl fun k _ ↦ ?_
-  rw [smul_eq_mul]
-  ring
-
-end ProbabilityTheory

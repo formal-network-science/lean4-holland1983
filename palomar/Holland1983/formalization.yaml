@@ -68,7 +68,7 @@ sources:
     note: >-
       Iterative proportional fitting, applied to the margins of the blockmodel with reciprocity, whose
       fit the source does not discuss: it converges to the fitted table when the maximum likelihood
-      estimates exist. Proved by the argument of Csiszar (1975, Theorem 3.2) for finite tables.
+      estimates exist. Proved as a case of generalized iterative scaling.
   - title: "I-divergence geometry of probability distributions and minimization problems"
     authors:
       - "Imre Csiszar"
@@ -77,8 +77,19 @@ sources:
     location: "The Annals of Probability 3 (1975), 146-158"
     relationship: "adapts"
     note: >-
-      The argument for the convergence of iterative proportional fitting, carried out for finite tables
-      with given margins.
+      The convergence of iterative proportional fitting, for finite tables with given margins, by the
+      decrease of the relative entropy.
+  - title: "Generalized iterative scaling for log-linear models"
+    authors:
+      - "J. N. Darroch"
+      - "D. Ratcliff"
+    id: "doi:10.1214/aoms/1177692379"
+    type: "article"
+    location: "The Annals of Mathematical Statistics 43 (1972), 1470-1480"
+    relationship: "adapts"
+    note: >-
+      The convergence of generalized iterative scaling, for constraints with a nonnegative solution, of
+      which iterative proportional fitting is a case. The theorem is in the library NetworkScience.
   - title: "Structural equivalence of individuals in social networks"
     authors:
       - "Francois Lorrain"
@@ -90,6 +101,11 @@ sources:
     note: "The definition of structural equivalence, which the paper compares with stochastic equivalence."
 
 related_formalizations:
+  - id: "https://github.com/formal-network-science/lean4-holland1981"
+    relationship: "builds-on"
+    note: >-
+      Lean 4, by the same maintainer: Holland and Leinhardt (1981). The fit of the p1 distribution to
+      Sampson's data here uses its bounds for the likelihood.
   - id: "https://github.com/pwelliott/all-of-statistics-lean"
     relationship: "independent"
     note: >-
@@ -283,4 +299,5 @@ alignment:
 
 acknowledgements: >-
   Mathlib (conditional probability, convergence in distribution, characteristic functions, the
-  binomial, beta, gamma and normal laws, the Abel-Ruffini theorem).
+  binomial, beta, gamma and normal laws, the Abel-Ruffini theorem). NetworkScience (sums over dyads,
+  finite exponential families, generalized iterative scaling) and lean4-holland1981, of the collection.

@@ -50,7 +50,7 @@ Status of the formalization:
 | The `p₁` distribution | p. 123 (Eq. (37)) and Section 4 | Holland and Leinhardt 1981, Eq. (8) | [`External.HollandLeinhardt1981.p1Prob_eq_dyadProb`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L80) | regrouping of the exponent |
 | `ρ > 0` makes a tie more likely when the reverse tie is present | p. 122 | Holland and Leinhardt 1981, p. 36 | [`External.HollandLeinhardt1981.rho_pos_iff`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L107) | the source's: `exp ρ` is the odds ratio |
 | The expected number of mutual pairs given the out-degrees | Figure 1, 8.86 | Holland and Leinhardt 1981, Eq. (6) | [`External.HollandLeinhardt1981.expected_mutualPairs`](../../Holland1983/External/HollandLeinhardt1981/Moreno.lean#L124) | the count of the subsets of a given size that contain a given node |
-| Iterative proportional fitting converges to the fitted table when the maximum likelihood estimates exist | p. 124 | Fienberg and Wasserman 1981 | [`External.FienbergWasserman1981.tendsto_iterate_cycle`](../../Holland1983/External/FienbergWasserman1981/ProportionalFitting.lean#L139) | Csiszár's (1975, Theorem 3.2), for finite tables, [`ProportionalFitting.tendsto_of_logLinear`](../../Holland1983/Basic/Analysis/ProportionalFitting.lean#L312) |
+| Iterative proportional fitting converges to the fitted table when the maximum likelihood estimates exist | p. 124 | Fienberg and Wasserman 1981 | [`External.FienbergWasserman1981.tendsto_iterate_cycle`](../../Holland1983/External/FienbergWasserman1981/ProportionalFitting.lean#L95) | that of Csiszár (1975, Theorem 3.2), for finite tables, [`ProportionalFitting.tendsto_of_logLinear`](../../Holland1983/Basic/Analysis/ProportionalFitting.lean#L159) |
 
 The paper uses only the statements of these results.
 
@@ -59,13 +59,13 @@ The paper uses only the statements of these results.
 | Fact | Where | In the formalization |
 | --- | --- | --- |
 | Functions of independent variables are independent | Theorems 1 and 2 | Mathlib's `ProbabilityTheory.iIndepFun.comp` |
-| A sum of independent Bernoulli variables is binomial | Eqs. (9), (13) | [`BernoulliSum.hasLaw_sum_toNat`](../../Holland1983/Basic/Probability/BernoulliSum.lean#L92) |
-| In an exponential family the sufficient statistics equal their expectations at the maximum likelihood estimates | Section 3.2 | [`ExponentialFamily.isMaxOn_iff`](../../Holland1983/Basic/Probability/ExponentialFamily.lean#L51) |
+| A sum of independent Bernoulli variables is binomial | Eqs. (9), (13) | [`BernoulliSum.hasLaw_sum_toNat`](../../Holland1983/Basic/Probability/BernoulliSum.lean#L90) |
+| In an exponential family the sufficient statistics equal their expectations at the maximum likelihood estimates | Section 3.2 | [`FiniteExpFamily.forall_prob_linearCombination_le_iff`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Probability/FiniteExponentialFamily.lean#L256) |
 | The central limit theorem | p. 117 | [`ProbabilityTheory.tendstoInDistribution_sum_div_sqrt_of_bounded`](../../Holland1983/Basic/Probability/BoundedCentralLimit.lean#L183), for triangular arrays of bounded variables, by characteristic functions |
 | The chi-square limit of the likelihood ratio | p. 126 | [`logLikelihoodRatio_tendsto`](../../Holland1983/LikelihoodRatio.lean#L1034), proved directly (Section 6) |
-| The square of a standard normal variable is chi-square | p. 126 | [`ProbabilityTheory.gaussianReal_map_sq`](../../Holland1983/Basic/Probability/ChiSquared.lean#L36) |
+| The square of a standard normal variable is chi-square | p. 126 | [`ProbabilityTheory.gaussianReal_map_sq`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Probability/ChiSquared.lean#L150) |
 | A polynomial with the full symmetric group as its Galois group is not solvable by radicals | p. 124, "cannot be solved in closed form" | [`Septic.not_mem_solvableByRad`](../../Holland1983/Basic/FieldTheory/Septic.lean#L306), from Mathlib's Abel–Ruffini theorem |
-| Bayes' theorem | Section 5.2 | [`posterior_eq_cond`](../../Holland1983/Bayesian.lean#L571), from the definition of the conditional probability |
+| Bayes' theorem | Section 5.2 | [`posterior_eq_cond`](../../Holland1983/Bayesian.lean#L546), from the definition of the conditional probability |
 
 ### Does the paper use each cited result correctly?
 
@@ -174,15 +174,15 @@ fit leaves this case.
 
 P. 131 quotes `ρ̂ = 3.14` from Holland and Leinhardt (1981), and footnote 1 says that this value,
 and not the 3.10 of another page of that paper, is correct. The likelihood maximized over the other
-parameters is largest at `ρ̂ = 3.153`, to within 0.002 ([`sampson_p1_fit`](../../Holland1983/Sampson/P1.lean#L500)): the source's value is
+parameters is largest at `ρ̂ = 3.153`, to within 0.002 ([`sampson_p1_fit`](../../Holland1983/Sampson/P1.lean#L84)): the source's value is
 slightly off, which changes nothing that follows. The odds, "about 23 times higher", and the
-likelihood ratio 30.41 ([`sampson_p1_llr`](../../Holland1983/Sampson/P1.lean#L525)) are right. As the column of node 1 is zero, this fit too
+likelihood ratio 30.41 ([`sampson_p1_llr`](../../Holland1983/Sampson/P1.lean#L104)) are right. As the column of node 1 is zero, this fit too
 has no maximum at finite parameters; the source gives the estimate `-∞` for that node (p. 47). Wang
 and Wong (1987, p. 17) also print 3.14.
 
 The paper calls 30.41 "much larger than the conventional significance levels of the chi-square
 distribution on 1 degree of freedom". Its probability under that distribution is below `10⁻⁶`
-([`chiSquared_tail_p1_llr`](../../Holland1983/Sampson/P1.lean#L543)). The paper gives no limit theorem for this reference: the number of
+([`chiSquared_tail_p1_llr`](../../Holland1983/Sampson/P1.lean#L125)). The paper gives no limit theorem for this reference: the number of
 parameters of `p₁` grows with the number of nodes, and Holland and Leinhardt (1981, p. 41) say that
 the standard theory does not apply. Fienberg and Wasserman (1981, p. 168) suggest that a theorem of
 Haberman (1977, on log-linear models) does, while Haberman (1981, pp. 60–61) doubts the chi-square
@@ -194,7 +194,7 @@ numbers and no limit theorem for `p₁`.
 
 P. 124: the likelihood equations (40) and (41) "cannot be solved in closed form". With one block
 they can: with `g` nodes, `m̂ = 2M / (g (g - 1))` and `â = (X_{++} - 2M) / (g (g - 1))`, and `ρ̂`,
-`θ̂` follow from Eqs. (29) and (30) ([`closed_form_of_one_block`](../../Holland1983/ReciprocityEstimation.lean#L313)). With two blocks the claim holds in
+`θ̂` follow from Eqs. (29) and (30) ([`closed_form_of_one_block`](../../Holland1983/ReciprocityEstimation.lean#L316)). With two blocks the claim holds in
 a strong sense ([`no_closed_form`](../../Holland1983/ClosedForm.lean#L155)): for a digraph on two blocks of three nodes, `exp ρ̂` is a root of
 an irreducible polynomial of degree 7 over `ℚ` whose Galois group is the full symmetric group, so it
 cannot be expressed by field operations and roots. The degree is the one known for log-linear
@@ -228,16 +228,16 @@ blockmodel does not work then the posterior probabilities will be near their *a 
 with a table of values near zero or one for two blocks and ten nodes. This needs a prior that
 distinguishes the blocks. If `λ` and the pattern of the types L and U are unchanged by a permutation
 of the blocks, the posterior probabilities of the permuted blocks are equal, for all data
-([`posterior_symmetric`](../../Holland1983/Bayesian.lean#L665)). With two blocks, equal `λ_j`, one type on the diagonal and one off it, as
+([`posterior_symmetric`](../../Holland1983/Bayesian.lean#L640)). With two blocks, equal `λ_j`, one type on the diagonal and one off it, as
 for two cliques, every posterior probability is `1/2`, its a priori value, however well the model
-fits ([`posterior_eq_half`](../../Holland1983/Bayesian.lean#L708)). This is the label switching of mixture models. The paper's "dominance"
+fits ([`posterior_eq_half`](../../Holland1983/Bayesian.lean#L683)). This is the label switching of mixture models. The paper's "dominance"
 pattern (p. 135) has no such symmetry. The probability that two nodes are in the same block does not
 have this defect for any prior.
 
 ### E12. The prior of type L
 
 P. 135: the prior `K (1 - π)^(b - 1)` "is concentrated on low values of `π`", and `b` "controls the
-degree of this concentration". This holds for `b > 1` ([`densityPrior_low_concentrated`](../../Holland1983/Bayesian.lean#L306)). For `b = 1`
+degree of this concentration". This holds for `b > 1` ([`densityPrior_low_concentrated`](../../Holland1983/Bayesian.lean#L281)). For `b = 1`
 the prior is uniform, and for `b < 1` it favors high values.
 
 ### E13. P. 133: why the entries of a product are not independent
@@ -299,7 +299,7 @@ how they are read.
   `π ∈ [0, 1]`; `π̂_rs = 0` for a pair-block without pairs. For the blockmodel with reciprocity
   [`IsMLE`](../../palomar/Holland1983/Challenge.lean#L208) is the maximum over all real `ρ`, `θ`. "The maximum likelihood estimate of the expected
   value of any function of `X`" (p. 116) is the value at `π̂`, which maximizes the likelihood
-  induced on the values of the parameter function ([`mle_functional`](../../Holland1983/DensityEstimation.lean#L129)).
+  induced on the values of the parameter function ([`mle_functional`](../../Holland1983/DensityEstimation.lean#L130)).
 - **The likelihood ratio.** The statistic is twice the difference of the suprema of the
   log-likelihoods ([`logLikelihoodRatio`](../../palomar/Holland1983/Challenge.lean#L214)), which exists for all data. Eqs. (51)–(54), and the limit
   of iterative proportional fitting, are stated when maximum likelihood estimates exist
@@ -319,9 +319,9 @@ how they are read.
 - **The binary product** (p. 133) has zero diagonal, by the convention of Definition 1.
 - **The Bayesian model** (Section 5.2). The memberships, the densities and the ties are generated by
   independent variables, the ties by uniform variables `U_ij ≤ p_kl`
-  ([`posterior_eq_cond_of_generated`](../../Holland1983/Bayesian.lean#L606)). That equal `λ_j` "keep their sizes similar" (p. 134) is the
+  ([`posterior_eq_cond_of_generated`](../../Holland1983/Bayesian.lean#L581)). That equal `λ_j` "keep their sizes similar" (p. 134) is the
   concentration of the fractions of the nodes in the blocks around `1/t`, by Chebyshev's inequality
-  ([`blockSizes_similar`](../../Holland1983/Bayesian.lean#L196)).
+  ([`blockSizes_similar`](../../Holland1983/Bayesian.lean#L171)).
 - **Logarithms** are natural, `Real.log 0 = 0`, and division by zero is zero.
 
 Corrections of statements: E2 (the denominator of `δ_M`), E3 (the index and the diagonal of
@@ -351,7 +351,13 @@ Where the paper asserts a claim without proof, the arguments are:
   The upper bound is Gibbs' inequality for an explicit distribution of each dyad, and the lower
   bound is the likelihood at `ρ = S / W`. With E2 this gives the chi-square limit without the
   general theory of the likelihood ratio.
-- **Iterative proportional fitting** (p. 124): Csiszár's argument (Section 2).
+- **Iterative proportional fitting** (p. 124): the convergence of generalized iterative scaling
+  (Darroch and Ratcliff 1972), of which it is the case with coefficients 0 and 1, proved in the library
+  NetworkScience by the decrease of the relative entropy, as in Csiszár's theorem (Section 2).
+- **The fit of the `p₁` distribution** (p. 131): the bounds for the likelihood are those of the
+  formalization of Holland and Leinhardt (1981),
+  [lean4-holland1981](https://github.com/formal-network-science/lean4-holland1981)
+  ([`Holland1981.Certificate.IsNearMax.exists_log_lik_sub_le`](https://github.com/formal-network-science/lean4-holland1981/blob/58e3a937159aef8765a1477b443643801ff92f58/Holland1981/Sampson/Fit.lean#L165)).
 
 ## 8. What each result depends on
 
@@ -366,22 +372,22 @@ packages in this collection and of the Solution depends only on [`propext`](http
 | fig:1 | [`figure1_expected`](../../Holland1983/MorenoExample.lean#L49) | [`External.HollandLeinhardt1981.expected_mutualPairs`](../../Holland1983/External/HollandLeinhardt1981/Moreno.lean#L124) |
 | rho-positive | [`rho_pos_iff`](../../Holland1983/PairDependent.lean#L521) | [`External.HollandLeinhardt1981.rho_pos_iff`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L107) |
 | p1-special-case | [`p1_special_case`](../../Holland1983/Reciprocity.lean#L366) | [`External.HollandLeinhardt1981.p1Prob_eq_dyadProb`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L80) |
-| mle-moment | [`isMLE_iff_moments`](../../Holland1983/ReciprocityEstimation.lean#L66) | [`ExponentialFamily.isMaxOn_iff`](../../Holland1983/Basic/Probability/ExponentialFamily.lean#L51) |
-| tie-probability | [`prob_tie`](../../Holland1983/ReciprocityEstimation.lean#L206) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97) |
-| mutual-probability | [`prob_mutual`](../../Holland1983/ReciprocityEstimation.lean#L216) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97) |
-| eq:38 | [`equation38`](../../Holland1983/ReciprocityEstimation.lean#L257) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97) |
-| eq:39 | [`equation39`](../../Holland1983/ReciprocityEstimation.lean#L279) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97) |
-| eq:40 | [`equation40_41`](../../Holland1983/ReciprocityEstimation.lean#L290) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97), [`ExponentialFamily.isMaxOn_iff`](../../Holland1983/Basic/Probability/ExponentialFamily.lean#L51) |
-| no-closed-form | [`no_closed_form`](../../Holland1983/ClosedForm.lean#L155) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97), [`ExponentialFamily.isMaxOn_iff`](../../Holland1983/Basic/Probability/ExponentialFamily.lean#L51), [`Septic.not_mem_solvableByRad`](../../Holland1983/Basic/FieldTheory/Septic.lean#L306) |
-| loglinear-fit | [`isMLE_iff_margins`](../../Holland1983/LogLinear.lean#L193) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97), [`ExponentialFamily.isMaxOn_iff`](../../Holland1983/Basic/Probability/ExponentialFamily.lean#L51) |
-| ipf | [`ipfTable_tendsto`](../../Holland1983/LogLinear.lean#L267) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97), [`External.FienbergWasserman1981.tendsto_iterate_cycle`](../../Holland1983/External/FienbergWasserman1981/ProportionalFitting.lean#L139), [`ExponentialFamily.isMaxOn_iff`](../../Holland1983/Basic/Probability/ExponentialFamily.lean#L51) |
+| mle-moment | [`isMLE_iff_moments`](../../Holland1983/ReciprocityEstimation.lean#L67) | [`FiniteExpFamily.forall_prob_linearCombination_le_iff`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Probability/FiniteExponentialFamily.lean#L256) |
+| tie-probability | [`prob_tie`](../../Holland1983/ReciprocityEstimation.lean#L209) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97) |
+| mutual-probability | [`prob_mutual`](../../Holland1983/ReciprocityEstimation.lean#L219) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97) |
+| eq:38 | [`equation38`](../../Holland1983/ReciprocityEstimation.lean#L260) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97) |
+| eq:39 | [`equation39`](../../Holland1983/ReciprocityEstimation.lean#L282) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97) |
+| eq:40 | [`equation40_41`](../../Holland1983/ReciprocityEstimation.lean#L293) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97), [`FiniteExpFamily.forall_prob_linearCombination_le_iff`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Probability/FiniteExponentialFamily.lean#L256) |
+| no-closed-form | [`no_closed_form`](../../Holland1983/ClosedForm.lean#L155) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97), [`FiniteExpFamily.forall_prob_linearCombination_le_iff`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Probability/FiniteExponentialFamily.lean#L256), [`Septic.not_mem_solvableByRad`](../../Holland1983/Basic/FieldTheory/Septic.lean#L306) |
+| loglinear-fit | [`isMLE_iff_margins`](../../Holland1983/LogLinear.lean#L193) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97), [`FiniteExpFamily.forall_prob_linearCombination_le_iff`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Probability/FiniteExponentialFamily.lean#L256) |
+| ipf | [`ipfTable_tendsto`](../../Holland1983/LogLinear.lean#L267) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97), [`External.FienbergWasserman1981.tendsto_iterate_cycle`](../../Holland1983/External/FienbergWasserman1981/ProportionalFitting.lean#L95), [`FiniteExpFamily.forall_prob_linearCombination_le_iff`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Probability/FiniteExponentialFamily.lean#L256) |
 | sb-mle-rho0 | [`isMaxOn_sbrProb_zero_iff`](../../Holland1983/LikelihoodRatio.lean#L578) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97) |
 | eq:51 | [`equation51`](../../Holland1983/LikelihoodRatio.lean#L626) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97) |
-| llr-chisq | [`logLikelihoodRatio_tendsto`](../../Holland1983/LikelihoodRatio.lean#L1034) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97), [`ProbabilityTheory.tendstoInDistribution_sum_div_sqrt_of_bounded`](../../Holland1983/Basic/Probability/BoundedCentralLimit.lean#L183), [`ProbabilityTheory.gaussianReal_map_sq`](../../Holland1983/Basic/Probability/ChiSquared.lean#L36) |
+| llr-chisq | [`logLikelihoodRatio_tendsto`](../../Holland1983/LikelihoodRatio.lean#L1034) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97), [`ProbabilityTheory.tendstoInDistribution_sum_div_sqrt_of_bounded`](../../Holland1983/Basic/Probability/BoundedCentralLimit.lean#L183), [`ProbabilityTheory.gaussianReal_map_sq`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Probability/ChiSquared.lean#L150) |
 | sbr-fit | [`sampson_fit`](../../Holland1983/Sampson.lean#L318) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97) |
 | sbr-llr | [`sampson_llr`](../../Holland1983/Sampson.lean#L327) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97) |
-| p1-fit | [`sampson_p1_fit`](../../Holland1983/Sampson/P1.lean#L500) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97), [`External.HollandLeinhardt1981.p1Prob_eq_dyadProb`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L80) |
-| p1-llr | [`sampson_p1_llr`](../../Holland1983/Sampson/P1.lean#L525) | [`External.HollandLeinhardt1981.dyadProb_eq_prod`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L97), [`External.HollandLeinhardt1981.p1Prob_eq_dyadProb`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L80) |
+| p1-fit | [`sampson_p1_fit`](../../Holland1983/Sampson/P1.lean#L84) | [`Holland1981.Certificate.IsNearMax.exists_log_lik_sub_le`](https://github.com/formal-network-science/lean4-holland1981/blob/58e3a937159aef8765a1477b443643801ff92f58/Holland1981/Sampson/Fit.lean#L165) |
+| p1-llr | [`sampson_p1_llr`](../../Holland1983/Sampson/P1.lean#L104) | [`Holland1981.Certificate.IsNearMax.exists_log_lik_sub_le`](https://github.com/formal-network-science/lean4-holland1981/blob/58e3a937159aef8765a1477b443643801ff92f58/Holland1981/Sampson/Fit.lean#L165) |
 
 All the others use none.
 
@@ -552,23 +558,28 @@ Related, and neither used nor consulted for the proofs:
 
 - **Eq. (12).** The maximum of each marginal likelihood (11) follows from `a ≤ exp (a - 1)` applied
   to the ratios `π / π̂` and `(1 - π) / (1 - π̂)`, without derivatives (`trials_likelihood_lt`, used
-  in [`equation11`](../../Holland1983/DensityEstimation.lean#L71)).
+  in [`equation11`](../../Holland1983/DensityEstimation.lean#L72)).
 - **The chi-square limit** without the general theory of the likelihood ratio, by the bound of
   Section 7 (used in [`logLikelihoodRatio_tendsto`](../../Holland1983/LikelihoodRatio.lean#L1034)).
-- **Rational bounds on maximized likelihoods.** For the `p₁` fit, one rational approximation of the
-  fitted distribution, and rational distributions with exactly the observed margins, bound the
-  likelihood from below and above for all parameters at once, by Gibbs' inequality
-  (used in [`sampson_p1_fit`](../../Holland1983/Sampson/P1.lean#L500) and [`sampson_p1_llr`](../../Holland1983/Sampson/P1.lean#L525)).
+- **Rational bounds on maximized likelihoods.** For the `p₁` fit, rational parameters that satisfy the
+  likelihood equations up to `10⁻¹⁵`, with the attractiveness of node 1 equal to `-∞`, bound the
+  likelihood for all parameters at once: other parameters lose the relative entropies of the dyads, which
+  grow at least linearly with the change of a parameter
+  ([`Holland1981.Certificate.IsNearMax.exists_log_lik_sub_le`](https://github.com/formal-network-science/lean4-holland1981/blob/58e3a937159aef8765a1477b443643801ff92f58/Holland1981/Sampson/Fit.lean#L165), used in [`sampson_p1_fit`](../../Holland1983/Sampson/P1.lean#L84) and
+  [`sampson_p1_llr`](../../Holland1983/Sampson/P1.lean#L104)).
 
 ### The formalization
 
 - [`Holland1983/Basic/`](../../Holland1983/Basic) holds general results that Mathlib could take: the central limit theorem for
-  bounded triangular arrays (`Probability/BoundedCentralLimit`), the likelihood equations of finite
-  exponential families (`Probability/ExponentialFamily`), the convergence of iterative proportional
+  bounded triangular arrays (`Probability/BoundedCentralLimit`), the convergence of iterative proportional
   fitting (`Analysis/ProportionalFitting`), and sums of independent Bernoulli variables
-  (`Probability/BernoulliSum`).
+  (`Probability/BernoulliSum`). The library NetworkScience holds others: the likelihood equations of finite
+  exponential families ([`NetworkScience.ForMathlib.Probability.FiniteExponentialFamily`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Probability/FiniteExponentialFamily.lean)) and the convergence
+  of generalized iterative scaling ([`NetworkScience.ForMathlib.Analysis.GeneralizedIterativeScaling`](https://github.com/formal-network-science/lean4-netsci/blob/78578cc6543a9511477437727cc330846bf55712/NetworkScience/ForMathlib/Analysis/GeneralizedIterativeScaling.lean)).
 - [`Holland1983/External/HollandLeinhardt1981/`](../../Holland1983/External/HollandLeinhardt1981) holds the exponential family with independent dyads
-  and the `p₁` distribution, which a formalization of that paper could start from.
+  and the `p₁` distribution for any finite linear order of nodes. The formalization of that paper,
+  [lean4-holland1981](https://github.com/formal-network-science/lean4-holland1981), has them for the nodes
+  `1, …, g`.
 - The definitions of Section 2 are those of the directed stochastic blockmodel with given blocks for
   any type of relation. The collection's other papers on blockmodels use other models (Section 10), and
   a bridge between them and these definitions does not exist yet.

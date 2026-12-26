@@ -46,18 +46,18 @@ The theorems marked ★ are in the Challenge,
 | p. 112 ★ | [`sb_equivalent`](Holland1983/Model.lean#L197) | nodes in the same block of a stochastic blockmodel are stochastically equivalent |
 | Theorems 1, 2 ★ | [`theorem1`](Holland1983/Closure.lean#L24), [`theorem2`](Holland1983/Closure.lean#L185) | a function applied to every `X_ij`, or to every dyad `(X_ij, X_ji)`, gives a blockmodel of the same kind with the same blocks |
 | Eq. (8) ★ | [`equation8`](Holland1983/SingleRelation.lean#L179) | the likelihood `∏_rs π_rs^X_{++}(r, s) (1 - π_rs)^(b_rs - X_{++}(r, s))` |
-| Eq. (12) ★ | [`equation12`](Holland1983/DensityEstimation.lean#L101) | the observed block densities maximize it |
+| Eq. (12) ★ | [`equation12`](Holland1983/DensityEstimation.lean#L102) | the observed block densities maximize it |
 | p. 117 ★ | [`deltaM_not_tendsto_gaussian`](Holland1983/ReciprocityStatistic.lean#L913) | `δ_M` is not asymptotically standard normal |
 | p. 117 ★ | [`adjustedDeltaM_tendsto`](Holland1983/ReciprocityStatistic.lean#L859) | with a plug-in estimate of the leading-order variance of `M - M̄` in the denominator, it is |
 | Definition 6 ★ | [`isPairDependentBlockmodel_of_sbrProb`](Holland1983/Reciprocity.lean#L255) | the probability function of Eq. (35) is that of a pair-dependent blockmodel |
-| Eqs. (40), (41) ★ | [`equation40_41`](Holland1983/ReciprocityEstimation.lean#L290) | the maximum likelihood estimates are the solutions of the likelihood equations |
+| Eqs. (40), (41) ★ | [`equation40_41`](Holland1983/ReciprocityEstimation.lean#L293) | the maximum likelihood estimates are the solutions of the likelihood equations |
 | p. 124 ★ | [`no_closed_form`](Holland1983/ClosedForm.lean#L155) | they cannot be expressed by field operations and roots |
 | p. 124 ★ | [`ipfTable_tendsto`](Holland1983/LogLinear.lean#L267) | iterative proportional fitting converges to the fitted table when the maximum likelihood estimates exist |
 | Eqs. (51)–(54) ★ | [`equation51`](Holland1983/LikelihoodRatio.lean#L626) | the likelihood ratio statistic for `ρ = 0` |
 | p. 126 ★ | [`logLikelihoodRatio_tendsto`](Holland1983/LikelihoodRatio.lean#L1034) | under `ρ = 0` it is asymptotically chi-square with one degree of freedom |
 | Figure 5, p. 131 ★ | [`sampson_summary`](Holland1983/Sampson.lean#L412) | for Sampson's data, `M = 15`, `δ_M` is 1.046, `ρ̂` is 1.01 and the likelihood ratio 3.13 |
 | p. 133 ★ | [`not_closed_under_product`](Holland1983/BinaryProduct.lean#L532) | blockmodels are not closed under the binary product of two relations |
-| p. 136 ★ | [`posterior_eq_cond_of_generated`](Holland1983/Bayesian.lean#L606) | the posterior probabilities of the block memberships, by Bayes' theorem |
+| p. 136 ★ | [`posterior_eq_cond_of_generated`](Holland1983/Bayesian.lean#L581) | the posterior probabilities of the block memberships, by Bayes' theorem |
 
 The claims in running text are listed with their labels in
 [`docs/Holland1983/paper_routes.tsv`](docs/Holland1983/paper_routes.tsv).
@@ -107,15 +107,20 @@ lake build
 ```
 
 Lean and Mathlib `v4.37.0-rc1` ([`lean-toolchain`](lean-toolchain),
-[`lake-manifest.json`](lake-manifest.json)). The repository requires the collection's libraries
-`NetworkScience` and `NetSciCommunityDetection`, whose definitions the paper's results do not use.
+[`lake-manifest.json`](lake-manifest.json)). The repository requires
+[NetworkScience](https://github.com/formal-network-science/lean4-netsci), from which the proofs take
+sums over dyads, finite exponential families, generalized iterative scaling, numbers of maps with given
+fibres, and moments of the binomial and chi-square laws;
+[lean4-holland1981](https://github.com/formal-network-science/lean4-holland1981), the formalization of
+Holland and Leinhardt (1981), for the bounds of the likelihood of the `p₁` distribution for Sampson's
+data; and `NetSciCommunityDetection`. The main results in the Challenge use no definition of theirs.
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
 | [`Holland1983/`](Holland1983) | the paper's library: `Defs` (the definitions of the Challenge), `Model`, `Closure`, `SingleRelation`, `DensityEstimation`, `ReciprocityStatistic` (Section 2); `MorenoExample`, `PairDependent`, `Reciprocity`, `ReciprocityEstimation`, `ClosedForm`, `LogLinear`, `LikelihoodRatio` (Section 3); `Sampson` (Section 4); `BinaryProduct`, `Bayesian` (Section 5) |
-| [`Holland1983/Basic/`](Holland1983/Basic) | general mathematics: a central limit theorem, exponential families, iterative proportional fitting, Bernoulli sums, a septic polynomial that is not solvable by radicals |
+| [`Holland1983/Basic/`](Holland1983/Basic) | general mathematics: a central limit theorem, iterative proportional fitting, Bernoulli sums, a septic polynomial that is not solvable by radicals |
 | [`Holland1983/External/`](Holland1983/External) | the cited results: Lorrain and White 1971, Holland and Leinhardt 1981, Fienberg and Wasserman 1981 |
 | [`palomar/Holland1983/`](palomar/Holland1983) | the Palomar submission |
 | [`docs/Holland1983/`](docs/Holland1983) | the report, the credits, the routes, the numerical checks |

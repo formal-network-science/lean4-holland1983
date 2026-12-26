@@ -12,8 +12,11 @@ reciprocity, whose fit the source does not discuss, with the margins `[34]`, `[1
 of the three steps converge (`exists_tendsto_iterate_cycle`), and their limit is the table with the
 given margins in the log-linear model when there is one (`tendsto_iterate_cycle`).
 
-The proof is Csiszár's (I. Csiszár, "I-divergence geometry of probability distributions and
-minimization problems", Annals of Probability 3 (1975) 146–158, Theorem 3.2), for finite tables, in
-`Holland1983/Basic/Analysis/ProportionalFitting.lean`: each step lowers the relative entropy of any
-table with the right margins by the relative entropy of the step, so the steps tend to zero, and
-compactness gives the limit.
+The theorem for the margins of any finite family of maps is in
+`Holland1983/Basic/Analysis/ProportionalFitting.lean`. It is, for finite tables, Theorem 3.2 of
+I. Csiszár, "I-divergence geometry of probability distributions and minimization problems", Annals of
+Probability 3 (1975) 146–158, and is proved as a case of the generalized iterative scaling of Darroch
+and Ratcliff (1972), in `NetworkScience/ForMathlib/Analysis/GeneralizedIterativeScaling.lean` of
+lean4-netsci: each step lowers the relative entropy of any table with the right margins, by an amount
+that bounds the distance of the current margins from the right ones, so the margins tend to the right
+ones, and compactness gives the limit.

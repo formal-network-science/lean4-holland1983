@@ -1,6 +1,7 @@
 module
 
 public import Holland1983.DyadSums
+public import NetworkScience.ForMathlib.Probability.Binomial
 public import Holland1983.SingleRelation
 
 /-! # Section 2: maximum likelihood estimation of the block densities

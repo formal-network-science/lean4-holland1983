@@ -1,6 +1,6 @@
 module
 
-public import Holland1983.Basic.Probability.DyadSum
+public import NetworkScience.ForMathlib.Algebra.BigOperators.DyadSum
 public import Holland1983.Defs
 
 /-! # Sums over the pairs and the dyads of a blocked set of nodes
@@ -35,7 +35,7 @@ theorem prod_eq_prod_le (f : ι → ι → M) :
     rw [h3, prod_insert (by simp), ite_eq_left rfl]
     congr 1
     exact prod_congr rfl fun j hj ↦ ite_eq_right (mem_filter.1 hj).2.ne
-  simp only [h1, h2, prod_mul_distrib, DyadSum.prod_ne_eq_prod_lt]
+  simp only [h1, h2, prod_mul_distrib, Fintype.prod_ne_eq_prod_lt]
 
 end General
 

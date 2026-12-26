@@ -1,8 +1,8 @@
 module
 
 public import Holland1983.Reciprocity
-public import Holland1983.Basic.Probability.DyadSum
-public import Holland1983.Basic.Probability.ExponentialFamily
+public import NetworkScience.ForMathlib.Algebra.BigOperators.DyadSum
+public import NetworkScience.ForMathlib.Probability.FiniteExponentialFamily
 
 /-! # Section 3.2: estimation in the stochastic blockmodel with reciprocity
 
@@ -28,9 +28,9 @@ def sbrStatistic (b : V → K) : Option (K × K) → AdjArray V Bool → ℝ
 statistics `M` and `X_{++}(r, s)`. -/
 theorem sbrProb_eq_exponentialFamily (b : V → K) (η : Option (K × K) → ℝ) (x : AdjArray V Bool) :
     sbrProb b (η none) (fun r s ↦ η (some (r, s))) x =
-      ExponentialFamily.prob (sbrStatistic b) η x := by
-  simp only [sbrProb, sbrWeight, ExponentialFamily.prob, sbrStatistic, Fintype.sum_option,
-    Fintype.sum_prod_type, div_eq_mul_inv]
+      FiniteExpFamily.prob (Fintype.linearCombination ℝ (sbrStatistic b)) η x := by
+  simp only [sbrProb, sbrWeight, FiniteExpFamily.prob_linearCombination, sbrStatistic,
+    Fintype.sum_option, Fintype.sum_prod_type, div_eq_mul_inv]
 
 /-- The parameters `ρ`, `θ` as one family of natural parameters. -/
 private def natural (ρ : ℝ) (θ : K → K → ℝ) : Option (K × K) → ℝ
@@ -38,7 +38,8 @@ private def natural (ρ : ℝ) (θ : K → K → ℝ) : Option (K × K) → ℝ
   | some (r, s) => θ r s
 
 private theorem sbrProb_eq_prob_natural (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) :
-    sbrProb b ρ θ = ExponentialFamily.prob (sbrStatistic b) (natural ρ θ) :=
+    sbrProb b ρ θ =
+      FiniteExpFamily.prob (Fintype.linearCombination ℝ (sbrStatistic b)) (natural ρ θ) :=
   funext fun x ↦ sbrProb_eq_exponentialFamily b (natural ρ θ) x
 
 /-- **p. 123** (`holland1983:sufficient-statistics`). The number `M` of mutual pairs and the numbers
@@ -66,8 +67,9 @@ statistics `M` and `X_{++}(r, s)` equal their expected values. -/
 theorem isMLE_iff_moments (b : V → K) (x : AdjArray V Bool) (ρ : ℝ) (θ : K → K → ℝ) :
     IsMLE b x ρ θ ↔ (numMutuals b x : ℝ) = ∑ y, sbrProb b ρ θ y * numMutuals b y ∧
       ∀ r s, (ties b x r s : ℝ) = ∑ y, sbrProb b ρ θ y * ties b y r s := by
-  have h1 : IsMLE b x ρ θ ↔ ∀ η', ExponentialFamily.prob (sbrStatistic b) η' x ≤
-      ExponentialFamily.prob (sbrStatistic b) (natural ρ θ) x := by
+  have h1 : IsMLE b x ρ θ ↔
+      ∀ η', FiniteExpFamily.prob (Fintype.linearCombination ℝ (sbrStatistic b)) η' x ≤
+        FiniteExpFamily.prob (Fintype.linearCombination ℝ (sbrStatistic b)) (natural ρ θ) x := by
     rw [IsMLE, sbrProb_eq_prob_natural b ρ θ]
     constructor
     · intro h η'
@@ -76,7 +78,8 @@ theorem isMLE_iff_moments (b : V → K) (x : AdjArray V Bool) (ρ : ℝ) (θ : K
     · intro h ρ' θ'
       rw [sbrProb_eq_prob_natural]
       exact h _
-  rw [h1, ExponentialFamily.isMaxOn_iff, Option.forall, Prod.forall, sbrProb_eq_prob_natural b ρ θ]
+  rw [h1, FiniteExpFamily.forall_prob_linearCombination_le_iff, Option.forall, Prod.forall,
+    sbrProb_eq_prob_natural b ρ θ]
   rfl
 
 /-- The expected value of a function `g` of the dyad vector `D_ij` is the sum of the values of `g`
@@ -94,7 +97,7 @@ theorem sum_sbrProb_mul_dyad (b : V → K) (ρ : ℝ) (θ : K → K → ℝ) {i 
         ∑ p : Bool × Bool, pairProb ρ θ (b i) (b j) p.1 p.2 * g p.1 p.2 := by
     intro i j h g
     simp only [sbrProb_eq_prod]
-    exact DyadSum.sum_prod_dyads_mul (⊥ : Bool) (f := fun i j ↦ pairProb ρ θ (b i) (b j))
+    exact Fintype.sum_prod_dyads_mul (⊥ : Bool) (f := fun i j ↦ pairProb ρ θ (b i) (b j))
       (fun i j _ ↦ h1 _ _) h g
   rcases hij.lt_or_gt with h | h
   · exact hlt h g
@@ -142,7 +145,7 @@ theorem two_mul_numMutuals (b : V → K) (x : AdjArray V Bool) :
       if_congr ne_comm (mul_comm _ _) rfl
   have hdiag : ∀ r, 2 * mutuals b x r r = S r r := by
     intro r
-    have h1 := DyadSum.sum_ne_eq_sum_lt fun i j ↦
+    have h1 := Fintype.sum_ne_eq_sum_lt fun i j ↦
       if b i = r ∧ b j = r then (x.1 i j).toNat * (x.1 j i).toNat else 0
     have h2 : S r r = ∑ i, ∑ j with j ≠ i,
         if b i = r ∧ b j = r then (x.1 i j).toNat * (x.1 j i).toNat else 0 := by
@@ -183,7 +186,7 @@ theorem two_mul_numMutuals (b : V → K) (x : AdjArray V Bool) :
     intro r
     rw [filter_ne', add_sum_erase _ _ (mem_univ r)]
   change _ = ∑ r, ∑ s, S r s
-  simp only [numMutuals, hle, hne, sum_add_distrib, DyadSum.sum_ne_eq_sum_lt, mul_add, mul_sum,
+  simp only [numMutuals, hle, hne, sum_add_distrib, Fintype.sum_ne_eq_sum_lt, mul_add, mul_sum,
     hdiag]
   congr 1
   rw [← sum_add_distrib]
@@ -303,7 +306,7 @@ theorem isMLE_unique {b : V → K} {x : AdjArray V Bool} {ρ ρ' : ℝ} {θ θ' 
   rw [isMLE_iff_moments, sbrProb_eq_prob_natural] at h h'
   refine sbrProb_injective b ?_
   rw [sbrProb_eq_prob_natural, sbrProb_eq_prob_natural]
-  refine ExponentialFamily.prob_eq_of_mean_eq _ ?_
+  refine FiniteExpFamily.prob_linearCombination_eq_of_mean_eq _ ?_
   rintro (_ | ⟨r, s⟩)
   · exact h.1.symm.trans h'.1
   · exact (h.2 r s).symm.trans (h'.2 r s)

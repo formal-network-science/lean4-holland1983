@@ -1,7 +1,7 @@
 module
 
 public import Holland1983.DensityEstimation
-public import Mathlib.Algebra.MvPolynomial.Coeff
+public import NetworkScience.ForMathlib.Combinatorics.ClassCount
 public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.Probability.Distributions.Uniform
 
@@ -23,31 +23,6 @@ variable {V K Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMe
 section BlockSizes
 
 variable [MeasurableSpace K] [MeasurableSingletonClass K] {c : Ω → V → K}
-
-omit [MeasurableSpace K] [MeasurableSingletonClass K] in
-/-- The number of assignments of the nodes to the blocks with the block sizes `k` is a multinomial
-coefficient: it is the coefficient of `∏_j X_j ^ k_j` in `(∑_j X_j) ^ g`. -/
-private theorem card_blockSizes (k : K → ℕ) (hk : ∑ j, k j = Fintype.card V) :
-    #{d : V → K | ∀ j, #(block d j) = k j} = Nat.multinomial univ k := by
-  classical
-  have h := MvPolynomial.coeff_sum_X_pow_of_fintype (R := ℕ) (Finsupp.equivFunOnFinite.symm k)
-    (Fintype.card V)
-  rw [Finsupp.multinomial_eq_of_support_subset (subset_univ _), ite_eq_left (by
-    rw [Finsupp.sum_fintype _ _ fun _ ↦ rfl]; exact hk)] at h
-  have h2 : (∑ j : K, MvPolynomial.X j : MvPolynomial K ℕ) ^ Fintype.card V =
-      ∑ d : V → K, ∏ j, MvPolynomial.X j ^ #(block d j) := by
-    rw [← card_univ, ← prod_const, prod_univ_sum, Fintype.piFinset_univ]
-    refine sum_congr rfl fun d _ ↦ ?_
-    rw [← prod_fiberwise' univ d]
-    exact prod_congr rfl fun j _ ↦ prod_const _
-  rw [h2, MvPolynomial.coeff_sum] at h
-  simp only [MvPolynomial.coeff_prod_X_pow, sum_boole, Nat.cast_id] at h
-  rw [Finsupp.coe_equivFunOnFinite_symm] at h
-  rw [← h]
-  congr 1
-  ext d
-  simp only [mem_filter, mem_univ, true_and, Finsupp.ext_iff, Finsupp.indicator_apply, dite_true]
-  exact forall_congr' fun j ↦ eq_comm
 
 omit [IsProbabilityMeasure P] [LinearOrder V] [Fintype K] [LinearOrder K] in
 /-- The probability of the assignment `d` of the nodes to the blocks. -/
@@ -121,7 +96,7 @@ theorem blockSizes_multinomial (hc : iIndepFun (fun i ω ↦ c ω i) P)
     simp
   rw [h1 fun d ↦ ∀ j, #(block d j) = k j]
   simp only [measureReal_assignment hc hl]
-  rw [← card_blockSizes k hk, ← nsmul_eq_mul]
+  rw [← Fintype.card_filter_card_fiber_eq_multinomial k hk, ← nsmul_eq_mul]
   refine sum_eq_card_nsmul fun d hd ↦ ?_
   rw [← prod_fiberwise' univ d]
   refine prod_congr rfl fun j _ ↦ ?_

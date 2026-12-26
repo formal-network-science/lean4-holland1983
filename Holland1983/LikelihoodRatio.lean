@@ -2,7 +2,7 @@ module
 
 public import Holland1983.LogLinear
 public import Holland1983.ReciprocityStatistic
-public import Holland1983.Basic.Probability.ChiSquared
+public import NetworkScience.ForMathlib.Probability.ChiSquared
 
 /-! # Section 3.3: testing the fit of a stochastic blockmodel
 
@@ -874,7 +874,7 @@ theorem exists_isMLE {b : V → K} {x : AdjArray V Bool}
       simp only [id, Set.mem_ofPred_eq] at h1 h2
       rw [h1.2] at h2
       exact Bool.noConfusion h2.2
-  obtain ⟨η, hη⟩ := ExponentialFamily.exists_forall_prob_le (sbrStatistic b) x hq
+  obtain ⟨η, hη⟩ := FiniteExpFamily.exists_forall_prob_linearCombination_le (sbrStatistic b) x hq
     (by simp) fun a ↦ by
       rw [hint]
       rcases a with _ | ⟨r, s⟩
