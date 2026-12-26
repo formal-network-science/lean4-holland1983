@@ -1,6 +1,6 @@
-"""delta_M (Eq. (16)) and the statistic with the variance of M minus its fitted mean in simulated
-stochastic blockmodels: their variances for large blocks and for many blocks, and, for the blockmodel
-fitted to Sampson's data, how often they are at least as large as the values for the data."""
+"""delta_M (Eq. (16)) and the adjusted statistic, with the plug-in estimate of the leading-order variance
+of M minus its fitted mean in the denominator, in simulated stochastic blockmodels: their variances for
+large blocks and for many blocks, and, for the blockmodel fitted to Sampson's data, how often they are at least as large as the values for the data."""
 import numpy as np
 
 from sampson import BLOCK, X
@@ -29,8 +29,8 @@ def statistics(sizes, density, reps):
 def variances(sizes, density):
     delta, adjusted = statistics(sizes, density, 20000)
     name = sizes if len(sizes) < 5 else f"{len(sizes)} of {sizes[0]} nodes"
-    print(f"blocks {name}: variance of delta_M {delta.var():.3f}, with the variance of M minus its",
-          f"fitted mean {adjusted.var():.3f} (mean {adjusted.mean():.3f})")
+    print(f"blocks {name}: variance of delta_M {delta.var():.3f}, of the adjusted statistic",
+          f"{adjusted.var():.3f} (mean {adjusted.mean():.3f})")
 
 
 if __name__ == "__main__":

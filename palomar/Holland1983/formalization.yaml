@@ -14,16 +14,17 @@ project:
     the ties and of the dyads; the likelihood and its maximum at the observed block densities; the
     pair-dependent blockmodel and the blockmodel with a parameter rho of reciprocity; its likelihood
     equations, that they have no solution by radicals in general, and the convergence of iterative
-    proportional fitting to their solution; the chi-square limit of the likelihood ratio statistic
-    for rho = 0; the numbers for Sampson's data; that blockmodels are not closed under the binary
+    proportional fitting to the fitted table when the maximum likelihood estimates exist; the chi-square
+    limit of the likelihood ratio statistic for rho = 0; the numbers for Sampson's data; that blockmodels are not closed under the binary
     product of relations; and the posterior block memberships of the Bayesian model.
 
 
     One claim of the paper is false: for fixed block densities, the statistic delta_M for reciprocity
-    is not asymptotically standard normal, because it is standardized by the variance of the number M of mutual ties
-    and not by that of M minus its fitted mean. The formalization proves this, and the limit theorem
-    with the right variance. The results of other works that the paper uses are proved. The
-    interpretation of the data and the works cited for context are not formalized.
+    is not asymptotically standard normal, because it is standardized by an estimate of the variance of
+    the number M of mutual ties and not of that of M minus its fitted mean. The formalization proves
+    this, and the limit theorem for the statistic whose denominator is a plug-in estimate of the
+    leading-order variance of M minus its fitted mean. The results of other works that the paper uses
+    are proved. The interpretation of the data and the works cited for context are not formalized.
   authors:
     - "The-Anh Vu-Le"
   license: "Apache-2.0"
@@ -52,7 +53,7 @@ sources:
     id: "doi:10.1080/01621459.1981.10477598"
     type: "article"
     location: "Journal of the American Statistical Association 76 (1981), 33-50"
-    relationship: "background"
+    relationship: "independently-proves"
     note: >-
       The exponential family with independent dyads, the p1 distribution, the sign of rho and the
       expected number of mutual ties given the out-degrees, proved directly.
@@ -63,18 +64,21 @@ sources:
     id: "doi:10.2307/270741"
     type: "article"
     location: "Sociological Methodology 12 (1981), 156-192"
-    relationship: "background"
+    relationship: "adapts"
     note: >-
-      Iterative proportional fitting finds the maximum likelihood estimates; proved by the argument
-      of Csiszar (1975, Theorem 3.2) for finite tables.
+      Iterative proportional fitting, applied to the margins of the blockmodel with reciprocity, whose
+      fit the source does not discuss: it converges to the fitted table when the maximum likelihood
+      estimates exist. Proved by the argument of Csiszar (1975, Theorem 3.2) for finite tables.
   - title: "I-divergence geometry of probability distributions and minimization problems"
     authors:
       - "Imre Csiszar"
     id: "doi:10.1214/aop/1176996454"
     type: "article"
     location: "The Annals of Probability 3 (1975), 146-158"
-    relationship: "background"
-    note: "The argument for the convergence of iterative proportional fitting."
+    relationship: "adapts"
+    note: >-
+      The argument for the convergence of iterative proportional fitting, carried out for finite tables
+      with given margins.
   - title: "Structural equivalence of individuals in social networks"
     authors:
       - "Francois Lorrain"
@@ -85,7 +89,37 @@ sources:
     relationship: "background"
     note: "The definition of structural equivalence, which the paper compares with stochastic equivalence."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/pwelliott/all-of-statistics-lean"
+    relationship: "independent"
+    note: >-
+      Lean 4 (December 2026), AllOfStatistics/Ch19_LogLinearModels.lean. It overlaps in the likelihood
+      equations of log-linear models and in a chi-square limit: it proves them for multinomial samples
+      from one table with positive probabilities, with the deviance against the saturated model. Here
+      the dyads have a law for each pair of blocks, and the likelihood ratio compares two unsaturated
+      models. It has no iterative proportional fitting and no blockmodels. Neither used nor consulted for
+      the proofs.
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/736"
+    relationship: "independent"
+    note: >-
+      Lean 4 (October 2026), MathlibExt/Probability/Statistics/LikelihoodRatioTests.lean. It overlaps in
+      the chi-square limit of the likelihood ratio, and in the law of the square of a standard normal
+      variable: it proves the limit for a simple null hypothesis on one parameter, for independent and
+      identically distributed observations. Here the hypothesis rho = 0 leaves the parameters theta
+      free, and the dyads have a law for each pair of blocks. Neither used nor consulted for the
+      proofs.
+  - id: "https://github.com/formal-network-science/lean4-karrer2011"
+    relationship: "independent"
+    note: >-
+      Lean 4, by the same maintainer: Karrer and Newman (2011), stochastic blockmodels of undirected
+      multigraphs with Poisson numbers of edges, with and without degree correction, and their maximum
+      likelihood estimates for given blocks. It has no reciprocity. The proofs here do not use it.
+  - id: "https://github.com/formal-network-science/lean4-peixoto2012"
+    relationship: "independent"
+    note: >-
+      Lean 4, by the same maintainer: Peixoto (2012), the numbers of graphs and multigraphs, directed or
+      not, with given numbers of edges between blocks, and their entropies. It has no reciprocity. The
+      proofs here do not use it.
 
 status:
   scope: >-
@@ -93,8 +127,8 @@ status:
     definitions, Theorems 1 and 2, Corollaries 1-5, Eqs. (1)-(54), the claims of its running text,
     the numbers of its Figures 1, 4 and 5 and the fits to Sampson's data. The claim that delta_M of
     Eq. (16) is asymptotically standard normal is false; its negation and the limit theorem for the
-    statistic with the right variance are proved. The results of other works that the paper's claims
-    use are proved. The sociological interpretation, the suggestions without precise content and the
+    statistic with a plug-in estimate of the leading-order variance of M minus its fitted mean are
+    proved. The results of other works that the paper's claims use are proved. The sociological interpretation, the suggestions without precise content and the
     works cited for context (the history and the uses of blockmodels) are not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -129,10 +163,11 @@ automation:
 fidelity:
   divergences: >-
     Corrections: the paper says that delta_M of Eq. (16) is asymptotically standard normal; the
-    statements of record are that it is not (deltaM_not_tendsto_gaussian) and that the statistic
-    with the variance of M minus its fitted mean is (adjustedDeltaM_tendsto). In Eqs. (42)-(45) the
-    summand X_rs is X_ij, and the sums are over i != j (only Eq. (42) with r = s differs). Definition 5 is read as the independence of
-    one dyad vector for each pair i < j, since D_ij and D_ji determine each other. In "theta_rs is
+    statements of record are that it is not (deltaM_not_tendsto_gaussian) and that the statistic whose
+    denominator is a plug-in estimate of the leading-order variance of M minus its fitted mean is
+    (adjustedDeltaM_tendsto). That variance is the one of the leading term of the difference, not the
+    exact variance in a finite network. In Eqs. (42)-(45) the summand X_rs is X_ij, and the sums are
+    over i != j (only Eq. (42) with r = s differs). Definition 5 is read as the independence of one dyad vector for each pair i < j, since D_ij and D_ji determine each other. In "theta_rs is
     larger" (p. 123) the parameter is theta_rr. That two entries of the binary product "cannot be
     independent" (p. 133) is proved for at least four nodes and ties of positive probability in both
     relations, not certain in the first (without these conditions there are counterexamples); for a
@@ -219,7 +254,7 @@ alignment:
       lean: "Holland1983Challenge.adjustedDeltaM_tendsto"
       module: "Holland1983.Challenge"
       status: "proved, in corrected form"
-      note: "the statistic with the variance of M minus its fitted mean is asymptotically standard normal"
+      note: "the statistic with a plug-in estimate of the leading-order variance of M minus its fitted mean in the denominator is asymptotically standard normal"
     - source: "Section 2, the asymptotic distribution of delta_M"
       lean: "Holland1983Challenge.deltaM_not_tendsto_gaussian"
       module: "Holland1983.Challenge"

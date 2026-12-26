@@ -1,5 +1,6 @@
 """Figures 4 and 5 and Section 4 of the paper, recomputed: M, the block densities, delta_M, the statistic
-with the variance of M minus its fitted mean, and the fit of the stochastic blockmodel with reciprocity."""
+with the plug-in estimate of the leading-order variance of M minus its fitted mean, and the fit of the
+stochastic blockmodel with reciprocity."""
 import numpy as np
 from scipy.optimize import brentq
 from scipy.stats import chi2, norm
@@ -40,7 +41,8 @@ if __name__ == "__main__":
     adj = sum(n * pi[r, s] * (1 - pi[r, s]) * pi[s, r] * (1 - pi[s, r]) for (r, s), n in dyads.items())
     z, w = (M - mean) / var ** .5, (M - mean) / adj ** .5
     print(f"mean {mean:.4f} variance {var:.4f} delta_M {z:.4f}")
-    print(f"variance of M minus its fitted mean {adj:.4f} statistic {w:.4f} square {w * w:.4f}")
+    print(f"leading-order variance of M minus its fitted mean, plug-in estimate {adj:.4f}",
+          f"statistic {w:.4f} square {w * w:.4f}")
     print(f"tails: one-sided {norm.sf(z):.4f}, {norm.sf(w):.4f}, two-sided {2 * norm.sf(w):.4f}")
     u = brentq(lambda u: sum(n * mutual(pi[r, s], pi[s, r], u) for (r, s), n in dyads.items()) - M,
                1.0001, 100)

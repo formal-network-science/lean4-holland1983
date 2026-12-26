@@ -9,9 +9,9 @@ import Mathlib.Probability.Independence.Integration
 /-! # Section 2: the measure `δ_M` of the tendency toward reciprocity, Eq. (16)
 
 The statistic `δ_M = (M - M̄) / √V̄` divides `M - M̄` by the estimated standard deviation of `M`. As
-`M̄` is estimated from the same data, `M - M̄` varies less than `M`: its variance is the sum over
-the dyads of `π_rs (1 - π_rs) π_sr (1 - π_sr)`. The statistic with this variance, `adjustedDeltaM`,
-is asymptotically standard normal; `δ_M` is not. -/
+`M̄` is estimated from the same data, `M - M̄` varies less than `M`: to leading order its variance is
+the sum over the dyads of `π_rs (1 - π_rs) π_sr (1 - π_sr)`. The statistic with the plug-in estimate
+of this leading-order variance, `adjustedDeltaM`, is asymptotically standard normal; `δ_M` is not. -/
 
 @[expose] public section
 
@@ -849,12 +849,13 @@ variable {K : Type*} [Fintype K] [LinearOrder K] {Ω : ℕ → Type*} [∀ n, Me
   {P : ∀ n, Measure (Ω n)} [∀ n, IsProbabilityMeasure (P n)]
   {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'} [IsProbabilityMeasure P']
 
-/-- **p. 117** (`holland1983:delta-normal`), for the statistic with the variance of `M - M̄`. When
-the number of blocks is fixed and the number of nodes tends to infinity, `adjustedDeltaM` is
-asymptotically standard normal, for a stochastic blockmodel with block densities in `(0, 1)`. The
-paper states this of `δ_M`, without a proof, and there it is false (`deltaM_not_tendsto_gaussian`).
-The difference `M - M̄` is the sum over the dyads of `(X_ij - π_rs)(X_ji - π_sr)` up to a term that
-stays bounded in probability, and the central limit theorem applies to the sum. -/
+/-- **p. 117** (`holland1983:delta-normal`), for the statistic with the plug-in estimate of the
+leading-order variance of `M - M̄`. When the number of blocks is fixed and the number of nodes tends
+to infinity, `adjustedDeltaM` is asymptotically standard normal, for a stochastic blockmodel with
+block densities in `(0, 1)`. The paper states this of `δ_M`, without a proof, and there it is false
+(`deltaM_not_tendsto_gaussian`). The difference `M - M̄` is its leading term, the sum over the dyads
+of `(X_ij - π_rs)(X_ji - π_sr)`, up to a term that stays bounded in probability, and the central
+limit theorem applies to the sum. -/
 theorem adjustedDeltaM_tendsto (V : ℕ → Type*) [∀ n, Fintype (V n)] [∀ n, LinearOrder (V n)]
     {b : ∀ n, V n → K} {X : ∀ n, Ω n → AdjArray (V n) Bool} {π : K → K → ℝ}
     (hV : Tendsto (fun n ↦ Fintype.card (V n)) atTop atTop)

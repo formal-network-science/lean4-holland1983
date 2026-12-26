@@ -52,3 +52,7 @@ Later the same day the main session read Wang and Wong (1987), which the maintai
 added it and other works to the report's literature section.
 On 2026-12-22 it read Fienberg and Wasserman (1981), which the maintainer provided, and completed the
 report's account of it.
+On 2026-12-26, after the review of the submission to Palomar, the main session described the
+denominator of the adjusted statistic as a plug-in estimate of the leading-order variance, and the
+limit of iterative proportional fitting as the fitted table, in the docstrings, the metadata and the
+documents, and added the related formalizations to the metadata. No statement or proof changed.

@@ -84,7 +84,9 @@ theorem equation40_41 (b : V → K) (x : AdjArray V Bool) (ρ : ℝ) (θ : K →
           numPairs b r s * (mutualProb ρ θ r s + asymProb ρ θ r s) :=
   Holland1983.equation40_41 b x ρ θ
 
-/-- **p. 124**. The maximum likelihood estimates are found by iterative proportional fitting. -/
+/-- **p. 124**. When maximum likelihood estimates exist, iterative proportional fitting converges
+to the fitted table: each cell `(r, s, k, l)` tends to the fitted number of pairs of nodes,
+`b_rs p̂_rs(k, l)`. -/
 theorem ipfTable_tendsto {b : V → K} {x : AdjArray V Bool} {ρ : ℝ} {θ : K → K → ℝ}
     (h : IsMLE b x ρ θ) (r s : K) (k l : Bool) :
     Tendsto
@@ -124,8 +126,9 @@ variable {K : Type*} [Fintype K] [LinearOrder K] {Ω : ℕ → Type*} [∀ n, Me
   {P : ∀ n, Measure (Ω n)} [∀ n, IsProbabilityMeasure (P n)]
   {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'} [IsProbabilityMeasure P']
 
-/-- **p. 117**. The statistic of Eq. (16) with the variance of `M - M̄` is asymptotically standard
-normal when the number of blocks is fixed and the number of nodes tends to infinity. -/
+/-- **p. 117**. The statistic of Eq. (16), with the plug-in estimate of the leading-order variance
+of `M - M̄` in the denominator, is asymptotically standard normal when the number of blocks is fixed
+and the number of nodes tends to infinity. -/
 theorem adjustedDeltaM_tendsto (V : ℕ → Type*) [∀ n, Fintype (V n)] [∀ n, LinearOrder (V n)]
     {b : ∀ n, V n → K} {X : ∀ n, Ω n → AdjArray (V n) Bool} {π : K → K → ℝ}
     (hV : Tendsto (fun n ↦ Fintype.card (V n)) atTop atTop)

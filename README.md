@@ -16,8 +16,9 @@ data on the monks of a monastery.
 Every mathematical claim of the paper is formalized and proved, the results of other works that it
 uses included, except one that is false: for fixed block densities, the statistic `δ_M` by which the
 paper tests for reciprocity is not asymptotically standard normal. The formalization proves this,
-and the limit theorem for the statistic with the right variance. The interpretation of the data and
-the suggestions without precise content are not formalized
+and the limit theorem for the statistic whose denominator is a plug-in estimate of the leading-order
+variance of the number of mutual ties minus its fitted mean. The interpretation of the data and the
+suggestions without precise content are not formalized
 ([`REPORT.md`](docs/Holland1983/REPORT.md), Section 9).
 
 ## Status
@@ -46,12 +47,12 @@ The theorems marked ★ are in the Challenge,
 | Theorems 1, 2 ★ | [`theorem1`](Holland1983/Closure.lean#L24), [`theorem2`](Holland1983/Closure.lean#L185) | a function applied to every `X_ij`, or to every dyad `(X_ij, X_ji)`, gives a blockmodel of the same kind with the same blocks |
 | Eq. (8) ★ | [`equation8`](Holland1983/SingleRelation.lean#L179) | the likelihood `∏_rs π_rs^X_{++}(r, s) (1 - π_rs)^(b_rs - X_{++}(r, s))` |
 | Eq. (12) ★ | [`equation12`](Holland1983/DensityEstimation.lean#L101) | the observed block densities maximize it |
-| p. 117 ★ | [`deltaM_not_tendsto_gaussian`](Holland1983/ReciprocityStatistic.lean#L912) | `δ_M` is not asymptotically standard normal |
-| p. 117 ★ | [`adjustedDeltaM_tendsto`](Holland1983/ReciprocityStatistic.lean#L858) | with the variance of `M - M̄` in the denominator, it is |
+| p. 117 ★ | [`deltaM_not_tendsto_gaussian`](Holland1983/ReciprocityStatistic.lean#L913) | `δ_M` is not asymptotically standard normal |
+| p. 117 ★ | [`adjustedDeltaM_tendsto`](Holland1983/ReciprocityStatistic.lean#L859) | with a plug-in estimate of the leading-order variance of `M - M̄` in the denominator, it is |
 | Definition 6 ★ | [`isPairDependentBlockmodel_of_sbrProb`](Holland1983/Reciprocity.lean#L255) | the probability function of Eq. (35) is that of a pair-dependent blockmodel |
 | Eqs. (40), (41) ★ | [`equation40_41`](Holland1983/ReciprocityEstimation.lean#L290) | the maximum likelihood estimates are the solutions of the likelihood equations |
 | p. 124 ★ | [`no_closed_form`](Holland1983/ClosedForm.lean#L155) | they cannot be expressed by field operations and roots |
-| p. 124 ★ | [`ipfTable_tendsto`](Holland1983/LogLinear.lean#L267) | iterative proportional fitting converges to them |
+| p. 124 ★ | [`ipfTable_tendsto`](Holland1983/LogLinear.lean#L267) | iterative proportional fitting converges to the fitted table when the maximum likelihood estimates exist |
 | Eqs. (51)–(54) ★ | [`equation51`](Holland1983/LikelihoodRatio.lean#L626) | the likelihood ratio statistic for `ρ = 0` |
 | p. 126 ★ | [`logLikelihoodRatio_tendsto`](Holland1983/LikelihoodRatio.lean#L1034) | under `ρ = 0` it is asymptotically chi-square with one degree of freedom |
 | Figure 5, p. 131 ★ | [`sampson_summary`](Holland1983/Sampson.lean#L412) | for Sampson's data, `M = 15`, `δ_M` is 1.046, `ρ̂` is 1.01 and the likelihood ratio 3.13 |
@@ -65,7 +66,7 @@ The claims in running text are listed with their labels in
 
 | | Finding |
 | --- | --- |
-| E2 | For fixed block densities `δ_M = (M - M̄) / √V̄` is not asymptotically standard normal. It divides by an estimate of the standard deviation of `M`, but `M̄` is estimated from the same data, and `M - M̄` varies less. For one block of density `π` the limit has variance `(1 - π) / (1 + π)`. For Sampson's data the statistic is 1.77 instead of 1.05, and the paper's one-sided test rejects the blockmodel at the 5 % level, narrowly |
+| E2 | For fixed block densities `δ_M = (M - M̄) / √V̄` is not asymptotically standard normal. It divides by an estimate of the standard deviation of `M`, but `M̄` is estimated from the same data, and `M - M̄` varies less. For one block of density `π` the limit has variance `(1 - π) / (1 + π)`. For Sampson's data the statistic with a plug-in estimate of the leading-order variance of `M - M̄` in the denominator is 1.77, where `δ_M` is 1.05, and with it the paper's one-sided test rejects the blockmodel at the 5 % level, narrowly |
 | E5 | The estimates for Sampson's data are on the boundary of the parameters, since one pair-block has no ties. The reported `ρ̂` and likelihood ratio are right as those of the suprema |
 | E7 | "Cannot be solved in closed form" holds in a strong sense with two blocks, and fails with one |
 | E11 | The posterior probabilities of block membership are the same for blocks that the prior does not distinguish, whatever the data |

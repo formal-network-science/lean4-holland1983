@@ -5,7 +5,7 @@ Python scripts (NumPy, SciPy) that recompute the paper's numbers and those of th
 
 | Script | What it computes |
 | --- | --- |
-| [`sampson.py`](sampson.py) | Figures 4 and 5: the margins, `M`, the densities, `δ_M` from exact densities, the statistic with the variance of `M - M̄`, and the fit of the stochastic blockmodel with reciprocity |
+| [`sampson.py`](sampson.py) | Figures 4 and 5: the margins, `M`, the densities, `δ_M` from exact densities, the statistic with the plug-in estimate of the leading-order variance of `M - M̄`, and the fit of the stochastic blockmodel with reciprocity |
 | [`p1_fit.py`](p1_fit.py) | the fit of the `p₁` distribution to Sampson's data: `ρ̂` and the likelihood ratio |
 | [`delta_simulation.py`](delta_simulation.py) | the two statistics in simulated stochastic blockmodels: their variances, and how often they reach the values for Sampson's data |
 | [`conditional_test.py`](conditional_test.py) | the exact test of the blockmodel for Sampson's data, given the numbers of ties in the pair-blocks |

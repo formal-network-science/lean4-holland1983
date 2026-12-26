@@ -6,8 +6,8 @@ public import Holland1983.External.FienbergWasserman1981.ProportionalFitting
 /-! # Section 3.2: the log-linear model of Fienberg and Wasserman
 
 The directed graph as a `t × t × 2 × 2` contingency table `Y`, Eqs. (42)–(45), whose margins are the
-sufficient statistics of the stochastic blockmodel with reciprocity, Eqs. (46)–(48), and the maximum
-likelihood estimates as the limit of iterative proportional fitting. -/
+sufficient statistics of the stochastic blockmodel with reciprocity, Eqs. (46)–(48), and the fitted
+table as the limit of iterative proportional fitting. -/
 
 @[expose] public section
 
@@ -260,10 +260,10 @@ private theorem ipfTable_eq_iterate (y : K × K × Bool × Bool → ℝ) (n : �
     rw [Function.iterate_succ_apply', ← ih]
     rfl
 
-/-- **p. 124** (`holland1983:ipf`). The maximum likelihood estimates of a stochastic blockmodel
-with reciprocity are found by iterative proportional fitting of the margins `[34]`, `[123]` and
-`[124]` of the table `Y`: the fitted tables converge to `b_rs m̂_rs`, `b_rs â_rs`, `b_rs â_sr` and
-`b_rs n̂_rs`. -/
+/-- **p. 124** (`holland1983:ipf`). When maximum likelihood estimates of a stochastic blockmodel
+with reciprocity exist, iterative proportional fitting of the margins `[34]`, `[123]` and `[124]` of
+the table `Y` converges to the fitted table, with the cells `b_rs m̂_rs`, `b_rs â_rs`, `b_rs â_sr` and
+`b_rs n̂_rs`. For a pair-block without pairs these are zero, whatever its parameters. -/
 theorem ipfTable_tendsto {b : V → K} {x : AdjArray V Bool} {ρ : ℝ} {θ : K → K → ℝ}
     (h : IsMLE b x ρ θ) (r s : K) (k l : Bool) :
     Tendsto

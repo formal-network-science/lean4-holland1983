@@ -13,7 +13,7 @@ Status of the formalization:
   4 and 5, and the fits to Sampson's data. Section 9 lists what is not a mathematical claim.
 - One claim is false and is replaced: for fixed block densities, the statistic `δ_M` of Eq. (16) is
   not asymptotically standard normal (E2). The formalization proves that it is not, and that the
-  statistic with the right variance is.
+  statistic with a plug-in estimate of the leading-order variance of `M - M̄` in the denominator is.
 - The results of other works that the paper uses are proved, in
   [`Holland1983/External/`](../../Holland1983/External) and
   [`Holland1983/Basic/`](../../Holland1983/Basic) (Section 2).
@@ -31,7 +31,7 @@ Status of the formalization:
 
 | Kind | Findings |
 | --- | --- |
-| Errors | E2: for fixed block densities `δ_M` is not asymptotically standard normal, since its denominator estimates the variance of `M` and not that of `M - M̄`; with the right variance, the paper's one-sided test rejects the blockmodel for Sampson's data at the 5 % level, narrowly |
+| Errors | E2: for fixed block densities `δ_M` is not asymptotically standard normal, since its denominator estimates the variance of `M` and not that of `M - M̄`; with a plug-in estimate of the leading-order variance of `M - M̄`, the paper's one-sided test rejects the blockmodel for Sampson's data at the 5 % level, narrowly |
 | Gaps | E5: the estimates for Sampson's data are on the boundary of the parameters. E10: stochastic equivalence needs the independence of requirement 1 too. E13: why the entries of a product are not independent |
 | Imprecise claims | E4: Figure 5 computes with rounded densities. E6: the estimate 3.14 of the `p₁` fit, quoted from another paper, is 3.15. E7: the likelihood equations have a closed form with one block. E11: the posterior probabilities of Section 5.2 do not separate blocks that the prior does not distinguish. E12: the prior of type L is concentrated on low values only for `b > 1` |
 | Notation and wording | E1: the independence in Definition 5. E3: an index in Eqs. (42)–(45), and the diagonal in Eq. (42). E8: `θ_rs` for `θ_rr`. E9: `ρ ≠ 0` for `ρ = 0`. E14: typos |
@@ -50,7 +50,7 @@ Status of the formalization:
 | The `p₁` distribution | p. 123 (Eq. (37)) and Section 4 | Holland and Leinhardt 1981, Eq. (8) | [`External.HollandLeinhardt1981.p1Prob_eq_dyadProb`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L80) | regrouping of the exponent |
 | `ρ > 0` makes a tie more likely when the reverse tie is present | p. 122 | Holland and Leinhardt 1981, p. 36 | [`External.HollandLeinhardt1981.rho_pos_iff`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L107) | the source's: `exp ρ` is the odds ratio |
 | The expected number of mutual pairs given the out-degrees | Figure 1, 8.86 | Holland and Leinhardt 1981, Eq. (6) | [`External.HollandLeinhardt1981.expected_mutualPairs`](../../Holland1983/External/HollandLeinhardt1981/Moreno.lean#L124) | the count of the subsets of a given size that contain a given node |
-| Iterative proportional fitting finds the maximum likelihood estimates | p. 124 | Fienberg and Wasserman 1981 | [`External.FienbergWasserman1981.tendsto_iterate_cycle`](../../Holland1983/External/FienbergWasserman1981/ProportionalFitting.lean#L139) | Csiszár's (1975, Theorem 3.2), for finite tables, [`ProportionalFitting.tendsto_of_logLinear`](../../Holland1983/Basic/Analysis/ProportionalFitting.lean#L312) |
+| Iterative proportional fitting converges to the fitted table when the maximum likelihood estimates exist | p. 124 | Fienberg and Wasserman 1981 | [`External.FienbergWasserman1981.tendsto_iterate_cycle`](../../Holland1983/External/FienbergWasserman1981/ProportionalFitting.lean#L139) | Csiszár's (1975, Theorem 3.2), for finite tables, [`ProportionalFitting.tendsto_of_logLinear`](../../Holland1983/Basic/Analysis/ProportionalFitting.lean#L312) |
 
 The paper uses only the statements of these results.
 
@@ -87,7 +87,7 @@ statistical models.
 Definition 5 (p. 119) asks that "the random vectors `D_ij` are statistically independent", where
 `D_ij = (X_ij, X_ji)`. `D_ij` and `D_ji` determine each other, so they are not independent unless
 they are constant. The definition means one vector for each pair of nodes without order, as Eq.
-(28), a product over `i < j`, confirms. [`IsPairDependentBlockmodel`](../../palomar/Holland1983/Challenge.lean#L81) states this.
+(28), a product over `i < j`, confirms. [`IsPairDependentBlockmodel`](../../palomar/Holland1983/Challenge.lean#L83) states this.
 
 ### E2. The statistic `δ_M` is not asymptotically standard normal, for fixed block densities
 
@@ -99,35 +99,42 @@ is smaller. For a pair-block with `N` dyads and densities `p`, `q`, with estimat
 
 `M - N p̂ q̂ = ∑ (X_ij - p)(X_ji - q) - N (p̂ - p)(q̂ - q)`,
 
-where the first sum has variance `N p (1 - p) q (1 - q)` and the last term is bounded in
-probability. The variance of `M` is `N p q (1 - p q)`, which is larger. For one block of density `π`
-the statistic `δ_M` is asymptotically normal with variance `(1 - π) / (1 + π)`, not 1. This is close
-to 1 for a sparse block and far from it for a dense one.
+where the first sum, the leading term, has variance `N p (1 - p) q (1 - q)` and the last term is
+bounded in probability. This is the variance of the difference to leading order, not exactly: between
+two different blocks the exact variance is `(N - 1) p (1 - p) q (1 - q)`, and for one block of two
+nodes with density 1/2 it is 1/64, where the leading term has 1/16. The variance of `M` is
+`N p q (1 - p q)`, which is larger by a factor that does not depend on `N`. For one block of density
+`π` the statistic `δ_M` is asymptotically normal with variance `(1 - π) / (1 + π)`, not 1. This is
+close to 1 for a sparse block and far from it for a dense one.
 
-- [`deltaM_not_tendsto_gaussian`](../../Holland1983/ReciprocityStatistic.lean#L912): for a fixed number of blocks and densities in `(0, 1)`, `δ_M` does
+- [`deltaM_not_tendsto_gaussian`](../../Holland1983/ReciprocityStatistic.lean#L913): for a fixed number of blocks and densities in `(0, 1)`, `δ_M` does
   not converge in distribution to a standard normal variable, for any sequence of partitions.
-- [`deltaM_tendsto_of_one_block`](../../Holland1983/ReciprocityStatistic.lean#L876): the limit for one block.
-- [`adjustedDeltaM_tendsto`](../../Holland1983/ReciprocityStatistic.lean#L858): with `∑ N_rs π̂_rs (1 - π̂_rs) π̂_sr (1 - π̂_sr)` as the variance, the
-  statistic is asymptotically standard normal.
+- [`deltaM_tendsto_of_one_block`](../../Holland1983/ReciprocityStatistic.lean#L877): the limit for one block.
+- [`adjustedDeltaM_tendsto`](../../Holland1983/ReciprocityStatistic.lean#L859): with the plug-in estimate
+  `W = ∑ N_rs π̂_rs (1 - π̂_rs) π̂_sr (1 - π̂_sr)` of the leading-order variance in the denominator, the
+  statistic `(M - M̄) / √W` is asymptotically standard normal.
 
 A test that refers `δ_M` to the normal table rejects too rarely. The paper's test is one-sided
 (p. 131): "a sufficiently large value of `δ_M` would lead us to reject the proposed blockmodel". For
-Sampson's data:
+Sampson's data, where `W = 3.043` estimates the leading-order variance of `M - M̄` and `V̄ = 8.760`
+the variance of `M`:
 
-| | `δ_M` | with the variance of `M - M̄` |
+| | `δ_M = (M - M̄) / √V̄` | `(M - M̄) / √W` |
 | --- | --- | --- |
 | value | 1.046 ([`sampson_deltaM`](../../Holland1983/Sampson.lean#L123)), printed 1.048 | 1.774 ([`sampson_adjustedDeltaM`](../../Holland1983/Sampson.lean#L185)) |
 | normal probability of a larger value | 0.148, above 0.05 ([`gaussian_tail_deltaM`](../../Holland1983/Sampson.lean#L153)) | 0.038, below 0.05 ([`gaussian_tail_adjustedDeltaM`](../../Holland1983/Sampson.lean#L195)) |
 | probability of a larger value in simulations of the fitted blockmodel | 0.025 | 0.026 |
 
 The simulations ([`delta_simulation.py`](numerics/delta_simulation.py)) do not rest on the normal
-limit, which eighteen nodes may not reach. Neither does an exact test: given the numbers of ties in
-the pair-blocks, all arrangements of the ties are equally likely under the blockmodel, and `M ≥ 15`
-has probability 0.045 ([`conditional_test.py`](numerics/conditional_test.py)). So the inference from
-`δ_M` that "rejection of the blockmodel is not warranted" (p. 131) comes from the wrong variance: at
-the 5 % level the paper's one-sided test rejects the blockmodel, narrowly. The two-sided test does
-not (0.076), nor does the paper's likelihood ratio 3.13 (0.077), which is close to the square 3.148
-of the corrected statistic, as the limit theorem says it should be. The square of `δ_M` is 1.09.
+limit or on the leading-order variance, and eighteen nodes may be too few for either. Neither does an
+exact test: given the numbers of ties in the pair-blocks, all arrangements of the ties are equally
+likely under the blockmodel, and `M ≥ 15` has probability 0.045
+([`conditional_test.py`](numerics/conditional_test.py)). So the inference from `δ_M` that "rejection
+of the blockmodel is not warranted" (p. 131) comes from estimating the variance of `M` in place of
+that of `M - M̄`: with `(M - M̄) / √W` the paper's one-sided test rejects the blockmodel at the 5 %
+level, narrowly. The two-sided test does not (0.076), nor does the paper's likelihood ratio 3.13
+(0.077), which is close to the square 3.148 of `(M - M̄) / √W`, as the limit theorem says it should
+be. The square of `δ_M` is 1.09.
 
 The search of Section 10 found no publication that points this out. Wang and Wong (1987), who fit
 other blockmodels to Sampson's data and compare their `ρ̂` with the paper's (p. 17), do not mention
@@ -143,7 +150,7 @@ would count the `b_r` nodes as null pairs; in Eqs. (43)–(45) these terms vanis
 are those of the pairs of distinct nodes: with the diagonal the fit would give `ρ̂ = 1.46` and the
 likelihood ratio 7.32 ([`loglinear_fit.py`](numerics/loglinear_fit.py)). In the source of the table
 the entries of a pair-block sum to `b_r (b_s - δ_rs)` (Fienberg and Wasserman 1981, p. 180).
-[`pairTable`](../../palomar/Holland1983/Challenge.lean#L141) counts pairs of distinct nodes, as Eqs. (6)
+[`pairTable`](../../palomar/Holland1983/Challenge.lean#L143) counts pairs of distinct nodes, as Eqs. (6)
 and (7) do.
 
 ### E4. Figure 5 computes with rounded densities
@@ -276,25 +283,25 @@ how they are read.
 
 - **Nodes, blocks, arrays.** The nodes are a finite type `V`, linearly ordered where the paper
   writes `i < j`, and the blocks are the fibres of a map `b : V → K`. Blocks may be empty. An
-  adjacency array is a function of pairs of nodes with zero diagonal ([`AdjArray`](../../palomar/Holland1983/Challenge.lean#L64)), with values in
+  adjacency array is a function of pairs of nodes with zero diagonal ([`AdjArray`](../../palomar/Holland1983/Challenge.lean#L66)), with values in
   `Bool` for one relation and in `Fin m → Bool` for `m` relations. Definitions 3 and 5 and the
   results on them allow values in any measurable space.
 - **The models.** A stochastic blockmodel is a random array on a probability space with the two
-  properties of Definition 3 ([`IsStochasticBlockmodel`](../../palomar/Holland1983/Challenge.lean#L71)), and likewise for Definition 5. The paper
+  properties of Definition 3 ([`IsStochasticBlockmodel`](../../palomar/Holland1983/Challenge.lean#L73)), and likewise for Definition 5. The paper
   speaks of the distribution; [`isStochasticBlockmodel_iff_map`](../../Holland1983/Model.lean#L117) says that the properties depend only
   on it, and [`exists_isStochasticBlockmodel`](../../Holland1983/Model.lean#L130) that every family of pair-distributions occurs.
   Definition 6 is a pair-dependent blockmodel with the probability function of Eq. (35)
-  ([`IsReciprocalBlockmodel`](../../palomar/Holland1983/Challenge.lean#L197)); the first condition follows from the second
+  ([`IsReciprocalBlockmodel`](../../palomar/Holland1983/Challenge.lean#L202)); the first condition follows from the second
   ([`isPairDependentBlockmodel_of_sbrProb`](../../Holland1983/Reciprocity.lean#L255)).
 - **Stochastic equivalence.** The probability of every event is unchanged when the two nodes are
-  interchanged, in rows and columns ([`StochasticallyEquivalent`](../../palomar/Holland1983/Challenge.lean#L102)).
+  interchanged, in rows and columns ([`StochasticallyEquivalent`](../../palomar/Holland1983/Challenge.lean#L104)).
 - **Maximum likelihood estimates.** Eq. (12) is the inequality of the likelihoods for all
   `π ∈ [0, 1]`; `π̂_rs = 0` for a pair-block without pairs. For the blockmodel with reciprocity
-  [`IsMLE`](../../palomar/Holland1983/Challenge.lean#L203) is the maximum over all real `ρ`, `θ`. "The maximum likelihood estimate of the expected
+  [`IsMLE`](../../palomar/Holland1983/Challenge.lean#L208) is the maximum over all real `ρ`, `θ`. "The maximum likelihood estimate of the expected
   value of any function of `X`" (p. 116) is the value at `π̂`, which maximizes the likelihood
   induced on the values of the parameter function ([`mle_functional`](../../Holland1983/DensityEstimation.lean#L129)).
 - **The likelihood ratio.** The statistic is twice the difference of the suprema of the
-  log-likelihoods ([`logLikelihoodRatio`](../../palomar/Holland1983/Challenge.lean#L209)), which exists for all data. Eqs. (51)–(54), and the limit
+  log-likelihoods ([`logLikelihoodRatio`](../../palomar/Holland1983/Challenge.lean#L214)), which exists for all data. Eqs. (51)–(54), and the limit
   of iterative proportional fitting, are stated when maximum likelihood estimates exist
   ([`equation51`](../../Holland1983/LikelihoodRatio.lean#L626), [`ipfTable_tendsto`](../../Holland1983/LogLinear.lean#L267)). They exist with probability tending to 1 when the numbers of
   pairs of the nonempty pair-blocks tend to infinity ([`tendsto_prob_exists_isMLE`](../../Holland1983/LikelihoodRatio.lean#L1088)), and the fitting
@@ -317,7 +324,7 @@ how they are read.
   ([`blockSizes_similar`](../../Holland1983/Bayesian.lean#L196)).
 - **Logarithms** are natural, `Real.log 0 = 0`, and division by zero is zero.
 
-Corrections of statements: E2 (the variance of `δ_M`), E3 (the index and the diagonal of
+Corrections of statements: E2 (the denominator of `δ_M`), E3 (the index and the diagonal of
 Eqs. (42)–(45)), E8 (`θ_rr`), and the hypotheses of Section 4.
 
 ## 7. Departures from the paper's proofs
@@ -327,7 +334,7 @@ for some of its other claims. The formal proofs follow these arguments, except h
 
 | Result | The paper's argument | The formalization's | Why it is necessary | E-item |
 | --- | --- | --- | --- | --- |
-| The limit law of p. 117 | asserted for `δ_M` | the statistic with the variance of `M - M̄`, by the identity of E2 and the central limit theorem | the claim is false | E2 |
+| The limit law of p. 117 | asserted for `δ_M` | the statistic with the plug-in estimate of the leading-order variance of `M - M̄`, by the identity of E2 and the central limit theorem | the claim is false | E2 |
 | p. 133, the dependence of two entries of a product | both entries are more likely to be 1 when `X_ik(1) = 1` | the event that neither entry has an intermediary factorizes over the intermediaries, `j'` for the first entry paired with `j` for the second, and each factor is at least the product of its two marginal probabilities, for some strictly | the paper's inference does not hold | E13 |
 
 [`route_differences.tsv`](route_differences.tsv) records where a proof uses a result of the paper
@@ -339,8 +346,8 @@ Where the paper asserts a claim without proof, the arguments are:
   families; the proof shows that the reciprocal of the likelihood is a sum of exponentials of linear
   functions, convex in the parameters, whose derivatives vanish where the observed and expected
   statistics agree.
-- **The likelihood ratio** (p. 126): with `S = M - M̄` and `W` the variance of E2, the statistic
-  differs from `S² / W` by at most `|S|³ / W²` when `|S| ≤ W / 2` ([`abs_logLikelihoodRatio_sub_le`](../../Holland1983/LikelihoodRatio.lean#L723)).
+- **The likelihood ratio** (p. 126): with `S = M - M̄` and `W` the plug-in estimate of E2, the
+  statistic differs from `S² / W` by at most `|S|³ / W²` when `|S| ≤ W / 2` ([`abs_logLikelihoodRatio_sub_le`](../../Holland1983/LikelihoodRatio.lean#L723)).
   The upper bound is Gibbs' inequality for an explicit distribution of each dyad, and the lower
   bound is the likelihood at `ρ = S / W`. With E2 this gives the chi-square limit without the
   general theory of the likelihood ratio.
@@ -354,8 +361,8 @@ packages in this collection and of the Solution depends only on [`propext`](http
 
 | Result | Lean | Results from prior work used |
 | --- | --- | --- |
-| delta-normal | [`adjustedDeltaM_tendsto`](../../Holland1983/ReciprocityStatistic.lean#L858) | [`ProbabilityTheory.tendstoInDistribution_sum_div_sqrt_of_bounded`](../../Holland1983/Basic/Probability/BoundedCentralLimit.lean#L183) |
-| delta-normal | [`deltaM_not_tendsto_gaussian`](../../Holland1983/ReciprocityStatistic.lean#L912) | [`ProbabilityTheory.tendstoInDistribution_sum_div_sqrt_of_bounded`](../../Holland1983/Basic/Probability/BoundedCentralLimit.lean#L183) |
+| delta-normal | [`adjustedDeltaM_tendsto`](../../Holland1983/ReciprocityStatistic.lean#L859) | [`ProbabilityTheory.tendstoInDistribution_sum_div_sqrt_of_bounded`](../../Holland1983/Basic/Probability/BoundedCentralLimit.lean#L183) |
+| delta-normal | [`deltaM_not_tendsto_gaussian`](../../Holland1983/ReciprocityStatistic.lean#L913) | [`ProbabilityTheory.tendstoInDistribution_sum_div_sqrt_of_bounded`](../../Holland1983/Basic/Probability/BoundedCentralLimit.lean#L183) |
 | fig:1 | [`figure1_expected`](../../Holland1983/MorenoExample.lean#L49) | [`External.HollandLeinhardt1981.expected_mutualPairs`](../../Holland1983/External/HollandLeinhardt1981/Moreno.lean#L124) |
 | rho-positive | [`rho_pos_iff`](../../Holland1983/PairDependent.lean#L521) | [`External.HollandLeinhardt1981.rho_pos_iff`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L107) |
 | p1-special-case | [`p1_special_case`](../../Holland1983/Reciprocity.lean#L366) | [`External.HollandLeinhardt1981.p1Prob_eq_dyadProb`](../../Holland1983/External/HollandLeinhardt1981/DyadFamily.lean#L80) |
@@ -482,7 +489,7 @@ blocks.
   Sampson's network (mean p-value 0.040), in the direction of E2.
 - **Estimated moments.** Brune, Flossdorf and Jentsch (2024), [arXiv:2305.10380](https://arxiv.org/abs/2305.10380), show for homogeneous
   Erdős–Rényi graphs that the triangle count standardized by estimated moments is not asymptotically
-  standard normal, and give the right variance: the effect of E2 for another statistic. Pierce
+  standard normal, and give the variance of its limit: the effect of E2 for another statistic. Pierce
   (1982), [doi](https://doi.org/10.1214/aos/1176345788) †, treats the substitution of estimates in general.
 - **Reciprocity.** The one-block case of the blockmodel with reciprocity, "the Bernoulli model with
   reciprocity", is studied by Krivitsky and Kolaczyk (2015), [arXiv:1112.0840](https://arxiv.org/abs/1112.0840). Safdari, Contisciani
@@ -507,9 +514,12 @@ Related, and neither used nor consulted for the proofs:
   compares two unsaturated models.
 - [facebookresearch/atlas-lean](https://github.com/facebookresearch/atlas-lean/pull/736) has the chi-square limit of
   the likelihood ratio for simple hypotheses on one parameter.
-- Other papers on stochastic blockmodels in this collection
-  ([Karrer and Newman 2011](https://github.com/formal-network-science/lean4-karrer2011),
-  [Peixoto 2012](https://github.com/formal-network-science/lean4-peixoto2012)) treat undirected networks.
+- Other papers on stochastic blockmodels in this collection treat other models:
+  [Karrer and Newman 2011](https://github.com/formal-network-science/lean4-karrer2011) undirected
+  multigraphs with Poisson numbers of edges, and
+  [Peixoto 2012](https://github.com/formal-network-science/lean4-peixoto2012) the numbers of graphs and
+  multigraphs, directed or not, with given numbers of edges between blocks. Neither has a parameter of
+  reciprocity.
 
 ## 11. What's next
 
@@ -517,15 +527,15 @@ Related, and neither used nor consulted for the proofs:
 
 - **Sequences of densities.** The limit theorems fix the block densities. For a fixed number of
   blocks and densities that vary with the number of nodes, the same proofs should give the limits of
-  the adjusted statistic and of the likelihood ratio whenever the variance `W` of E2 tends to
-  infinity: the central limit theorem used is for triangular arrays, a pair-block whose part of `W`
-  stays bounded does not matter in the limit, and in the others the estimate of that part has ratio
-  1 to it in the limit. If moreover all densities tend to 0, `δ_M` itself should be asymptotically
-  standard normal, since its variance and `W` have ratio 1 in the limit.
+  the adjusted statistic and of the likelihood ratio whenever the leading-order variance `w` of E2,
+  at the true densities, tends to infinity: the central limit theorem used is for triangular arrays, a
+  pair-block whose part of `w` stays bounded does not matter in the limit, and in the others the
+  estimate of that part has ratio 1 to it in the limit. If moreover all densities tend to 0, `δ_M` itself should be asymptotically
+  standard normal, since the variance of `M` and `w` have ratio 1 in the limit.
 - **A growing number of blocks.** The errors `N (p̂ - p)(q̂ - q)` of E2 are independent across
   pair-blocks, with mean 0 off the diagonal, so their sum has the order of the number of blocks. The
   adjusted statistic should be asymptotically normal as long as this number is small compared with
-  `√W`. Simulations ([`delta_simulation.py`](numerics/delta_simulation.py)) agree: with density 1/2 and 40 blocks of 20 nodes the
+  `√w`. Simulations ([`delta_simulation.py`](numerics/delta_simulation.py)) agree: with density 1/2 and 40 blocks of 20 nodes the
   mean and the variance are -0.03 and 1.00, and with 40 blocks of 3 nodes -0.26 and 1.11.
 - **The posterior of functions that do not depend on the labels.** For the model of Section 5.2, the
   probability that two nodes are in the same block is not subject to E11. The concentration theorem
@@ -560,5 +570,5 @@ Related, and neither used nor consulted for the proofs:
 - [`Holland1983/External/HollandLeinhardt1981/`](../../Holland1983/External/HollandLeinhardt1981) holds the exponential family with independent dyads
   and the `p₁` distribution, which a formalization of that paper could start from.
 - The definitions of Section 2 are those of the directed stochastic blockmodel with given blocks for
-  any type of relation. The collection's other papers on blockmodels use undirected multigraphs, and
-  a bridge between the two does not exist yet.
+  any type of relation. The collection's other papers on blockmodels use other models (Section 10), and
+  a bridge between them and these definitions does not exist yet.

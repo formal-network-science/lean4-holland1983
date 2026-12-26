@@ -141,13 +141,16 @@ noncomputable def deltaM (b : V → K) (x : AdjArray V Bool) : ℝ :=
   (numMutuals b x - ∑ r, ∑ s with r ≤ s, meanMutuals b (densityHat b x) r s) /
     √(∑ r, ∑ s with r ≤ s, varMutuals b (densityHat b x) r s)
 
-/-- The variance of `M` minus its fitted mean: the sum over the dyads of
-`π_rs (1 - π_rs) π_sr (1 - π_sr)`. -/
+/-- The leading-order variance of `M` minus its fitted mean, in the stochastic blockmodel with block
+densities `π`: the sum over the dyads of `π_rs (1 - π_rs) π_sr (1 - π_sr)`, which is the variance of
+the leading term `∑ (X_ij - π_rs) (X_ji - π_sr)` of the difference. The other term comes from the
+estimation of the densities, and is bounded in probability as the number of nodes grows. -/
 noncomputable def adjustedVariance (b : V → K) (π : K → K → ℝ) : ℝ :=
   ∑ r, ∑ s with r ≤ s, numDyads b r s * (π r s * (1 - π r s) * (π s r * (1 - π s r)))
 
-/-- The statistic `δ_M` with the variance of `M` minus its fitted mean in place of the variance of
-`M`. -/
+/-- The statistic `δ_M` with another denominator: the square root of the plug-in estimate of the
+leading-order variance of `M` minus its fitted mean, `adjustedVariance` at the observed block
+densities, in place of that of the estimated variance of `M`. -/
 noncomputable def adjustedDeltaM (b : V → K) (x : AdjArray V Bool) : ℝ :=
   (numMutuals b x - ∑ r, ∑ s with r ≤ s, meanMutuals b (densityHat b x) r s) /
     √(adjustedVariance b (densityHat b x))

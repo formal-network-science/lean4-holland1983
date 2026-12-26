@@ -29,8 +29,10 @@ relations every `f` is measurable.
 - Definition 5 asks that the dyad vectors `D_ij` be independent. As `D_ij` and `D_ji` determine each
   other, this can only mean one vector for each pair of nodes `i < j`.
 - The paper says that `δ_M` of Eq. (16) is asymptotically standard normal. This is false
-  (`deltaM_not_tendsto_gaussian`): it is true of the statistic whose denominator estimates the
-  variance of `M - M̄` instead of that of `M` (`adjustedDeltaM_tendsto`).
+  (`deltaM_not_tendsto_gaussian`). It is true of the statistic whose denominator is a plug-in
+  estimate of the leading-order variance of `M - M̄`, instead of an estimate of the variance of `M`
+  (`adjustedDeltaM_tendsto`). The leading-order variance, `adjustedVariance`, is that of the leading
+  term of `M - M̄`, and differs from the exact variance of `M - M̄` in a finite network.
 - In Eqs. (42)–(45) the sums are over `i ≠ j`, and `X_rs` is `X_ij`.
 - Sampson's data have no ties from the second block to the first, so the likelihood has no maximum
   at finite parameters: `ρ̂` maximizes the likelihood maximized over `θ` (`sampson_fit`). `δ_M` is
@@ -171,13 +173,16 @@ noncomputable def deltaM (b : V → K) (x : AdjArray V Bool) : ℝ :=
   (numMutuals b x - ∑ r, ∑ s with r ≤ s, meanMutuals b (densityHat b x) r s) /
     √(∑ r, ∑ s with r ≤ s, varMutuals b (densityHat b x) r s)
 
-/-- The variance of `M` minus its fitted mean: the sum over the dyads of
-`π_rs (1 - π_rs) π_sr (1 - π_sr)`. -/
+/-- The leading-order variance of `M` minus its fitted mean, in the stochastic blockmodel with block
+densities `π`: the sum over the dyads of `π_rs (1 - π_rs) π_sr (1 - π_sr)`, which is the variance of
+the leading term `∑ (X_ij - π_rs) (X_ji - π_sr)` of the difference. The other term comes from the
+estimation of the densities, and is bounded in probability as the number of nodes grows. -/
 noncomputable def adjustedVariance (b : V → K) (π : K → K → ℝ) : ℝ :=
   ∑ r, ∑ s with r ≤ s, numDyads b r s * (π r s * (1 - π r s) * (π s r * (1 - π s r)))
 
-/-- The statistic `δ_M` with the variance of `M` minus its fitted mean in place of the variance of
-`M`. -/
+/-- The statistic `δ_M` with another denominator: the square root of the plug-in estimate of the
+leading-order variance of `M` minus its fitted mean, `adjustedVariance` at the observed block
+densities, in place of that of the estimated variance of `M`. -/
 noncomputable def adjustedDeltaM (b : V → K) (x : AdjArray V Bool) : ℝ :=
   (numMutuals b x - ∑ r, ∑ s with r ≤ s, meanMutuals b (densityHat b x) r s) /
     √(adjustedVariance b (densityHat b x))
@@ -375,7 +380,9 @@ theorem equation40_41 (b : V → K) (x : AdjArray V Bool) (ρ : ℝ) (θ : K →
           numPairs b r s * (mutualProb ρ θ r s + asymProb ρ θ r s) := by
   sorry
 
-/-- **p. 124**. The maximum likelihood estimates are found by iterative proportional fitting. -/
+/-- **p. 124**. When maximum likelihood estimates exist, iterative proportional fitting converges
+to the fitted table: each cell `(r, s, k, l)` tends to the fitted number of pairs of nodes,
+`b_rs p̂_rs(k, l)`. -/
 theorem ipfTable_tendsto {b : V → K} {x : AdjArray V Bool} {ρ : ℝ} {θ : K → K → ℝ}
     (h : IsMLE b x ρ θ) (r s : K) (k l : Bool) :
     Tendsto
@@ -415,8 +422,9 @@ variable {K : Type*} [Fintype K] [LinearOrder K] {Ω : ℕ → Type*} [∀ n, Me
   {P : ∀ n, Measure (Ω n)} [∀ n, IsProbabilityMeasure (P n)]
   {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'} [IsProbabilityMeasure P']
 
-/-- **p. 117**. The statistic of Eq. (16) with the variance of `M - M̄` is asymptotically standard
-normal when the number of blocks is fixed and the number of nodes tends to infinity. -/
+/-- **p. 117**. The statistic of Eq. (16), with the plug-in estimate of the leading-order variance
+of `M - M̄` in the denominator, is asymptotically standard normal when the number of blocks is fixed
+and the number of nodes tends to infinity. -/
 theorem adjustedDeltaM_tendsto (V : ℕ → Type*) [∀ n, Fintype (V n)] [∀ n, LinearOrder (V n)]
     {b : ∀ n, V n → K} {X : ∀ n, Ω n → AdjArray (V n) Bool} {π : K → K → ℝ}
     (hV : Tendsto (fun n ↦ Fintype.card (V n)) atTop atTop)

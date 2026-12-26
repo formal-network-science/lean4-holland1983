@@ -180,8 +180,8 @@ theorem gaussian_tail_deltaM : 0.05 < (gaussianReal 0 1).real (Set.Ici 1.048) :=
     refine le_trans ?_ (mul_le_mul h3 (h2.trans h1) (by norm_num) (by positivity))
     norm_num
 
-/-- The value of the statistic with the variance of `M - M̄` for Sampson's data is 1.774 to three
-decimals. -/
+/-- For Sampson's data, the statistic with the plug-in estimate of the leading-order variance of
+`M - M̄` is 1.774 to three decimals. -/
 theorem sampson_adjustedDeltaM : |adjustedDeltaM sampsonBlocks sampson - 1.774| ≤ 0.0005 := by
   have h1 : (1.7443 : ℝ) < √(1803559 / 592704) := Real.lt_sqrt_of_sq_lt (by norm_num)
   have h2 : √(1803559 / 592704) < (1.7445 : ℝ) := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
