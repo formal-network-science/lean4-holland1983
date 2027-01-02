@@ -511,7 +511,9 @@ p. 133 that the paper leaves to the reader.
 
 ### Formalizations
 
-No formalization of the paper, of its models or of the `p₁` distribution was found.
+No other formalization of the paper or of its models was found. The `p₁` distribution is formalized in
+[lean4-holland1981](https://github.com/formal-network-science/lean4-holland1981), of this collection,
+whose bounds for the likelihood the fit to Sampson's data uses (Section 7).
 Related, and neither used nor consulted for the proofs:
 
 - [pwelliott/all-of-statistics-lean](https://github.com/pwelliott/all-of-statistics-lean) proves, in Lean 4, the
